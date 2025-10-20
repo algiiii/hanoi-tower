@@ -1,0 +1,35 @@
+# Visual Studio cache e impostazioni
+.vs/
+*.suo
+*.user
+*.VC.db
+*.ipch
+*.cache
+*.log
+
+# Cartelle di build
+x64/
+x86/
+Debug/
+Release/
+build/
+
+# File binari generati
+*.obj
+*.pdb
+*.idb
+*.exe
+*.dll
+*.lib
+*.tlog
+
+# File temporanei
+*.tmp
+*.bak
+
+# File specifici di workspace
+*.workspace
+
+# Altri
+*.opendb
+*.vscode/
