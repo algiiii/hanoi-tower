@@ -127,7 +127,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="GraphicsProject.cpp" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="MyEngine.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="MyEngine.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
