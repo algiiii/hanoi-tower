@@ -15,9 +15,9 @@ void Object::setId(unsigned int newId)
 {
 	 this->id = newId; 
 }
-void Object::setName(string newId)
+void Object::setName(string newName)
 {
-	 this->name = name;
+	 this->name = newName;
 }
 
 obj::Object::~Object() {

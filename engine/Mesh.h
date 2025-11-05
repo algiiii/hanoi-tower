@@ -10,11 +10,18 @@
 #include <GL/freeglut.h>
 
 
+
 namespace mesh
 {
 	 class Mesh :public node::Node
 	 {
 		  public:
+
+				struct Vertex {
+					 glm::vec3 vertex; 
+					 glm::vec3 normal;
+				};
+
 				//da capire come implementarlo
 				void render() override; 
 				/*
@@ -25,7 +32,7 @@ namespace mesh
 				
 		private:
 			 
-			 std::vector < vertex::Vertex > verticies;
+			 std::vector <Vertex > verticies;
 	 };
 }
 #endif
