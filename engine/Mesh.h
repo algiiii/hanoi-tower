@@ -3,7 +3,6 @@
 #define MESH_H
 
 #include "Node.h"
-#include	"Vertex.h"
 #include<string>
 #include<vector> 
 
