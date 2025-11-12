@@ -14,6 +14,10 @@ namespace camera
 	 public:
 		  glm::mat4 getProjection();
 		  void setProjection(glm::mat4 newProjection);
+		  void setNearPlane(float newNearPlane);
+		  void setFarPlane(float newFarPlane); 
+		  float getNearPlane();
+		  float getFarPlane();
 		  ~Camera() = default;
 		  // da capire come implementarlo
 		  void render() override; 
