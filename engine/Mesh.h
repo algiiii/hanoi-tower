@@ -3,6 +3,7 @@
 #define MESH_H
 
 #include "Node.h"
+#include "Material.h"
 #include<string>
 #include<vector> 
 
@@ -20,6 +21,8 @@ namespace mesh
 					 glm::vec3 vertex; 
 					 glm::vec3 normal;
 				};
+ 				void setMaterial(material::Material* newMaterial); 
+				material::Material* getMaterial();
 
 				//da capire come implementarlo
 				void render() override; 
@@ -32,6 +35,7 @@ namespace mesh
 		private:
 			 
 			 std::vector <Vertex > verticies;
+			 material::Material* material;
 	 };
 }
 #endif

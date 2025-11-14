@@ -46,3 +46,12 @@ float Material::getShiness()
 {
 	 return this->shiness; 
 }
+void Material::render()
+{
+	 /*capire se è giusto teoricamente dovrebbe essere corretto*/
+	 glMaterialfv(GL_FRONT_AND_BACK, GL_EMISSION, glm::value_ptr(this->emission));
+	 glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT, glm::value_ptr(this->ambient));
+	 glMaterialfv(GL_FRONT_AND_BACK, GL_DIFFUSE, glm::value_ptr(this->diffuse));
+	 glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, glm::value_ptr(this->specular));
+	 glMaterialif(GL_FRONT_AND_BACK, GL_SHININESS, this->shiness);
+}

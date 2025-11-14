@@ -8,6 +8,9 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+//INClude freeglut
+#include <GL/freeglut.h>
+
 namespace material
 {
 	 class Material : public obj::Object {
@@ -22,7 +25,7 @@ namespace material
 		  glm::vec4 getDiffuse();
 		  glm::vec4 getSpecular();
 		  float getShiness();
-
+		  ~Material() = default;
 	 
 	 private: 
 		  texture::Texture* texture;
