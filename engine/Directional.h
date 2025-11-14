@@ -7,7 +7,7 @@ namespace directional
 {
 	class Directional : public light::Light {
 	public:
-		Directional(unsigned int nr);
+		Directional(unsigned int nr) : Light(nr) {};
 		~Directional() = default;
 	};
 }

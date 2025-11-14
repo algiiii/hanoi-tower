@@ -14,6 +14,8 @@ namespace spot
 		float getCutoff();
 	private:
 		float cutoff;
+
+		float cutoffChecker(float cutoff);
 	};
 }
 
