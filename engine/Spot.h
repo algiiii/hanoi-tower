@@ -1,0 +1,22 @@
+#ifndef SPOT_H
+#define SPOT_H
+
+#include "Light.h"
+
+namespace spot
+{
+	class Spot : public light::Light {
+	public:
+		Spot(unsigned int nr, float cutoff) : Light(nr) {};
+		~Spot() = default;
+
+		void setCutoff(float newCutoff);
+		float getCutoff();
+	private:
+		float cutoff;
+
+		float cutoffChecker(float cutoff);
+	};
+}
+
+#endif
