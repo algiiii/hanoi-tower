@@ -83,11 +83,8 @@
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Directional.cpp" />
     <ClCompile Include="engine.cpp" />
-<<<<<<< HEAD
     <ClCompile Include="Material.cpp" />
-=======
     <ClCompile Include="Light.cpp" />
->>>>>>> lights_creation
     <ClCompile Include="Node.cpp" />
     <ClCompile Include="Object.cpp" />
     <ClCompile Include="Omni.cpp" />
@@ -98,20 +95,14 @@
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Directional.h" />
     <ClInclude Include="engine.h" />
-<<<<<<< HEAD
     <ClInclude Include="Material.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="Node.h" />
     <ClInclude Include="Object.h" />
     <ClInclude Include="Texture.h" />
-=======
     <ClInclude Include="Light.h" />
-    <ClInclude Include="Mesh.h" />
-    <ClInclude Include="Node.h" />
-    <ClInclude Include="Object.h" />
     <ClInclude Include="Omni.h" />
     <ClInclude Include="Spot.h" />
->>>>>>> lights_creation
     <ClInclude Include="Vertex.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
