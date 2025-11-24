@@ -89,7 +89,6 @@
     <ClCompile Include="Object.cpp" />
     <ClCompile Include="Omni.cpp" />
     <ClCompile Include="Spot.cpp" />
-    <ClCompile Include="Vertex.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Camera.h" />
@@ -103,7 +102,6 @@
     <ClInclude Include="Light.h" />
     <ClInclude Include="Omni.h" />
     <ClInclude Include="Spot.h" />
-    <ClInclude Include="Vertex.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
