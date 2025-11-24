@@ -2,8 +2,7 @@
 
 using namespace omni;
 
-Omni::Omni(unsigned int nr) : Light(nr) {};
+//Omni::Omni(unsigned int nr) : Light(nr) {};
 
-Omni::~Omni() {
+//Omni::~Omni() {}
 	//qualcosa
-}

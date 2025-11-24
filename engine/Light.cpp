@@ -2,6 +2,10 @@
 
 using namespace light;
 
+inline GLenum getLightEnum(int index) {
+	return static_cast<GLenum>(GL_LIGHT0 + index);
+}
+
 Light::Light(unsigned int nr) : lightNumber(nr) {
 	//da valutare, perché facendo così ad ogni luce istanziata abilita la luce ??? 
 	glEnable(GL_LIGHTING);
@@ -29,9 +33,6 @@ glm::vec4 Light::getSpecular() {
 	return this->specular;
 }
 
-inline GLenum getLightEnum(int index) {
-	return static_cast<GLenum>(GL_LIGHT0 + index);
-}
 
 void Light::render() {
 

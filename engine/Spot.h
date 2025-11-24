@@ -7,7 +7,7 @@ namespace spot
 {
 	class Spot : public light::Light {
 	public:
-		Spot(unsigned int nr, float cutoff) : Light(nr) {};
+		Spot(unsigned int nr, float cutoff = 90.0f) : Light(nr) {};
 		~Spot() = default;
 
 		void setCutoff(float newCutoff);
