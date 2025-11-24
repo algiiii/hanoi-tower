@@ -53,5 +53,5 @@ void Material::render()
 	 glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT, glm::value_ptr(this->ambient));
 	 glMaterialfv(GL_FRONT_AND_BACK, GL_DIFFUSE, glm::value_ptr(this->diffuse));
 	 glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, glm::value_ptr(this->specular));
-	 glMaterialif(GL_FRONT_AND_BACK, GL_SHININESS, this->shiness);
+	 glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, this->shiness);
 }
