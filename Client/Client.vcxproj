@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{f01dcf25-fdbf-4d8c-9402-6438a588bc0c}</ProjectGuid>
+    <ProjectGuid>{5DA1204A-685C-464E-BA56-C6327319CBFA}</ProjectGuid>
     <RootNamespace>Client</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
