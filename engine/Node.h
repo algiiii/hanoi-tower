@@ -32,7 +32,6 @@ namespace node
 		  void setWorldCoordinates(glm::mat4 worldCoordsMatrix);
 
 		  glm::mat4 getMatrix();
-		  void setMatrix(glm::mat4 matrix);
 
 		  Node* getNodeByName(std::string name);
 		  Node* getChildByIndex(unsigned int index);
