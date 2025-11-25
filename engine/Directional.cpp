@@ -2,8 +2,7 @@
 
 using namespace directional;
 
-Directional::Directional(unsigned int nr) : Light(nr) {};
+//construtture da vedere
 
-Directional::~Directional() {
+//Directional::~Directional() {}
 	//qualcosa
-}
