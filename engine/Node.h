@@ -22,6 +22,8 @@ namespace node
 		  Node* getParent();
 		  void setParent(Node* newParent);
 
+		  vector<Node*> getChildren();
+
 		  unsigned int getChildrenSize();
 
 		  void addChild(Node* newChild);
