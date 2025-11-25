@@ -1,7 +1,7 @@
 #include "Perspective.h"
 #include <GL/freeglut.h>
 
-Perspective::Perspective(float nearPlane, float farPlane, int width, int height, float fov) {
+Perspective::Perspective(float nearPlane, float farPlane, float width, float height, float fov) {
 	 setNearPlane(nearPlane);
 	 setFarPlane(farPlane);
 	 setWidth(width);

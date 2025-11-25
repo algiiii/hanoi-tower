@@ -4,6 +4,6 @@
 class Perspective : public Camera
 {
 	public:
-		Perspective(float nearPlane, float farPlane, int width, int height, float fov);
+		Perspective(float nearPlane, float farPlane, float width, float height, float fov);
 		void render() override;
 };

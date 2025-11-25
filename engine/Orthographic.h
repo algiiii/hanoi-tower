@@ -4,7 +4,7 @@
 class Orthographic : public Camera
 {
 	public:
-		Orthographic(float nearPlane, float farPlane, int width, int height, float fov);
+		Orthographic(float nearPlane, float farPlane, float width, float height, float fov);
 		void render() override;
 
 	private:
