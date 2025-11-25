@@ -9,7 +9,9 @@ Perspective::Perspective(float nearPlane, float farPlane, float width, float hei
 	 setFov(fov);
 }
 
-void Perspective::render() {
+void Perspective::render(const glm::mat4 &worldMatrix) const {
+	Node::render(worldMatrix);
 	glm::mat4 perspectiveMatrix = glm::perspective(glm::radians(fov), width / height, nearPlane, farPlane);
+	glMatrixMode(GL_PROJECTION);
 	glLoadMatrixf(glm::value_ptr(perspectiveMatrix));
 }

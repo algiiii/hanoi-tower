@@ -15,7 +15,7 @@ void List::pass(Node* node, glm::mat4 M) {
 	}
 }
 
-void List::render(const glm::mat4 &C) {
+void List::render(const glm::mat4 &C) const {
 	// Make sure the list is sorted at this point…
 
 	for (auto& inst : this->instances)

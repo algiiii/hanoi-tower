@@ -15,6 +15,6 @@ class List : public Object {
 
 	public:
 		void pass(Node* node, glm::mat4 M);
-		void render(const glm::mat4& C) override;
+		void render(const glm::mat4 &C) const override;
 };
 

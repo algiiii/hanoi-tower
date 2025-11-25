@@ -13,7 +13,7 @@ public:
 	void setHeight(float newHeight);
 	void setFov(float newFov);
 	virtual ~Camera() = default;
-	virtual void render() = 0;
+	virtual void render(const glm::mat4 &worldMatrix) const override = 0;
 
 protected: 
 	float nearPlane;

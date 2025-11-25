@@ -46,7 +46,7 @@ float Material::getShiness()
 {
 	 return this->shiness; 
 }
-void Material::render(const glm::mat4& worldMatrix)
+void Material::render(const glm::mat4& worldMatrix) const
 {
 	 /*capire se è giusto teoricamente dovrebbe essere corretto*/
 	 glMaterialfv(GL_FRONT_AND_BACK, GL_EMISSION, glm::value_ptr(this->emission));

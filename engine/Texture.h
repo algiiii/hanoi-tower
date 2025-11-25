@@ -1,6 +1,5 @@
 
-#ifndef TEXTURE_H
-#define TEXTURE_H
+#pragma once
 #include "Object.h"
 #include<string.h>
 
@@ -11,11 +10,9 @@ namespace texture
 	 {
 	 public:
 		  void loadFromFile(std::string path); 
-		  void render(const glm::mat4& worldMatrix) override;
+		  void render(const glm::mat4& worldMatrix) const override;
 	 private:
 	 
 				
 	 };
 }
-
-#endif

@@ -25,3 +25,8 @@ void Spot::setCutoff(float cutoff) {
 float Spot::getCutoff() {
 	return this->cutoff;
 }
+
+void Spot::render(const glm::mat4& worldMatrix) const {
+	Node::render(worldMatrix);
+	//implementazione della luce spot
+}

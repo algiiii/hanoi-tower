@@ -12,6 +12,8 @@ namespace spot
 
 		void setCutoff(float newCutoff);
 		float getCutoff();
+
+		void render(const glm::mat4 &worldMatrix) const override;
 	private:
 		float cutoff;
 

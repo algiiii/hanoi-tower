@@ -1,5 +1,4 @@
-#ifndef MATERIAL_H
-#define MATERIAL_H
+#pragma once
 #include "Object.h"
 #include "Texture.h"
 #include<vector>
@@ -19,7 +18,7 @@ namespace material
 		  void setDiffuse(glm::vec4 newDiffuse);
 		  void setSpecular(glm::vec4 newSpecular);
 		  void setShiness(float newShiness);
-		  void render(const glm::mat4& worldMatrix) override;
+		  void render(const glm::mat4& worldMatrix) const override;
 		  glm::vec4 getEmission();
 		  glm::vec4 getAmbient();
 		  glm::vec4 getDiffuse();
@@ -37,8 +36,3 @@ namespace material
 		  float shiness;
 	 };
 }
-
-
-
-
-#endif

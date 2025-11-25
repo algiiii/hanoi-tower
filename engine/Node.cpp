@@ -1,4 +1,5 @@
 #include"Node.h"
+#include"GL/freeglut.h"
 
 using namespace std; 
 using namespace node; 
@@ -120,4 +121,11 @@ void Node::removeChildById(unsigned int id) {
 vector<Node*> Node::getChildren()
 {
 	 return this->children;
+}
+
+
+//void ENG_API Node::render(const glm::mat4& worldMatrix) {   fare import!
+void Node::render(const glm::mat4 &worldMatrix) const {
+	glMatrixMode(GL_MODELVIEW);
+	glLoadMatrixf(glm::value_ptr(worldMatrix));
 }

@@ -5,5 +5,5 @@ class Perspective : public Camera
 {
 	public:
 		Perspective(float nearPlane, float farPlane, float width, float height, float fov);
-		void render() override;
+		void render(const glm::mat4 &worldMatrix) const override;
 };

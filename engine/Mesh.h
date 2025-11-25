@@ -1,7 +1,5 @@
 
-#ifndef MESH_H
-#define MESH_H
-
+#pragma once
 #include "Node.h"
 #include<vector> 
 
@@ -21,7 +19,7 @@ namespace mesh
 				};
 
 				//da capire come implementarlo
-				void render() override; 
+				void render(const glm::mat4 &worldMatrix) const override;
 				/*
 					 capire come fare in modo che venga disegnata la mesh, quindi capire he tipo di triangolo costruire etc. 
 					 Chiedere al prof come poterlo implementare.
@@ -33,6 +31,5 @@ namespace mesh
 			 std::vector <Vertex > verticies;
 	 };
 }
-#endif
 
 

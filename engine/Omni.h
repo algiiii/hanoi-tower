@@ -9,6 +9,7 @@ namespace omni
 	public:
 		Omni(unsigned int nr) : Light(nr) {};
 		~Omni() = default;
+		void render(const glm::mat4 &worldMatrix) const override;
 	};
 }
 
