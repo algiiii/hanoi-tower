@@ -1,26 +1,21 @@
-
-#ifndef OBJECT_H
-#define OBJECT_H
+#pragma once
 #include<string>
-
+#include <glm/glm.hpp>
 
 namespace obj
 {
 	 class Object
 	 {
 	 public: 
-		  unsigned int  getId();
+		  unsigned int getId();
 		  void setId(unsigned int newId);
 		  std::string getName();
 		  void setName(std::string newName);
-		  ~Object();
-		virtual  void render()  = 0;
-	 private: 
-		  std::string name; 
+		  virtual ~Object() = default;
+		virtual void render(const glm::mat4& worldMatrix)  = 0;
+	 private:
+		  std::string name;
 		  unsigned int id;
 	 };
 
 }
-
-
-#endif

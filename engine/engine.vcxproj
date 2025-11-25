@@ -80,24 +80,32 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Base.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Directional.cpp" />
     <ClCompile Include="engine.cpp" />
+    <ClCompile Include="List.cpp" />
     <ClCompile Include="Material.cpp" />
     <ClCompile Include="Light.cpp" />
     <ClCompile Include="Node.cpp" />
     <ClCompile Include="Object.cpp" />
     <ClCompile Include="Omni.cpp" />
+    <ClCompile Include="Orthographic.cpp" />
+    <ClCompile Include="Perspective.cpp" />
     <ClCompile Include="Spot.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Base.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Directional.h" />
     <ClInclude Include="engine.h" />
+    <ClInclude Include="List.h" />
     <ClInclude Include="Material.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="Node.h" />
     <ClInclude Include="Object.h" />
+    <ClInclude Include="Orthographic.h" />
+    <ClInclude Include="Perspective.h" />
     <ClInclude Include="Texture.h" />
     <ClInclude Include="Light.h" />
     <ClInclude Include="Omni.h" />

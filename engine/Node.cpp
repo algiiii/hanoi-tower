@@ -22,7 +22,6 @@ void Node::setMatrix(glm::mat4 newMatrix)
 	 this->matrix = newMatrix;
 }
 
-
 //PARENT METHODS MANAGEMENT
 Node* Node::getParent()
 {
@@ -116,4 +115,9 @@ void Node::removeChildById(unsigned int id) {
 				}),
 		  children.end()
 	 );
+}
+
+vector<Node*> Node::getChildren()
+{
+	 return this->children;
 }

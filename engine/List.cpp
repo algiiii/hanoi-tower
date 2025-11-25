@@ -1,0 +1,26 @@
+#include "List.h"
+#include "GL/freeglut.h"
+
+void List::pass(Node* node, glm::mat4 M) {
+	// Update current transformation:
+	M = M * node->getMatrix();
+	// Append this node to the list:
+	Instance inst{};
+	inst.nodePtr = node;
+	inst.nodeWorldMatrix = M;
+	this->instances.push_back(inst);
+	// Recursively pass all child nodes:
+	for (auto& childNode : node->getChildren()){
+		this->pass(childNode, M);
+	}
+}
+
+void List::render(const glm::mat4 &C) {
+	// Make sure the list is sorted at this point…
+
+	for (auto& inst : this->instances)
+	{
+		glm::mat4 modelview = C * inst.nodeWorldMatrix;
+		inst.nodePtr->render(modelview);
+	}
+}
