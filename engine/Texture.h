@@ -11,7 +11,7 @@ namespace texture
 	 {
 	 public:
 		  void loadFromFile(std::string path); 
-		  void render() override; 
+		  void render(const glm::mat4& worldMatrix) override;
 	 private:
 	 
 				

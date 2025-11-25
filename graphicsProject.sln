@@ -5,7 +5,7 @@ VisualStudioVersion = 17.11.35303.130
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "engine", "engine\engine.vcxproj", "{27BE4307-969D-400A-867F-C9127AB743AF}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "client", "client\client.vcxproj", "{5DA1204A-685C-464E-BA56-C6327319CBFA}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "client", "client\client.vcxproj", "{F01DCF25-FDBF-4D8C-9402-6438A588BC0C}"
 	ProjectSection(ProjectDependencies) = postProject
 		{27BE4307-969D-400A-867F-C9127AB743AF} = {27BE4307-969D-400A-867F-C9127AB743AF}
 	EndProjectSection
@@ -20,10 +20,10 @@ Global
 		{27BE4307-969D-400A-867F-C9127AB743AF}.Debug|x64.Build.0 = Debug|x64
 		{27BE4307-969D-400A-867F-C9127AB743AF}.Release|x64.ActiveCfg = Release|x64
 		{27BE4307-969D-400A-867F-C9127AB743AF}.Release|x64.Build.0 = Release|x64
-		{5DA1204A-685C-464E-BA56-C6327319CBFA}.Debug|x64.ActiveCfg = Debug|x64
-		{5DA1204A-685C-464E-BA56-C6327319CBFA}.Debug|x64.Build.0 = Debug|x64
-		{5DA1204A-685C-464E-BA56-C6327319CBFA}.Release|x64.ActiveCfg = Release|x64
-		{5DA1204A-685C-464E-BA56-C6327319CBFA}.Release|x64.Build.0 = Release|x64
+		{F01DCF25-FDBF-4D8C-9402-6438A588BC0C}.Debug|x64.ActiveCfg = Debug|x64
+		{F01DCF25-FDBF-4D8C-9402-6438A588BC0C}.Debug|x64.Build.0 = Debug|x64
+		{F01DCF25-FDBF-4D8C-9402-6438A588BC0C}.Release|x64.ActiveCfg = Release|x64
+		{F01DCF25-FDBF-4D8C-9402-6438A588BC0C}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

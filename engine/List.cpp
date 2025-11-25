@@ -10,12 +10,12 @@ void List::pass(Node* node, glm::mat4 M) {
 	inst.nodeWorldMatrix = M;
 	this->instances.push_back(inst);
 	// Recursively pass all child nodes:
-	for (Node& childNode : node->getChildren()){
-		this->pass(&childNode, M);
+	for (auto& childNode : node->getChildren()){
+		this->pass(childNode, M);
 	}
 }
 
-void List::render(const glm::mat4& C) {
+void List::render(const glm::mat4 &C) {
 	// Make sure the list is sorted at this point…
 
 	for (auto& inst : this->instances)

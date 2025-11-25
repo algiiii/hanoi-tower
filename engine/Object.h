@@ -12,7 +12,7 @@ namespace obj
 		  std::string getName();
 		  void setName(std::string newName);
 		  virtual ~Object() = default;
-		virtual void render(const glm::mat4& C)  = 0;
+		virtual void render(const glm::mat4& worldMatrix)  = 0;
 	 private:
 		  std::string name;
 		  unsigned int id;
