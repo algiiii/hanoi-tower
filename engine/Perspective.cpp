@@ -1,12 +1,8 @@
 #include "Perspective.h"
 #include <GL/freeglut.h>
 
-Perspective::Perspective(float nearPlane, float farPlane, float width, float height, float fov) {
-	 setNearPlane(nearPlane);
-	 setFarPlane(farPlane);
-	 setWidth(width);
-	 setHeight(height);
-	 setFov(fov);
+Perspective::Perspective(std::string name, Node* parent, glm::mat4 matrix, float nearPlane, float farPlane, float width, float height, float fov):Camera(name,parent,matrix,nearPlane,farPlane,width,height,fov){
+
 }
 
 void Perspective::render(const glm::mat4 &worldMatrix) const {

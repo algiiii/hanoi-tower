@@ -1,12 +1,8 @@
 #include "Orthographic.h"
-#include <GL/freeglut.h>
 
-Orthographic::Orthographic(float nearPlane, float farPlane, float width, float height, float fov) {
-	 setNearPlane(nearPlane);
-	 setFarPlane(farPlane);
-	 setWidth(width);
-	 setHeight(height);
-	 setFov(fov);
+
+Orthographic::Orthographic(std::string name, Node* parent, glm::mat4 matrix, float nearPlane, float farPlane, float width, float height, float fov):Camera(name,parent,matrix,nearPlane,farPlane,width,height,fov){
+	 
 }
 
 void Orthographic::render(const glm::mat4 &worldMatrix) const {

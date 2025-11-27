@@ -1,10 +1,16 @@
 #include"Node.h"
-#include"GL/freeglut.h"
+
 
 using namespace std; 
 using namespace node; 
 
 
+
+Node::Node(string name, Node* parent, glm::mat4 matrix): Object(name)
+{ 
+	 this->parent = parent; 
+	 this->matrix = matrix; 
+}
 //DISTRUTTORE 
 Node::~Node() {
 	

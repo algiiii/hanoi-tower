@@ -1,20 +1,20 @@
 #include "Object.h"
 using namespace obj; 
-using namespace std;
+ 
+Object::Object(std::string name)
+{
+	 this->name = name; 
+	 id = nextId++;
+}; 
 
 unsigned int Object::getId() {
 	 return this->id; 
 }
 
-string Object::getName() {
+std:: string Object::getName() {
 	 return this->name;
 }
-
-void Object::setId(unsigned int newId)
-{
-	 this->id = newId; 
-}
-void Object::setName(string newName)
+void Object::setName(std:: string newName)
 {
 	 this->name = newName;
 }

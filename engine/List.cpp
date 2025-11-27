@@ -1,6 +1,16 @@
 #include "List.h"
 #include "GL/freeglut.h"
 
+
+List::List(string name) :  Object(name)
+{
+
+}
+void List::increaseLightNumber()
+{
+	 this->numberLights++; 
+}
+
 void List::pass(Node* node, glm::mat4 M) {
 	// Update current transformation:
 	M = M * node->getMatrix();

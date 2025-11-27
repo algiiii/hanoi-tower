@@ -1,6 +1,18 @@
 #include "Material.h"
 
 using namespace material; 
+
+
+Material::Material(std::string name, glm::vec4 emission, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float shiness):Object(name)
+{
+	 this->emission = emission; 
+	 this->ambient = ambient; 
+	 this->diffuse = diffuse; 
+	 this->specular = specular; 
+	 this->shiness = shiness; 
+}
+
+
 void Material::setEmission(glm::vec4 newEmission) {
  
 	 this->emission = newEmission;

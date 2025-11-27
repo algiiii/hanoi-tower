@@ -9,10 +9,13 @@
 
 //INClude freeglut
 #include <GL/freeglut.h>
-
+#include <string>
 namespace material
 {
 	 class Material : public obj::Object {
+
+
+		  Material(std::string name, glm::vec4 emission, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float shiness); 
 		  void setEmission(glm::vec4 newEmission);
 		  void setAmbient(glm::vec4 newAmbient);
 		  void setDiffuse(glm::vec4 newDiffuse);
@@ -33,6 +36,6 @@ namespace material
 		  glm::vec4 diffuse; 
 		  glm::vec4 specular; 
 		  //deve essere un valore da 1- 100
-		  float shiness;
+		  float shiness; 
 	 };
 }
