@@ -7,8 +7,8 @@ namespace omni
 {
 	class Omni : public light::Light {
 	public:
-		Omni(unsigned int nr) : Light(nr) {};
-		~Omni() = default;
+		Omni(unsigned int nr);
+		~Omni();
 	};
 }
 

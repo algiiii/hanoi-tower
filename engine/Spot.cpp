@@ -2,14 +2,14 @@
 
 using namespace spot;
 
-//Spot::Spot(unsigned int nr, float cutoff) : Light(nr) {
+Spot::Spot(unsigned int nr, float cutoff) : Light(nr) {
 	//per ora setto un valore base, in future da valutare eccezioni
-	//this->cutoff = cutoffChecker(cutoff);
-//}
+	this->cutoff = cutoffChecker(cutoff);
+}
 
-//Spot::~Spot() {}
+Spot::~Spot() {
 	//do something
-
+}
 
 float Spot::cutoffChecker(float cutoff) {
 	if (cutoff >= 0 && cutoff <= 90)
