@@ -7,8 +7,6 @@ Omni::Omni(string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber
 	//being OMNI, the W in position needs to be 1!
 	setW(1.0f);
 
-	glLightfv(getLightEnum(lightNumber), GL_POSITION, glm::value_ptr(getPosition()));
-	glLightfv(getLightEnum(lightNumber), GL_SPOT_CUTOFF, &cutoff);
 };
 
 Omni::~Omni() {}
@@ -16,4 +14,9 @@ Omni::~Omni() {}
 
 void Omni::render(const glm::mat4& worldMatrix) const {
 	//da fare con render ricorsivo
+	Light::render(worldMatrix);
+
+	GLenum nr = getLightEnum(lightNumber);
+	glLightfv(nr, GL_POSITION, glm::value_ptr(getPosition()));
+	glLightfv(nr, GL_SPOT_CUTOFF, &cutoff);
 }
