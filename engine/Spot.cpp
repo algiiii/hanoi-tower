@@ -2,9 +2,12 @@
 
 using namespace spot;
 
-Spot::Spot(unsigned int nr, float cutoff) : Light(nr) {
+Spot::Spot(string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float cutoff, glm::vec3 direction) : Light(name, parent, matrix, lightNumber, ambient, diffuse, specular) {
 	//per ora setto un valore base, in future da valutare eccezioni
 	this->cutoff = cutoffChecker(cutoff);
+	setW(1.0f);
+
+	this->direction = direction;
 }
 
 Spot::~Spot() {
@@ -26,7 +29,20 @@ float Spot::getCutoff() {
 	return this->cutoff;
 }
 
+glm::vec3 Spot::getDirection() {
+	return this->direction;
+}
+
+void Spot::setDirection(glm::vec3 newDir) {
+	this->direction = newDir;
+}
+
 void Spot::render(const glm::mat4& worldMatrix) const {
 	Node::render(worldMatrix);
 	//implementazione della luce spot
+
+	GLenum nr = getLightEnum(lightNumber);
+	glLightfv(nr, GL_POSITION, glm::value_ptr(getPosition()));
+	glLightfv(nr, GL_SPOT_CUTOFF, &cutoff);
+	glLightfv(nr, GL_SPOT_DIRECTION, glm::value_ptr(direction));
 }
