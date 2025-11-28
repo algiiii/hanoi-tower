@@ -10,7 +10,13 @@ material::Material* Mesh::getMaterial()
 {
 	 return this->material;
 }
+
 */
+
+Mesh::Mesh(std::string name, Node* parent, glm::mat4 matrix) :Node(name, parent, matrix)
+{
+}; 
+
 
 void Mesh::render(const glm::mat4& C) const {
 	//Da implementare
