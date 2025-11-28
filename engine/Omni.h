@@ -11,7 +11,8 @@ namespace omni
 		~Omni() = default;
 		virtual void render(const glm::mat4 &worldMatrix) const override;
 
-
+	private:
+		float cutoff = 180.0f; //hardcoded as it should
 	};
 }
 
