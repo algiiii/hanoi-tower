@@ -2,7 +2,7 @@
 
 using namespace light;
 
-inline GLenum getLightEnum(int index) {
+GLenum Light::getLightEnum(int index) {
 	return static_cast<GLenum>(GL_LIGHT0 + index);
 }
 
