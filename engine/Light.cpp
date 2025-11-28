@@ -33,17 +33,3 @@ glm::vec4 Light::getSpecular() {
 	return this->specular;
 }
 
-
-void Light::render() {
-
-	//evitare effetto scanner
-	glLightModelf(GL_LIGHT_MODEL_LOCAL_VIEWER, 1.0f);
-
-	glm::vec4 ambient(1.0f, 1.0f, 1.0f, 1.0f);
-	glm::vec4 diffuse(1.0f, 1.0f, 1.0f, 1.0f);
-	glm::vec4 specular(1.0f, 1.0f, 1.0f, 1.0f);
-	glLightfv(GL_LIGHT1, GL_AMBIENT, glm::value_ptr(ambient));
-	glLightfv(GL_LIGHT1, GL_DIFFUSE, glm::value_ptr(diffuse));
-	glLightfv(GL_LIGHT1, GL_SPECULAR, glm::value_ptr(specular));
-}
-

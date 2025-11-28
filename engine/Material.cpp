@@ -1,6 +1,18 @@
 #include "Material.h"
 
 using namespace material; 
+
+
+Material::Material(std::string name, glm::vec4 emission, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float shiness):Object(name)
+{
+	 this->emission = emission; 
+	 this->ambient = ambient; 
+	 this->diffuse = diffuse; 
+	 this->specular = specular; 
+	 this->shiness = shiness; 
+}
+
+
 void Material::setEmission(glm::vec4 newEmission) {
  
 	 this->emission = newEmission;
@@ -46,7 +58,7 @@ float Material::getShiness()
 {
 	 return this->shiness; 
 }
-void Material::render(const glm::mat4& worldMatrix)
+void Material::render(const glm::mat4& worldMatrix) const
 {
 	 /*capire se è giusto teoricamente dovrebbe essere corretto*/
 	 glMaterialfv(GL_FRONT_AND_BACK, GL_EMISSION, glm::value_ptr(this->emission));

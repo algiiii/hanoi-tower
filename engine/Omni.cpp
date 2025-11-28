@@ -8,4 +8,8 @@ Omni::Omni(unsigned int nr) : Light(nr) {
 
 Omni::~Omni() {
 	//qualcosa
+
+void Omni::render(const glm::mat4& worldMatrix) const {
+	Node::render(worldMatrix);
+	//implementazione della luce omnidirezionale
 }

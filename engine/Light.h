@@ -1,5 +1,4 @@
-#ifndef LIGHT_H
-#define LIGHT_H
+#pragma once
 
 #include "Node.h"
 
@@ -23,7 +22,7 @@ namespace light
 		glm::vec4 getSpecular();
 
 		//virtual, so Light is abstract
-		void render();
+		virtual void render(const glm::mat4 &worldMatrix) const override = 0;
 
 
 	private:
@@ -34,5 +33,3 @@ namespace light
 		glm::vec4 specular;
 	};
 }
-
-#endif

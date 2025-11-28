@@ -1,9 +1,16 @@
 #include"Node.h"
 
+
 using namespace std; 
 using namespace node; 
 
 
+
+Node::Node(string name, Node* parent, glm::mat4 matrix): Object(name)
+{ 
+	 this->parent = parent; 
+	 this->matrix = matrix; 
+}
 //DISTRUTTORE 
 Node::~Node() {
 	
@@ -120,4 +127,11 @@ void Node::removeChildById(unsigned int id) {
 vector<Node*> Node::getChildren()
 {
 	 return this->children;
+}
+
+
+//void ENG_API Node::render(const glm::mat4& worldMatrix) {   fare import!
+void Node::render(const glm::mat4 &worldMatrix) const {
+	glMatrixMode(GL_MODELVIEW);
+	glLoadMatrixf(glm::value_ptr(worldMatrix));
 }

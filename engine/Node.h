@@ -1,6 +1,5 @@
 
-#ifndef NODE_H
-#define NODE_H
+#pragma once
 
 #include "Object.h"
 
@@ -11,7 +10,7 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-
+#include"GL/freeglut.h"
 using namespace std;
 
 namespace node
@@ -19,6 +18,7 @@ namespace node
 
 	 class Node :public obj::Object{
 	 public: 
+		  Node(string name,Node* parent, glm::mat4 matrix);
 		  void setMatrix(glm::mat4 newMatrix);
 		  ~Node();
 		  Node* getParent();
@@ -41,12 +41,11 @@ namespace node
 		  Node* getChildByIndex(unsigned int index);
 		  Node* getChildById(unsigned int  id);
 
+		  void render(const glm::mat4 &worldMatrix) const override;
+
 	 private: 
 		  glm::mat4 matrix; 
 		  std::vector<Node*> children;
 		  Node* parent; 
 	 };
 }
-
-
-#endif; 

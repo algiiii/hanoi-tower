@@ -1,5 +1,16 @@
 #include "Camera.h"
 
+
+Camera::Camera(std::string name, Node* parent, glm::mat4 matrix, float nearPlane, float farPlane, float width, float height, float fov) : Node(name, parent, matrix)
+{
+	 this->nearPlane = nearPlane; 
+	 this->farPlane = farPlane; 
+	 this->width = width; 
+	 this->height =height;
+	 this->fov = fov; 
+}
+
+
 void Camera::setNearPlane(float newNearPlane) {
 	 nearPlane = newNearPlane;
 }
