@@ -1,4 +1,6 @@
 #pragma once
+#ifndef LIGHT_H
+#define LIGHT_H
 
 #include "Node.h"
 
@@ -37,3 +39,5 @@ namespace light
 		glm::vec4 specular;
 	};
 }
+
+#endif
