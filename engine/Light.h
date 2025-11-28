@@ -10,7 +10,7 @@ namespace light
 {
 	class Light :public node::Node {
 	public:
-		Light(unsigned int lightNumber);
+		Light(string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular);
 		~Light() = default;
 
 		void setAmbient(glm::vec4 ambient);
@@ -21,9 +21,13 @@ namespace light
 		glm::vec4 getDiffuse();
 		glm::vec4 getSpecular();
 
+		glm::vec4 getPosition() const;
+
 		//virtual, so Light is abstract
 		virtual void render(const glm::mat4 &worldMatrix) const override = 0;
 
+	protected:
+		void setW(float w);
 
 	private:
 		unsigned int lightNumber;

@@ -6,11 +6,19 @@ inline GLenum getLightEnum(int index) {
 	return static_cast<GLenum>(GL_LIGHT0 + index);
 }
 
-Light::Light(unsigned int nr) : lightNumber(nr) {
+Light::Light(string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular) : Node(name, parent, matrix) {
 	//da valutare, perché facendo così ad ogni luce istanziata abilita la luce ??? 
+	this->ambient = ambient;
+	this->diffuse = diffuse;
+	this->specular = specular;
+
+	this->position = glm::vec4(0, 0, 0, 0); //need to automatically set W in children
+	
 	glEnable(GL_LIGHTING);
 
-	glEnable(getLightEnum(nr));
+	this->lightNumber = lightNumber;
+
+	glEnable(getLightEnum(lightNumber));
 }
 
 void Light::setAmbient(glm::vec4 a) {
@@ -31,5 +39,13 @@ glm::vec4 Light::getDiffuse() {
 }
 glm::vec4 Light::getSpecular() {
 	return this->specular;
+}
+
+void Light::setW(float w) {
+	this->position.w = w;
+}
+
+glm::vec4 Light::getPosition() const {
+	return this->position;
 }
 
