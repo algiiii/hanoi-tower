@@ -2,17 +2,53 @@
 
 namespace texture
 {
-	 Texture::Texture(std::string name):Object (name)
+	 Texture::Texture(std::string name) :Object(name)
 	 {
-		
-	 }
-	 void loadFromFile(std::string path)
-	 {
-	 
-	 }
-	 void render(const glm::mat4& worldMatrix) 
-	 {
-	 
-	 }
+		  id = nextId++;
 		  
+	 }
+
+
+	 void Texture::loadFromFile(std::string path)
+	 {	  
+		  std::ifstream file(path, std::ios::binary | std::ios::ate);
+		  if (!file) {
+				std::cerr << "Impossibile aprire il file: " << path << std::endl;
+				return;
+
+
+		  }
+
+		  std::streamsize size = file.tellg();
+		  file.seekg(0, std::ios::beg);
+		  this->data = new unsigned char[size];
+		  if (file.read((char*)this->data, size)) {
+				std::cout << "file caricato e salvato" << std::endl;
+
+		  }
+		  else {
+				std::cout << "impossibile caricare i dati dal file" << std::endl;
+				return; 
+		  }
+		  
+
+	 }
+	  void Texture::render()
+	 {
+			glGenTextures(1, &id);
+			glBindTexture(GL_TEXTURE_2D, id);
+			
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+		   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	 
+			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 256, 256, 0, GL_RGB,
+				 GL_UNSIGNED_BYTE, this->data);
+	 //da capire se mettere qui o in un altro metodo perchè devono essere ripetutete ad ogni frame
+			glBindTexture(GL_TEXTURE_2D, id);
+			glEnable(GL_TEXTURE_2D);
+
+	  }
+
 }
