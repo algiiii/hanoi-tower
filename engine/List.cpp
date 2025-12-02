@@ -1,5 +1,5 @@
 #include "List.h"
-#include "GL/freeglut.h"
+
 
 
 List::List(string name) :  Object(name)
@@ -20,6 +20,14 @@ void List::pass(Node* node, glm::mat4 M) {
 	inst.nodeWorldMatrix = M;
 	this->instances.push_back(inst);
 	// Recursively pass all child nodes:
+
+	if (dynamic_cast<light::Light*>(node) != nullptr) {
+		 this->instances.insert(this->instances.begin(), inst);
+	}
+	else {
+		 this->instances.push_back(inst);
+	}
+
 	for (auto& childNode : node->getChildren()){
 		this->pass(childNode, M);
 	}
