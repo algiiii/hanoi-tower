@@ -41,7 +41,7 @@ void Spot::render(const glm::mat4& worldMatrix) const {
 	Node::render(worldMatrix);
 	//implementazione della luce spot
 
-	GLenum nr = getLightEnum(lightNumber);
+	GLenum nr = getLightEnum(getLightNumber());
 	glLightfv(nr, GL_POSITION, glm::value_ptr(getPosition()));
 	glLightfv(nr, GL_SPOT_CUTOFF, &cutoff);
 	glLightfv(nr, GL_SPOT_DIRECTION, glm::value_ptr(direction));

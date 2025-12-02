@@ -8,7 +8,7 @@ namespace spot
 	class Spot : public light::Light {
 	public:
 		Spot(string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float cutoff, glm::vec3 direction);
-		~Spot() = default;
+		~Spot();
 
 		void setCutoff(float newCutoff);
 		float getCutoff();

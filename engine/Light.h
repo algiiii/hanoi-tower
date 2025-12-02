@@ -31,13 +31,19 @@ namespace light
 	protected:
 		void setW(float w);
 		GLenum getLightEnum(unsigned int index) const;
-		unsigned int lightNumber;
+
+		unsigned int getLightNumber() const;
+
+		//TODO check che correctness of exposing this
+		void setLightNumber(unsigned int nr);
 
 	private:
 		glm::vec4 position; //keep private
 		glm::vec4 ambient;
 		glm::vec4 diffuse;
 		glm::vec4 specular;
+
+		unsigned int lightNumber;
 	};
 }
 

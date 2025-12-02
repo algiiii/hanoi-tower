@@ -14,9 +14,8 @@ Omni::~Omni() {}
 
 void Omni::render(const glm::mat4& worldMatrix) const {
 	//da fare con render ricorsivo
-	Light::render(worldMatrix);
 
-	GLenum nr = getLightEnum(lightNumber);
+	GLenum nr = getLightEnum(getLightNumber());
 	glLightfv(nr, GL_POSITION, glm::value_ptr(getPosition()));
 	glLightfv(nr, GL_SPOT_CUTOFF, &cutoff);
 }

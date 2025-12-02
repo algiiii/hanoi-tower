@@ -8,7 +8,7 @@ namespace omni
 	class Omni : public light::Light {
 	public:
 		Omni(string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular);
-		~Omni() = default;
+		~Omni();
 		virtual void render(const glm::mat4 &worldMatrix) const override;
 
 	private:

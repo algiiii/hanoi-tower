@@ -2,7 +2,7 @@
 
 using namespace light;
 
-GLenum Light::getLightEnum(unsigned int index) {
+GLenum Light::getLightEnum(unsigned int index) const {
 	return static_cast<GLenum>(GL_LIGHT0 + index);
 }
 
@@ -47,5 +47,15 @@ void Light::setW(float w) {
 
 glm::vec4 Light::getPosition() const {
 	return this->position;
+}
+
+
+
+unsigned int Light::getLightNumber() const {
+	return this->lightNumber;
+}
+
+void Light::setLightNumber(unsigned int nr) {
+	this->lightNumber = nr;
 }
 

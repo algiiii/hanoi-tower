@@ -18,6 +18,6 @@ void Directional::render(const glm::mat4& worldMatrix) const {
 	Node::render(worldMatrix);
 	//implementazione della luce direzionale
 
-	GLenum nr = getLightEnum(lightNumber);
+	GLenum nr = getLightEnum(getLightNumber());
 	glLightfv(nr, GL_POSITION, glm::value_ptr(getPosition()));
 }
