@@ -20,7 +20,7 @@ namespace texture
 		  void loadFromFile(std::string path); 
 		  void render(); 
 	 private:
-	 
+			 
 		  unsigned char* data;
 		  unsigned int id;
 		  static int nextId;

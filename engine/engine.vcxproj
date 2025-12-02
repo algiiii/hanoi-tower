@@ -94,6 +94,7 @@
     <ClCompile Include="Orthographic.cpp" />
     <ClCompile Include="Perspective.cpp" />
     <ClCompile Include="Spot.cpp" />
+    <ClCompile Include="Texture.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Base.h" />
