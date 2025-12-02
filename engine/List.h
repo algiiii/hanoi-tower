@@ -1,8 +1,10 @@
 #pragma once
 #include "Object.h"
 #include "Node.h"
+#include "Light.h"
 #include <glm/glm.hpp>
 
+#include "GL/freeglut.h"
 using namespace node;
 using namespace obj;
 
