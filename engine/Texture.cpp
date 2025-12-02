@@ -4,7 +4,7 @@ namespace texture
 {
 	 Texture::Texture(std::string name) :Object(name)
 	 {
-		  id = nextId++;
+		  data = new unsigned char[];
 		  
 	 }
 
@@ -35,8 +35,9 @@ namespace texture
 	 }
 	  void Texture::render()
 	 {
-			glGenTextures(1, &id);
-			glBindTexture(GL_TEXTURE_2D, id);
+			unsigned int newId = Object::getId();
+			glGenTextures(1, &newId);
+			glBindTexture(GL_TEXTURE_2D, Object::getId());
 			
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
 		   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
@@ -46,7 +47,7 @@ namespace texture
 			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 256, 256, 0, GL_RGB,
 				 GL_UNSIGNED_BYTE, this->data);
 	 //da capire se mettere qui o in un altro metodo perchè devono essere ripetutete ad ogni frame
-			glBindTexture(GL_TEXTURE_2D, id);
+			glBindTexture(GL_TEXTURE_2D, Object::getId());
 			glEnable(GL_TEXTURE_2D);
 
 	  }

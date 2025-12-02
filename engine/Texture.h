@@ -22,7 +22,6 @@ namespace texture
 	 private:
 			 
 		  unsigned char* data;
-		  unsigned int id;
-		  static int nextId;
+	
 	 };
 }
