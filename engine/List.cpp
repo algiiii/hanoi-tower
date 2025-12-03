@@ -1,17 +1,18 @@
-#include "List.h"
-#include "GL/freeglut.h"
+#include "engine.h"
+
+#include <GL/freeglut.h>
 
 
-List::List(std::string name) :  Object(name)
+Eng::List::List(std::string name) :  Object(name)
 {
 
 }
-void List::increaseLightNumber()
+void Eng::List::increaseLightNumber()
 {
 	 this->numberLights++; 
 }
 
-void List::pass(Node* node, glm::mat4 M) {
+void Eng::List::pass(Node* node, glm::mat4 M) {
 	// Update current transformation:
 	M = M * node->getMatrix();
 	// Append this node to the list:
@@ -25,7 +26,7 @@ void List::pass(Node* node, glm::mat4 M) {
 	}
 }
 
-void List::render(const glm::mat4 &C) const {
+void Eng::List::render(const glm::mat4 &C) const {
 	// Make sure the list is sorted at this point…
 
 	for (auto& inst : this->instances)

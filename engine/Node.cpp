@@ -1,17 +1,14 @@
-#include"Node.h"
+#include"engine.h"
 
+#include <GL/freeglut.h>
 
-using namespace node; 
-
-
-
-Node::Node(std::string name, Node* parent, glm::mat4 matrix): Object(name)
+Eng::Node::Node(std::string name, Node* parent, glm::mat4 matrix): Object(name)
 { 
 	 this->parent = parent; 
 	 this->matrix = matrix; 
 }
 //DISTRUTTORE 
-Node::~Node() {
+Eng::Node::~Node() {
 	
 	 for (Node* child : children) {
 		  delete child;
@@ -20,32 +17,32 @@ Node::~Node() {
 
 }
 //MATRIX MANAGEMENT
-glm::mat4 Node::getMatrix() {
+glm::mat4 Eng::Node::getMatrix() {
 	 return this->matrix;
 }
-void Node::setMatrix(glm::mat4 newMatrix)
+void Eng::Node::setMatrix(glm::mat4 newMatrix)
 {
 	 this->matrix = newMatrix;
 }
 
 //PARENT METHODS MANAGEMENT
-Node* Node::getParent()
+Eng::Node* Eng::Node::getParent()
 {
 	 return this->parent;
 }
 
-void Node::setParent(Node* newParent)
+void Eng::Node::setParent(Node* newParent)
 {
 	 this->parent = newParent;
 }
 
 // WORLD COORDINATES MATRIX  MANAGEMENT
-void Node::setWorldCoordinates(glm::mat4 worldCoordsMatrix)
+void Eng::Node::setWorldCoordinates(glm::mat4 worldCoordsMatrix)
 {
 	 this->matrix = worldCoordsMatrix;
 }
 
-glm::mat4 Node::getWorldCoordinates()
+glm::mat4 Eng::Node::getWorldCoordinates()
 {
 	 glm::mat4 tmp; 
 	
@@ -59,25 +56,25 @@ glm::mat4 Node::getWorldCoordinates()
 
 
 //CHILDREN MANAGEMENT
-unsigned int Node::getChildrenSize()
+unsigned int Eng::Node::getChildrenSize()
 {
 	 return children.size();
 }
 
-void Node::addChild(Node* newChild)
+void Eng::Node::addChild(Node* newChild)
 {
 	 if (newChild != NULL)
 		  children.push_back(newChild);
 
 }
 
-Node* Node::getChildByIndex(unsigned int index)
+Eng::Node* Eng::Node::getChildByIndex(unsigned int index)
 {	 
 	 return children.at(index);
 	 
 }
 
-Node* Node::getNodeByName(std::string name)
+Eng::Node* Eng::Node::getNodeByName(std::string name)
 {	 
 	 Node* tmp = NULL;
 	
@@ -92,7 +89,7 @@ Node* Node::getNodeByName(std::string name)
 }
 
 
-Node* Node::getChildById(unsigned int  id)
+Eng::Node* Eng::Node::getChildById(unsigned int  id)
 {
 	 Node* tmp = NULL;
 	 for (int i = 0; i < (this->getChildrenSize() - 1); i++)
@@ -105,7 +102,7 @@ Node* Node::getChildById(unsigned int  id)
 }
 
 
-void Node::removeChildByIndex(unsigned int index)
+void Eng::Node::removeChildByIndex(unsigned int index)
 {
 	 if (index >= 0 && index < this->getChildrenSize())
 		  children.erase(children.begin() + index);
@@ -113,7 +110,7 @@ void Node::removeChildByIndex(unsigned int index)
 }
 
 
-void Node::removeChildById(unsigned int id) {
+void Eng::Node::removeChildById(unsigned int id) {
 
 	 children.erase(
 		  std::remove_if(children.begin(), children.end(), [id](Node* n) {
@@ -123,14 +120,14 @@ void Node::removeChildById(unsigned int id) {
 	 );
 }
 
-std::vector<Node*> Node::getChildren()
+std::vector<Eng::Node*> Eng::Node::getChildren()
 {
 	 return this->children;
 }
 
 
 //void ENG_API Node::render(const glm::mat4& worldMatrix) {   fare import!
-void Node::render(const glm::mat4 &worldMatrix) const {
+void Eng::Node::render(const glm::mat4 &worldMatrix) const {
 	glMatrixMode(GL_MODELVIEW);
 	glLoadMatrixf(glm::value_ptr(worldMatrix));
 }

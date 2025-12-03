@@ -1,15 +1,5 @@
 #pragma once
-#include "Object.h"
-#include "Texture.h"
-#include<vector>
-// INCLUDE GLM
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp>
-
-namespace material
-{
-	 class Material : public obj::Object {
+	 class ENG_API Material : public Eng::Object {
 
 
 		  Material(std::string name, glm::vec4 emission, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float shiness); 
@@ -27,7 +17,7 @@ namespace material
 		  ~Material() = default;
 	 
 	 private: 
-		  texture::Texture* texture;
+		 Eng::Texture* texture;
 		  glm::vec4 emission;
 		  glm::vec4 ambient; 
 		  glm::vec4 diffuse; 
@@ -35,4 +25,3 @@ namespace material
 		  //deve essere un valore da 1- 100
 		  float shiness; 
 	 };
-}

@@ -1,12 +1,7 @@
 #pragma once
-#include "Object.h"
-#include "Node.h"
-#include <glm/glm.hpp>
 
-using namespace node;
-using namespace obj;
 
-class List : public Object {
+class ENG_API List : public Eng::Object {
 	struct Instance {
 		Node* nodePtr;
 		glm::mat4 nodeWorldMatrix;

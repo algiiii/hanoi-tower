@@ -1,17 +1,9 @@
 
 #pragma once
-#include "Object.h"
-#include<string.h>
-#include <windows.h> 
-#include <GL/gl.h>
-#include <GL/glu.h>   
-#include <fstream>
-#include <vector>
-#include <iostream>
 
-namespace texture
-{
-	 class Texture : public obj::Object
+
+
+	 class ENG_API Texture : public Eng::Object
 	 {
 
 	 public:
@@ -24,4 +16,3 @@ namespace texture
 		  unsigned char* data;
 	
 	 };
-}

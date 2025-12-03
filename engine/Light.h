@@ -1,14 +1,6 @@
 #pragma once
-#ifndef LIGHT_H
-#define LIGHT_H
 
-#include "Node.h"
-
-
-
-namespace light
-{
-	class Light :public node::Node {
+	class ENG_API Light :public Eng::Node {
 	public:
 		Light(std::string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular);
 		~Light() = default;
@@ -16,7 +8,7 @@ namespace light
 		void setAmbient(glm::vec4 ambient);
 		void setDiffuse(glm::vec4 ambient);
 		void setSpecular(glm::vec4 ambient);
-
+		
 		glm::vec4 getAmbient();
 		glm::vec4 getDiffuse();
 		glm::vec4 getSpecular();
@@ -44,6 +36,4 @@ namespace light
 
 		unsigned int lightNumber;
 	};
-}
 
-#endif

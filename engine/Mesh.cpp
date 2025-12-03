@@ -7,9 +7,10 @@
 // ---------------------------------------------------
 
 //dopo per far caricare prima la parte sopra
-#include "Mesh.h"
+#include "engine.h"
 
-using namespace mesh;
+
+#include <GL/freeglut.h>
 /*
 void Mesh::setMaterial(material::Material* newMaterial) {
 
@@ -22,11 +23,11 @@ material::Material* Mesh::getMaterial()
 
 */
 
-Mesh::Mesh(std::string name, Node* parent, glm::mat4 matrix) :Node(name, parent, matrix)
+Eng::Mesh::Mesh(std::string name, Node* parent, glm::mat4 matrix) :Node(name, parent, matrix)
 {
 }; 
 
 
-void Mesh::render(const glm::mat4& C) const {
+void Eng::Mesh::render(const glm::mat4& C) const {
 	//Da implementare
 }

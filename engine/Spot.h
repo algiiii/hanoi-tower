@@ -1,13 +1,11 @@
 #ifndef SPOT_H
 #define SPOT_H
 
-#include "Light.h"
 
-namespace spot
-{
-	class Spot : public light::Light {
+
+	class  ENG_API Spot : public Eng::Light {
 	public:
-		Spot(std::string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float cutoff, glm::vec3 direction);
+		Spot(std::string name, Eng::Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float cutoff, glm::vec3 direction);
 		~Spot();
 
 		void setCutoff(float newCutoff);
@@ -23,6 +21,6 @@ namespace spot
 
 		float cutoffChecker(float cutoff);
 	};
-}
+
 
 #endif

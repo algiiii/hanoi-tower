@@ -1,10 +1,7 @@
 #pragma once 
-#include "Node.h"
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include<string>
 
-class Camera: public node::Node
+
+class  ENG_API Camera: public Eng::Node
 {
 public:
 	 Camera(std::string name, Node* parent, glm::mat4 matrix, float nearPlane, float farPlane, float width, float height, float fov); 

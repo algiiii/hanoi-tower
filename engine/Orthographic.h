@@ -1,9 +1,6 @@
 #pragma once
-#include "Camera.h"
-#include<string>
 
-#include <GL/freeglut.h>
-class Orthographic : public Camera
+class  ENG_API Orthographic : public Eng::Camera
 {
 	public:
 		Orthographic(std::string name, Node* parent, glm::mat4 matrix, float nearPlane, float farPlane, float width, float height, float fov);

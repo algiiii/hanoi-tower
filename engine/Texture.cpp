@@ -1,15 +1,15 @@
-#include "Texture.h"
+#include "engine.h"
 
-namespace texture
-{
-	 Texture::Texture(std::string name) :Object(name)
+#include <GL/freeglut.h>
+
+Eng::Texture::Texture(std::string name) :Object(name)
 	 {
 		  
 		  
 	 }
 
 
-	 void Texture::loadFromFile(std::string path)
+	 void Eng::Texture::loadFromFile(std::string path)
 	 {	  
 		  std::ifstream file(path, std::ios::binary | std::ios::ate);
 		  if (!file) {
@@ -33,7 +33,7 @@ namespace texture
 		  
 
 	 }
-	  void Texture::render()
+	  void Eng::Texture::render()
 	 {
 			unsigned int newId = Object::getId();
 			glGenTextures(1, &newId);
@@ -51,5 +51,3 @@ namespace texture
 			glEnable(GL_TEXTURE_2D);
 
 	  }
-
-}

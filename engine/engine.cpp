@@ -18,20 +18,11 @@
    #include <iostream>   
    #include <source_location>
 
+
+#include <GL/freeglut.h>
+
 //da valutare se lasciare qua
-#include "Object.h"
-#include "Node.h"
-#include "Mesh.h"
-#include "Material.h"
-#include "Texture.h"
-#include "Light.h"
-#include "Omni.h"
-#include "Spot.h"
-#include "Directional.h"
-#include "Camera.h"
-#include "Perspective.h"
-#include "Orthographic.h"
-#include "List.h"
+
 
 // Context params:
 int windowId;
@@ -82,6 +73,7 @@ void bababui()
 
     glutSwapBuffers();
 }
+
 
 
 
@@ -150,7 +142,7 @@ bool ENG_API Eng::Base::init(int argc, char* argv[])
       std::cout << "ERROR: engine already initialized" << std::endl;
       return false;
    }
-
+   
    // Here you can initialize most of the graphics engine's dependencies and default settings...
    glutInitDisplayMode(GLUT_RGB | GLUT_DOUBLE | GLUT_DEPTH);
    glutInitWindowPosition(100, 100);
