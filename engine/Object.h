@@ -1,10 +1,9 @@
 #pragma once
-#include<string>
-#include <glm/glm.hpp>
 
-namespace obj
-{
-	 class Object
+
+
+
+	 class  ENG_API Object
 	 {
 	 public: 
 		  Object(std::string name);
@@ -21,4 +20,3 @@ namespace obj
 		  unsigned int id;
 	 };
 
-}

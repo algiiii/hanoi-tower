@@ -1,30 +1,21 @@
 
 #pragma once
 
-#include "Object.h"
 
-#include<string>
-#include<vector>
+
 //include delle funzioni per GLM
 
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp>
-#include"GL/freeglut.h"
-using namespace std;
 
-namespace node
-{
 
-	 class Node :public obj::Object{
+	 class ENG_API Node :public Eng::Object{
 	 public: 
-		  Node(string name,Node* parent, glm::mat4 matrix);
+		  Node(std::string name,Node* parent, glm::mat4 matrix);
 		  void setMatrix(glm::mat4 newMatrix);
 		  ~Node();
 		  Node* getParent();
 		  void setParent(Node* newParent);
 
-		  vector<Node*> getChildren();
+		  std::vector<Node*> getChildren();
 
 		  unsigned int getChildrenSize();
 
@@ -48,4 +39,3 @@ namespace node
 		  std::vector<Node*> children;
 		  Node* parent; 
 	 };
-}

@@ -14,7 +14,15 @@
 
    // C/C++:         
    #include <memory> 
+#include <string>
+#include <vector>
+#include <stdio.h>
+#include <iostream>
+#include <fstream>
 
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 
 /////////////
@@ -46,6 +54,8 @@
 
 
 
+
+
 ///////////////
 // NAMESPACE //
 ///////////////
@@ -61,6 +71,19 @@ namespace Eng {
    // You can subinclude here other headers of your engine...
 
 
+    #include "Object.h"
+    #include "Node.h"
+    #include "Texture.h"
+    #include "Mesh.h"
+    #include "Material.h"
+    #include "Light.h"
+    #include "Omni.h"
+    #include "Spot.h"
+    #include "Directional.h"
+    #include "Camera.h"
+    #include "Perspective.h"
+    #include "Orthographic.h"
+    #include "List.h"
 
 ///////////////////////
 // MAIN ENGINE CLASS //
@@ -86,8 +109,12 @@ public: //
    static Base &getInstance();
 
    // Init/free:
-   bool init();
+   bool init(int argc, char* argv[]);
    bool free();   
+
+   void setDisplayCallback(void (*callback)());
+
+   void run();
 
 
 ///////////

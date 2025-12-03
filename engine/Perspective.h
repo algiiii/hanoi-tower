@@ -1,7 +1,6 @@
 #pragma once
-#include "Camera.h"
 
-class Perspective : public Camera
+class ENG_API Perspective : public Eng::Camera
 {
 	public:
 		Perspective(std::string name, Node* parent, glm::mat4 matrix, float nearPlane, float farPlane, float width, float height, float fov);

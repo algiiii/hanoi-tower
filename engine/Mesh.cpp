@@ -1,6 +1,16 @@
-#include "Mesh.h"
-//using namespace material;
-using namespace mesh;
+
+
+// --- BLOCCO CRITICO PER FIXARE GLI ERRORI WINDOWS ---
+#define WIN32_LEAN_AND_MEAN  // Esclude API Windows rare (come quelle che definiscono 'byte' in rpcndr.h)
+#define NOMINMAX             // Evita conflitti con std::min e std::max
+#include <GL/freeglut.h>     // Ora puoi includerlo in sicurezza
+// ---------------------------------------------------
+
+//dopo per far caricare prima la parte sopra
+#include "engine.h"
+
+
+#include <GL/freeglut.h>
 /*
 void Mesh::setMaterial(material::Material* newMaterial) {
 
@@ -13,11 +23,11 @@ material::Material* Mesh::getMaterial()
 
 */
 
-Mesh::Mesh(std::string name, Node* parent, glm::mat4 matrix) :Node(name, parent, matrix)
+Eng::Mesh::Mesh(std::string name, Node* parent, glm::mat4 matrix) :Node(name, parent, matrix)
 {
 }; 
 
 
-void Mesh::render(const glm::mat4& C) const {
+void Eng::Mesh::render(const glm::mat4& C) const {
 	//Da implementare
 }

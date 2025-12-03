@@ -1,20 +1,24 @@
-#include "Object.h"
-using namespace obj; 
+#include "engine.h"
+
+#include <GL/freeglut.h>
+
+//initialization of static variables
+unsigned int Eng::Object::nextId = 0;
  
-Object::Object(std::string name)
+Eng::Object::Object(std::string name)
 {
 	 this->name = name; 
 	 id = nextId++;
 }; 
 
-unsigned int Object::getId() {
+unsigned int Eng::Object::getId() {
 	 return this->id; 
 }
 
-std:: string Object::getName() {
+std::string Eng::Object::getName() {
 	 return this->name;
 }
-void Object::setName(std:: string newName)
+void Eng::Object::setName(std:: string newName)
 {
 	 this->name = newName;
 }

@@ -19,6 +19,15 @@
    #include <source_location>
 
 
+#include <GL/freeglut.h>
+
+//da valutare se lasciare qua
+
+
+// Context params:
+int windowId;
+
+
 
 /////////////////////////
 // RESERVED STRUCTURES //
@@ -31,7 +40,9 @@ struct Eng::Base::Reserved
 {
    // Flags:
    bool initFlag;
-   
+
+   //display cb from client
+   void (*displayCallback)();
 
    /**
     * Constructor.
@@ -39,6 +50,30 @@ struct Eng::Base::Reserved
    Reserved() : initFlag{ false } 
    {}
 };
+
+
+void bababui()
+{
+    glClearColor(0.5f, 0.6f, 0.1f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    glEnable(GL_DEPTH_TEST);
+
+    // Set a matrix to move our triangle: 
+    glm::mat4 translation = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -45.0f));
+
+    // Compute model matrix:
+    glm::mat4 f = translation;
+
+    // Set model matrix as current OpenGL matrix:
+    glLoadMatrixf(glm::value_ptr(f));
+
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glutSolidCube(10);
+
+    glutSwapBuffers();
+}
+
 
 
 
@@ -84,10 +119,22 @@ Eng::Base ENG_API &Eng::Base::getInstance()
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
+ * Set a display callback from the client environment
+ * @return void
+ */
+void ENG_API Eng::Base::setDisplayCallback(void (*callback)())
+{
+    reserved->displayCallback = callback;
+}
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
  * Init internal components. 
  * @return TF
  */
-bool ENG_API Eng::Base::init()
+bool ENG_API Eng::Base::init(int argc, char* argv[])
 {
    // Already initialized?
    if (reserved->initFlag)
@@ -95,13 +142,37 @@ bool ENG_API Eng::Base::init()
       std::cout << "ERROR: engine already initialized" << std::endl;
       return false;
    }
-
+   
    // Here you can initialize most of the graphics engine's dependencies and default settings...
+   glutInitDisplayMode(GLUT_RGB | GLUT_DOUBLE | GLUT_DEPTH);
+   glutInitWindowPosition(100, 100);
+
+   glutInit(&argc, argv);
+
+   glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
+
+   windowId = glutCreateWindow("PROGETTO GRAFICA");
+
+   // Global OpenGL settings:
+   glEnable(GL_DEPTH_TEST);
+   glEnable(GL_LIGHTING);
+   
+   glutDisplayFunc(bababui);
    
    // Done:
    std::cout << "[>] " << LIB_NAME << " initialized" << std::endl;
    reserved->initFlag = true;
    return true;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * RUn method that start the freeglutmainloop method
+ * @return TF
+ */
+void ENG_API Eng::Base::run()
+{
+     glutMainLoop();
 }
 
 
@@ -126,3 +197,5 @@ bool ENG_API Eng::Base::free()
    reserved->initFlag = false;
    return true;
 }
+
+
