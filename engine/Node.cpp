@@ -1,12 +1,11 @@
 #include"Node.h"
 
 
-using namespace std; 
 using namespace node; 
 
 
 
-Node::Node(string name, Node* parent, glm::mat4 matrix): Object(name)
+Node::Node(std::string name, Node* parent, glm::mat4 matrix): Object(name)
 { 
 	 this->parent = parent; 
 	 this->matrix = matrix; 
@@ -124,7 +123,7 @@ void Node::removeChildById(unsigned int id) {
 	 );
 }
 
-vector<Node*> Node::getChildren()
+std::vector<Node*> Node::getChildren()
 {
 	 return this->children;
 }

@@ -4,15 +4,13 @@
 
 #include "Node.h"
 
-// FreeGLUT:   
-#include <GL/freeglut.h>
 
 
 namespace light
 {
 	class Light :public node::Node {
 	public:
-		Light(string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular);
+		Light(std::string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular);
 		~Light() = default;
 
 		void setAmbient(glm::vec4 ambient);
@@ -30,7 +28,8 @@ namespace light
 
 	protected:
 		void setW(float w);
-		GLenum getLightEnum(unsigned int index) const;
+		//uint to avoid having to include freeglut client-side
+		unsigned int getLightEnum(unsigned int index) const;
 
 		unsigned int getLightNumber() const;
 

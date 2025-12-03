@@ -7,9 +7,6 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-//INClude freeglut
-#include <GL/freeglut.h>
-#include <string>
 namespace material
 {
 	 class Material : public obj::Object {

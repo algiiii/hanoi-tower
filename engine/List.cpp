@@ -2,7 +2,7 @@
 #include "GL/freeglut.h"
 
 
-List::List(string name) :  Object(name)
+List::List(std::string name) :  Object(name)
 {
 
 }

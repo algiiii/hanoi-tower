@@ -1,7 +1,8 @@
 #pragma once
 #include "Camera.h"
-#include <GL/freeglut.h>
 #include<string>
+
+#include <GL/freeglut.h>
 class Orthographic : public Camera
 {
 	public:

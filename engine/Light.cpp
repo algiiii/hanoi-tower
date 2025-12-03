@@ -1,12 +1,15 @@
 #include "Light.h"
 
+// FreeGLUT:   
+#include <GL/freeglut.h>
+
 using namespace light;
 
-GLenum Light::getLightEnum(unsigned int index) const {
+unsigned int Light::getLightEnum(unsigned int index) const {
 	return static_cast<GLenum>(GL_LIGHT0 + index);
 }
 
-Light::Light(string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular) : Node(name, parent, matrix) {
+Light::Light(std::string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular) : Node(name, parent, matrix) {
 	//da valutare, perché facendo così ad ogni luce istanziata abilita la luce ??? 
 	this->ambient = ambient;
 	this->diffuse = diffuse;

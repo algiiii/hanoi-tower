@@ -10,21 +10,20 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-#include"GL/freeglut.h"
-using namespace std;
+#include <GL/freeglut.h>
 
 namespace node
 {
 
 	 class Node :public obj::Object{
 	 public: 
-		  Node(string name,Node* parent, glm::mat4 matrix);
+		  Node(std::string name,Node* parent, glm::mat4 matrix);
 		  void setMatrix(glm::mat4 newMatrix);
 		  ~Node();
 		  Node* getParent();
 		  void setParent(Node* newParent);
 
-		  vector<Node*> getChildren();
+		  std::vector<Node*> getChildren();
 
 		  unsigned int getChildrenSize();
 

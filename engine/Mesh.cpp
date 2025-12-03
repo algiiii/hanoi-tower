@@ -1,5 +1,14 @@
+
+
+// --- BLOCCO CRITICO PER FIXARE GLI ERRORI WINDOWS ---
+#define WIN32_LEAN_AND_MEAN  // Esclude API Windows rare (come quelle che definiscono 'byte' in rpcndr.h)
+#define NOMINMAX             // Evita conflitti con std::min e std::max
+#include <GL/freeglut.h>     // Ora puoi includerlo in sicurezza
+// ---------------------------------------------------
+
+//dopo per far caricare prima la parte sopra
 #include "Mesh.h"
-//using namespace material;
+
 using namespace mesh;
 /*
 void Mesh::setMaterial(material::Material* newMaterial) {

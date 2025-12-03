@@ -1,6 +1,8 @@
 #include "Orthographic.h"
 
 
+
+
 Orthographic::Orthographic(std::string name, Node* parent, glm::mat4 matrix, float nearPlane, float farPlane, float width, float height, float fov):Camera(name,parent,matrix,nearPlane,farPlane,width,height,fov){
 	 
 }

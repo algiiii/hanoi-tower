@@ -46,6 +46,8 @@
 
 
 
+
+
 ///////////////
 // NAMESPACE //
 ///////////////
@@ -59,6 +61,7 @@ namespace Eng {
 //////////////   
 
    // You can subinclude here other headers of your engine...
+
 
 
 
@@ -86,8 +89,12 @@ public: //
    static Base &getInstance();
 
    // Init/free:
-   bool init();
+   bool init(int argc, char* argv[]);
    bool free();   
+
+   void setDisplayCallback(void (*callback)());
+
+   void run();
 
 
 ///////////

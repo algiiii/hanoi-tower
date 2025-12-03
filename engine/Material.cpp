@@ -1,5 +1,8 @@
 #include "Material.h"
 
+//INClude freeglut
+#include <GL/freeglut.h>
+
 using namespace material; 
 
 

@@ -17,6 +17,13 @@
    // C/C++:
    #include <iostream>
 
+/**
+ * Custom display callback
+ */
+void babaui() {
+	
+}
+
 
 
 //////////
@@ -37,7 +44,10 @@ int main(int argc, char *argv[])
 
    // Init engine:
    Eng::Base &eng = Eng::Base::getInstance();
-   eng.init();
+
+   eng.init(argc, argv);
+
+   eng.run();
 
    // Release engine:
    eng.free();

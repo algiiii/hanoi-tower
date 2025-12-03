@@ -13,7 +13,7 @@ class List : public Object {
 	};
 	public:
 		
-		 List(string name);
+		 List(std::string name);
 		 void increaseLightNumber(); 
 		 void pass(Node* node, glm::mat4 M);
 		void render(const glm::mat4 &C) const override;
