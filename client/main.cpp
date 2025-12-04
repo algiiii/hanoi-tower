@@ -151,20 +151,46 @@ Eng::Mesh* createCube(std::string name)
     return cube;
 }
 
+// 4. PIANO TASSELLATO (Per vedere bene le luci)
 Eng::Mesh* createPlane(std::string name)
 {
-    Eng::Mesh* plane = new Eng::Mesh(name, nullptr, glm::mat4(1.0f));
+    Eng::Mesh* mesh = new Eng::Mesh(name, nullptr, glm::mat4(1.0f));
     std::vector<Eng::Mesh::Vertex> data;
 
-    glm::vec3 p0(-100.0f, 0.0f, -100.0f);
-    glm::vec3 p1(-100.0f, 0.0f, +100.0f);
-    glm::vec3 p2(+100.0f, 0.0f, +100.0f);
-    glm::vec3 p3(+100.0f, 0.0f, -100.0f);
+    float size = 200.0f;        // Dimensione totale del piano
+    int subdivisions = 64;      // Numero di quadratini per lato (più alto = luce più precisa)
+    float step = size / subdivisions;
+    float start = -size / 2.0f; // Iniziamo da -100
 
-    addQuad(data, p0, p1, p2, p3, glm::vec3(0, 1, 0));
+    // Normale sempre verso l'alto
+    glm::vec3 normal(0.0f, 1.0f, 0.0f);
 
-    plane->setVertices(data);
-    return plane;
+    for (int x = 0; x < subdivisions; ++x)
+    {
+        for (int z = 0; z < subdivisions; ++z)
+        {
+            // Calcoliamo le coordinate dei 4 angoli del quadratino corrente
+            float x0 = start + x * step;
+            float z0 = start + z * step;
+            float x1 = x0 + step;
+            float z1 = z0 + step;
+
+            // Creiamo i 4 vertici
+            // p0: Basso-Sx, p1: Basso-Dx, p2: Alto-Dx, p3: Alto-Sx
+            // Nota: L'ordine dipende da come è fatto il tuo addQuad.
+            // Assumiamo che funzioni in senso antiorario o standard.
+            glm::vec3 p0(x0, 0.0f, z0);
+            glm::vec3 p1(x1, 0.0f, z0);
+            glm::vec3 p2(x1, 0.0f, z1);
+            glm::vec3 p3(x0, 0.0f, z1);
+
+            // Aggiungiamo il quadratino alla mesh
+            addQuad(data, p0, p1, p2, p3, normal);
+        }
+    }
+
+    mesh->setVertices(data);
+    return mesh;
 }
 
 
@@ -187,7 +213,7 @@ int main(int argc, char *argv[])
 
    std::vector<Eng::Mesh::Vertex> dati;
 
-    glm::vec3 camPos    = glm::vec3(30.0f, 10.0f, 10.0f);
+    glm::vec3 camPos    = glm::vec3(10.0f, 10.0f, 10.0f);
     glm::vec3 camTarget = glm::vec3(0.0f, 0.0f, 0.0f);
     glm::vec3 camUp     = glm::vec3(0.0f, 1.0f, 0.0f);
     glm::mat4 cameraMatrix = glm::inverse(glm::lookAt(camPos, camTarget, camUp));
@@ -221,10 +247,31 @@ int main(int argc, char *argv[])
     glm::mat4 matPlane = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, 0.0f));
     eng.engAddToSceneList(plane, matPlane);
 
+    //test Omni Light
+    Eng::Omni* omniLight = new Eng::Omni("OmniLight", nullptr, glm::mat4(1.0f), glm::vec4(0.5f, 0.5f, 0.5f, 1.0f), glm::vec4(0.5f, 0.5f, 0.5f, 1.0f), glm::vec4(0.5f, 0.5f, 0.5f, 1.0f));
+    glm::mat4 matOmni = glm::translate(glm::mat4(1.0f), glm::vec3(10.0f, 10.0f, -30.0f));
+    //eng.engAddToSceneList(omniLight, matOmni);
+
+    Eng::Spot* spotLight = new Eng::Spot("SpotLight", nullptr, glm::mat4(1.0f), glm::vec4(0.5f, 0.5f, 0.5f, 1.0f), glm::vec4(0.5f, 0.5f, 0.5f, 1.0f), glm::vec4(0.5f, 0.5f, 0.5f, 1.0f), 45.0f, glm::vec3(0.0f, -1.0f, 0.0f));
+    glm::mat4 matSpot = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 30.0f, 0.0f));
+    //eng.engAddToSceneList(spotLight, matSpot);
+
+    Eng::Directional* directionalLight = new Eng::Directional("DirectionalLight", nullptr, glm::mat4(1.0f), glm::vec4(0.5f, 0.5f, 0.5f, 1.0f), glm::vec4(0.5f, 0.5f, 0.5f, 1.0f), glm::vec4(0.5f, 0.5f, 0.5f, 1.0f));
+    glm::mat4 matDirectional = glm::rotate(glm::mat4(1.0f), glm::radians(-45.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+    eng.engAddToSceneList(directionalLight, matDirectional);
+
     eng.run();
 
    // Release engine:
    eng.free();
+
+   free(myCube);
+   free(myPyramid);
+   free(myDiamond);
+   free(plane);
+   free(omniLight);
+   free(spotLight);
+   free(directionalLight);
 
    // Done:
    std::cout << "\n[application terminated]" << std::endl;
