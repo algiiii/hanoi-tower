@@ -1,6 +1,6 @@
 #pragma once
 
-class ENG_API Mesh :public Node
+class ENG_API Mesh : public Eng::Node
 {
 	public:
 		Mesh(std::string name, Node* parent, glm::mat4 matrix);
@@ -11,9 +11,6 @@ class ENG_API Mesh :public Node
 		};
 
 		void render(const glm::mat4 &worldMatrix) const override;
-		/*
-				capire come fare in modo che venga disegnata la mesh, quindi capire he tipo di triangolo costruire etc. 
-		*/
 		~Mesh() = default;
 
 		void setVertices(std::vector<Vertex> vertices);
