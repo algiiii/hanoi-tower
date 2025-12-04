@@ -13,6 +13,7 @@ class ENG_API List : public Eng::Object {
 		 void pass(Node* node, glm::mat4 M);
 		void render(const glm::mat4 &C) const override;
 
+		void emptyList();
 
 private:
 	 std::vector<Instance> instances;

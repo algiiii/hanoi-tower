@@ -22,9 +22,15 @@ void Eng::List::pass(Node* node, glm::mat4 M) {
 	this->instances.push_back(inst);
 	// Recursively pass all child nodes:
 
-	if (dynamic_cast<Eng::Light*>(node) != nullptr) {
-		increaseLightNumber();
-		this->instances.insert(this->instances.begin(), inst);
+	Eng::Light* lightNode = dynamic_cast<Eng::Light*>(node);
+
+	if (lightNode != nullptr) {
+		if (this->numberLights < 8) {
+
+			lightNode->setLightNumber(this->numberLights);
+			increaseLightNumber();
+			this->instances.insert(this->instances.begin(), inst);
+		}
 	}
 	else {
 		 this->instances.push_back(inst);
@@ -43,4 +49,10 @@ void Eng::List::render(const glm::mat4 &C) const {
 		glm::mat4 modelview = C * inst.nodeWorldMatrix;
 		inst.nodePtr->render(modelview);
 	}
+}
+
+void Eng::List::emptyList() {
+	this->instances.clear();
+
+	this->numberLights = 0;
 }
