@@ -134,6 +134,8 @@ public: //
 
    Eng::Camera* engGetActiveCamera();
 
+   void engRenderScene(const glm::mat4& C) const;
+
 ///////////
 private: //
 ///////////	

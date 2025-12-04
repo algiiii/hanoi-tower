@@ -220,11 +220,8 @@ void specialCallback(int key, int x, int y)
     cam->setMatrix(currentMat);
     glutPostWindowRedisplay(windowId);
 }
-//////////////////////////////
 
-//funzione per verificare che la cam si sposti e le luci funzionino correttamente
-
-//funzione muletto per craere il comportamento dei componenti
+//funzione muletto per testare il comportamento dei componenti
 void bababui()
 {
 
@@ -243,7 +240,9 @@ void bababui()
     // Disegna gli assi all'origine (0,0,0) del mondo
     renderAxes();
 
-    glutSolidTorus(5, 10, 10, 10);
+    //glutSolidTorus(5, 10, 10, 10);
+
+    eng.engRenderScene(glm::mat4(1.0f));
 
 
     glutSwapBuffers();
@@ -400,4 +399,9 @@ void ENG_API Eng::Base::engSetCamera(Eng::Camera* camera) {
 Eng::Camera* Eng::Base::engGetActiveCamera()
 {
     return reserved->activeCamera;
+}
+
+void ENG_API Eng::Base::engRenderScene(const glm::mat4& C) const
+{
+    reserved->sceneList->render(C);
 }

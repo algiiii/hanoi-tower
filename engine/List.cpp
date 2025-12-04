@@ -23,7 +23,8 @@ void Eng::List::pass(Node* node, glm::mat4 M) {
 	// Recursively pass all child nodes:
 
 	if (dynamic_cast<Eng::Light*>(node) != nullptr) {
-		 this->instances.insert(this->instances.begin(), inst);
+		increaseLightNumber();
+		this->instances.insert(this->instances.begin(), inst);
 	}
 	else {
 		 this->instances.push_back(inst);
