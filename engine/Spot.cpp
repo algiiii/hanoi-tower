@@ -3,7 +3,7 @@
 
 #include <GL/freeglut.h>
 
-Eng::Spot::Spot(std::string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float cutoff, glm::vec3 direction) : Light(name, parent, matrix, lightNumber, ambient, diffuse, specular) {
+Eng::Spot::Spot(std::string name, Node* parent, glm::mat4 matrix, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float cutoff, glm::vec3 direction) : Light(name, parent, matrix, ambient, diffuse, specular) {
 	//per ora setto un valore base, in future da valutare eccezioni
 	this->cutoff = cutoffChecker(cutoff);
 	setW(1.0f);
@@ -39,7 +39,7 @@ void Eng::Spot::setDirection(glm::vec3 newDir) {
 }
 
 void Eng::Spot::render(const glm::mat4& worldMatrix) const {
-	Node::render(worldMatrix);
+	Light::render(worldMatrix);
 	//implementazione della luce spot
 
 	unsigned int nr = getLightEnum(getLightNumber());

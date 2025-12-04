@@ -5,7 +5,7 @@
 
 	class  ENG_API Spot : public Eng::Light {
 	public:
-		Spot(std::string name, Eng::Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float cutoff, glm::vec3 direction);
+		Spot(std::string name, Eng::Node* parent, glm::mat4 matrix, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float cutoff, glm::vec3 direction);
 		~Spot();
 
 		void setCutoff(float newCutoff);

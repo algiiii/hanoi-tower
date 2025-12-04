@@ -6,7 +6,7 @@ unsigned int Eng::Light::getLightEnum(unsigned int index) const {
 	return static_cast<GLenum>(GL_LIGHT0 + index);
 }
 
-Eng::Light::Light(std::string name, Node* parent, glm::mat4 matrix, unsigned int lightNumber, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular) : Node(name, parent, matrix) {
+Eng::Light::Light(std::string name, Node* parent, glm::mat4 matrix, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular) : Node(name, parent, matrix) {
 	//da valutare, perché facendo così ad ogni luce istanziata abilita la luce ??? 
 	this->ambient = ambient;
 	this->diffuse = diffuse;
@@ -16,9 +16,30 @@ Eng::Light::Light(std::string name, Node* parent, glm::mat4 matrix, unsigned int
 	
 	glEnable(GL_LIGHTING);
 
-	this->lightNumber = lightNumber;
+	//this->lightNumber = lightNumber;
 
-	glEnable(getLightEnum(lightNumber));
+	//glEnable(getLightEnum(lightNumber));
+}
+
+void ENG_API Eng::Light::render(const glm::mat4& worldMatrix) const {
+	// 1. Posiziona la luce (carica la matrice ModelView)
+	Node::render(worldMatrix);
+
+	// 2. Recupera l'indice OpenGL (GL_LIGHT0, GL_LIGHT1...)
+	unsigned int nr = getLightEnum(lightNumber);
+	glEnable(nr); // Accendiamola per sicurezza
+
+	// 3. Imposta i parametri base comuni a TUTTE le luci
+	glLightfv(nr, GL_POSITION, glm::value_ptr(position));
+	glLightfv(nr, GL_AMBIENT, glm::value_ptr(ambient));
+	glLightfv(nr, GL_DIFFUSE, glm::value_ptr(diffuse));
+	glLightfv(nr, GL_SPECULAR, glm::value_ptr(specular));
+
+	// 4. Imposta attenuazione di default (nessuna attenuazione)
+	// Le figlie (come Omni) potranno sovrascriverla se vogliono
+	glLightf(nr, GL_CONSTANT_ATTENUATION, 1.0f);
+	glLightf(nr, GL_LINEAR_ATTENUATION, 0.0f);
+	glLightf(nr, GL_QUADRATIC_ATTENUATION, 0.0f);
 }
 
 void Eng::Light::setAmbient(glm::vec4 a) {
