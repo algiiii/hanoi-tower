@@ -30,6 +30,14 @@ int windowId;
 glm::mat4 perspective;
 glm::mat4 ortho;
 
+// FPS Counter variables
+int frameCount = 0;
+int currentTime = 0;
+int previousTime = 0;
+float fps = 0.0f;
+
+//SIGNATURES
+void renderText(float x, float y, const std::string& text);
 
 
 /////////////////////////
@@ -235,7 +243,7 @@ void bababui()
     glEnable(GL_DEPTH_TEST);
 
     glEnable(GL_LIGHTING);
-    glEnable(GL_LIGHT0);
+    //glEnable(GL_LIGHT0);
 
     // Disegna gli assi all'origine (0,0,0) del mondo SOLO IN DEBUG
 
@@ -256,12 +264,29 @@ void bababui()
     //DEVO PRENDERE LA MATRICE DELLA CAMERA E INVERTIRLA PER AVERE LA MATRICE DA USARE
     eng.engRenderScene(viewMatrix);
 
+    frameCount++;
+    // glutGet(GLUT_ELAPSED_TIME) ritorna millisecondi dall'avvio
+    currentTime = glutGet(GLUT_ELAPSED_TIME);
+
+    // Aggiorna ogni 1000 ms (1 secondo)
+    int timeInterval = currentTime - previousTime;
+    if (timeInterval > 1000) {
+        fps = frameCount / (timeInterval / 1000.0f);
+        previousTime = currentTime;
+        frameCount = 0;
+
+        // Opzionale: Stampa su terminale
+        // std::cout << "FPS: " << fps << std::endl; 
+    }
+
+    // --- DISEGNO SU SCHERMO ---
+    // Crea la stringa (es. "FPS: 60.00")
+    std::string fpsString = "FPS: " + std::to_string((int)fps);
+
+    // Disegna in alto a sinistra (x=10, y = altezza - 20)
+    int h = glutGet(GLUT_WINDOW_HEIGHT);
+    renderText(10, h - 20, fpsString);
     
-
-    //glutSolidTorus(5, 10, 10, 10);
-
-
-
     glutSwapBuffers();
     glutPostWindowRedisplay(windowId);
 }
@@ -326,6 +351,7 @@ bool ENG_API Eng::Base::free()
    }
 
    // Here you can properly dispose of any allocated resource (including third-party dependencies)...
+   reserved->sceneList->emptyList();
 
    // Done:
    std::cout << "[<] " << LIB_NAME << " deinitialized" << std::endl;
@@ -421,4 +447,40 @@ Eng::Camera* Eng::Base::engGetActiveCamera()
 void ENG_API Eng::Base::engRenderScene(const glm::mat4& C) const
 {
     reserved->sceneList->render(C);
+}
+
+void renderText(float x, float y, const std::string& text) {
+    // 1. Salva lo stato corrente
+    glPushAttrib(GL_LIGHTING_BIT | GL_CURRENT_BIT);
+    glDisable(GL_LIGHTING); // Testo deve essere bianco puro, non illuminato
+    glDisable(GL_TEXTURE_2D);
+    glDisable(GL_DEPTH_TEST); // Il testo deve stare SOPRA a tutto
+
+    // 2. Passa in modalità 2D (Proiezione Ortografica)
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadIdentity();
+    int w = glutGet(GLUT_WINDOW_WIDTH);
+    int h = glutGet(GLUT_WINDOW_HEIGHT);
+    gluOrtho2D(0, w, 0, h); // Coordinate pixel (0,0 in basso a sx)
+
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();
+
+    // 3. Disegna il testo
+    glColor3f(1.0f, 1.0f, 1.0f); // Bianco
+    glRasterPos2f(x, y);         // Posizione in pixel
+    for (char c : text) {
+        glutBitmapCharacter(GLUT_BITMAP_HELVETICA_18, c);
+    }
+
+    // 4. Ripristina lo stato precedente (Torna in 3D)
+    glPopMatrix();
+    glMatrixMode(GL_PROJECTION);
+    glPopMatrix();
+    glMatrixMode(GL_MODELVIEW);
+
+    glEnable(GL_DEPTH_TEST); // Riabilita profondità
+    glPopAttrib(); // Ripristina luci e colori
 }
