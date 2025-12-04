@@ -237,8 +237,11 @@ void bababui()
     glEnable(GL_LIGHTING);
     glEnable(GL_LIGHT0);
 
-    // Disegna gli assi all'origine (0,0,0) del mondo
+    // Disegna gli assi all'origine (0,0,0) del mondo SOLO IN DEBUG
+
+#ifdef _DEBUG
     renderAxes();
+#endif
 
     glm::mat4 viewMatrix = glm::mat4(1.0f); // Fallback se non c'è camera
 
