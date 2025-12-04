@@ -136,6 +136,92 @@ void ENG_API Eng::Base::setDisplayCallback(void (*callback)())
     reserved->displayCallback = callback;
 }
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//funzioni per spostare la camera
+// --- GESTIONE INPUT ---
+
+// Velocità di movimento e rotazione
+const float MOVEMENT_SPEED = 5.0f;
+const float ROTATION_SPEED = 2.0f; // Gradi
+
+// Callback per tasti standard (ASCII: W, A, S, D)
+void keyboardCallback(unsigned char key, int x, int y)
+{
+    // Recupera la camera attiva
+    Eng::Camera* cam = Eng::Base::getInstance().engGetActiveCamera();
+    if (cam == nullptr) return;
+
+    // Recupera la matrice attuale
+    glm::mat4 currentMat = cam->getMatrix();
+
+    // Modifica la matrice in base al tasto premuto (Coordinate Locali)
+    // Nota: In OpenGL "avanti" è solitamente -Z
+    switch (key)
+    {
+    case 'w': // Avanti
+    case 'W':
+        currentMat = glm::translate(currentMat, glm::vec3(0.0f, 0.0f, -MOVEMENT_SPEED));
+        break;
+    case 's': // Indietro
+    case 'S':
+        currentMat = glm::translate(currentMat, glm::vec3(0.0f, 0.0f, MOVEMENT_SPEED));
+        break;
+    case 'a': // Sinistra
+    case 'A':
+        currentMat = glm::translate(currentMat, glm::vec3(-MOVEMENT_SPEED, 0.0f, 0.0f));
+        break;
+    case 'd': // Destra
+    case 'D':
+        currentMat = glm::translate(currentMat, glm::vec3(MOVEMENT_SPEED, 0.0f, 0.0f));
+        break;
+        // Tasti extra utili
+    case 'q': // Su (opzionale)
+        currentMat = glm::translate(currentMat, glm::vec3(0.0f, MOVEMENT_SPEED, 0.0f));
+        break;
+    case 'e': // Giù (opzionale)
+        currentMat = glm::translate(currentMat, glm::vec3(0.0f, -MOVEMENT_SPEED, 0.0f));
+        break;
+    case 27: // Tasto ESC per uscire
+        glutLeaveMainLoop();
+        break;
+    }
+
+    // Applica le modifiche alla camera
+    cam->setMatrix(currentMat);
+
+    // Richiede il ridisegno della scena
+    glutPostWindowRedisplay(windowId);
+}
+
+// Callback per tasti speciali (Freccette)
+void specialCallback(int key, int x, int y)
+{
+    Eng::Camera* cam = Eng::Base::getInstance().engGetActiveCamera();
+    if (cam == nullptr) return;
+
+    glm::mat4 currentMat = cam->getMatrix();
+
+    switch (key)
+    {
+    case GLUT_KEY_LEFT: // Ruota a sinistra (Y axis)
+        currentMat = glm::rotate(currentMat, glm::radians(ROTATION_SPEED), glm::vec3(0.0f, 1.0f, 0.0f));
+        break;
+    case GLUT_KEY_RIGHT: // Ruota a destra (Y axis)
+        currentMat = glm::rotate(currentMat, glm::radians(-ROTATION_SPEED), glm::vec3(0.0f, 1.0f, 0.0f));
+        break;
+    case GLUT_KEY_UP: // Guarda su (X axis)
+        currentMat = glm::rotate(currentMat, glm::radians(ROTATION_SPEED), glm::vec3(1.0f, 0.0f, 0.0f));
+        break;
+    case GLUT_KEY_DOWN: // Guarda giù (X axis)
+        currentMat = glm::rotate(currentMat, glm::radians(-ROTATION_SPEED), glm::vec3(1.0f, 0.0f, 0.0f));
+        break;
+    }
+
+    cam->setMatrix(currentMat);
+    glutPostWindowRedisplay(windowId);
+}
+//////////////////////////////
+
 //funzione per verificare che la cam si sposti e le luci funzionino correttamente
 
 //funzione muletto per craere il comportamento dei componenti
@@ -161,6 +247,7 @@ void bababui()
 
 
     glutSwapBuffers();
+    glutPostWindowRedisplay(windowId);
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -182,6 +269,11 @@ bool ENG_API Eng::Base::init(int argc, char* argv[])
    
    glutReshapeFunc(Eng::Base::engReshapeCallback);
    glutDisplayFunc(bababui); //--------
+
+   //PROVE
+   glutKeyboardFunc(keyboardCallback); // Registra WASD
+   glutSpecialFunc(specialCallback);   // Registra Freccette
+
    ///TEST
 
    // Done:
