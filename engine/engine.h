@@ -85,75 +85,75 @@ namespace Eng {
     #include "Orthographic.h"
     #include "List.h"
 
-///////////////////////
-// MAIN ENGINE CLASS //
-///////////////////////
+    ///////////////////////
+    // MAIN ENGINE CLASS //
+    ///////////////////////
 
-/**
- * @brief Base engine main class. This class is a singleton.
- */
-class ENG_API Base final
-{
-//////////
-public: //
-//////////	      
+    /**
+     * @brief Base engine main class. This class is a singleton.
+     */
+    class ENG_API Base final
+    {
+    //////////
+    public: //
+    //////////	      
 
-   // Const/dest:
-   Base(Base const &) = delete;
-   ~Base();
+       // Const/dest:
+       Base(Base const &) = delete;
+       ~Base();
 
-   // Operators:
-   void operator=(Base const &) = delete;
+       // Operators:
+       void operator=(Base const &) = delete;
 
-   // Singleton:
-   static Base &getInstance();
+       // Singleton:
+       static Base &getInstance();
 
-   // Init/free:
-   bool init(int argc, char* argv[]);
-   bool free();   
+       // Init/free:
+       bool init(int argc, char* argv[]);
+       bool free();   
 
-   void setDisplayCallback(void (*callback)());
+       void setDisplayCallback(void (*callback)());
 
-   void run();
+       void run();
 
-/////////////////////
-// OPENGL WRAPPERS //
-/////////////////////
+    /////////////////////
+    // OPENGL WRAPPERS //
+    /////////////////////
 
-   void engSetWindowName(char* name);
+       void engSetWindowName(char* name);
 
-   void engSetColor(float r, float g, float b, float z);
+       void engSetColor(float r, float g, float b, float z);
 
-   void engSwapBuffers();
+       void engSwapBuffers();
 
-   void engSwitchLight(unsigned int nr, bool lightOn);
+       void engSwitchLight(unsigned int nr, bool lightOn);
 
-   void engAddToSceneList(Eng::Node* obj, glm::mat4 m);
+       void engAddToSceneList(Eng::Node* obj, glm::mat4 m);
 
-   void engSetCamera(Eng::Camera* camera);
+       void engSetCamera(Eng::Camera* camera);
 
-   Eng::Camera* engGetActiveCamera();
+       Eng::Camera* engGetActiveCamera();
 
-   void engRenderScene(const glm::mat4& C) const;
+       void engRenderScene(const glm::mat4& C) const;
 
-///////////
-private: //
-///////////	
+    ///////////
+    private: //
+    ///////////	
 
-   // Reserved:
-   struct Reserved;
-   std::unique_ptr<Reserved> reserved;
+       // Reserved:
+       struct Reserved;
+       std::unique_ptr<Reserved> reserved;
 
-   // Const/dest:
-   Base();
+       // Const/dest:
+       Base();
 
-   static void engReshapeCallback(int width, int heights);
+       static void engReshapeCallback(int width, int heights);
 
-   void basicFreeglutInitialization(int argc, char* argv[]);
+       void basicFreeglutInitialization(int argc, char* argv[]);
 
-   static void engDisplayCallback();
+       static void engDisplayCallback();
 
-};
+    };
 
 }; // end of namespace Eng::
 
