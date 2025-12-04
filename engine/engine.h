@@ -116,6 +116,23 @@ public: //
 
    void run();
 
+/////////////////////
+// OPENGL WRAPPERS //
+/////////////////////
+
+   void engSetWindowName(char* name);
+
+   void engSetColor(float r, float g, float b, float z);
+
+   void engSwapBuffers();
+
+   void engSwitchLight(unsigned int nr, bool lightOn);
+
+   void engAddToSceneList(Eng::Node* obj, glm::mat4 m);
+
+   void engSetCamera(Eng::Camera* camera);
+
+   Eng::Camera* engGetActiveCamera();
 
 ///////////
 private: //
@@ -127,6 +144,13 @@ private: //
 
    // Const/dest:
    Base();
+
+   static void engReshapeCallback(int width, int heights);
+
+   void basicFreeglutInitialization(int argc, char* argv[]);
+
+   static void engDisplayCallback();
+
 };
 
 }; // end of namespace Eng::

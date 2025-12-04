@@ -42,15 +42,14 @@ void Eng::Node::setWorldCoordinates(glm::mat4 worldCoordsMatrix)
 	 this->matrix = worldCoordsMatrix;
 }
 
-glm::mat4 Eng::Node::getWorldCoordinates()
+glm::mat4 Eng::Node::getWorldCoordinates() const
 {
-	 glm::mat4 tmp; 
-	
-	 for (int i = getChildrenSize()-1; i >=0; --i)
-	 {
-		  tmp = children[i]->getMatrix() * children[i - 1]->getMatrix() * tmp;
-	 }
-	 return tmp;
+	if (this->parent != nullptr) {
+		return this->parent->getWorldCoordinates() * this->matrix;
+	}
+
+	// Se non ho genitori (sono la radice), la mia world matrix è la mia local matrix
+	return this->matrix;
 
 }
 
@@ -63,8 +62,13 @@ unsigned int Eng::Node::getChildrenSize()
 
 void Eng::Node::addChild(Node* newChild)
 {
-	 if (newChild != NULL)
-		  children.push_back(newChild);
+	if (newChild != nullptr) {
+		children.push_back(newChild);
+
+		// IMPORTANTISSIMO: Dobbiamo dire al figlio chi è suo padre!
+		// Altrimenti il figlio non potrà mai calcolare le WorldCoordinates.
+		newChild->setParent(this);
+	}
 
 }
 
@@ -126,7 +130,7 @@ std::vector<Eng::Node*> Eng::Node::getChildren()
 }
 
 
-//void ENG_API Node::render(const glm::mat4& worldMatrix) {   fare import!
+
 void Eng::Node::render(const glm::mat4 &worldMatrix) const {
 	glMatrixMode(GL_MODELVIEW);
 	glLoadMatrixf(glm::value_ptr(worldMatrix));

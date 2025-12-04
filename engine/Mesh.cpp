@@ -27,6 +27,10 @@ Eng::Mesh::Mesh(std::string name, Node* parent, glm::mat4 matrix) :Node(name, pa
 {
 }; 
 
+void Eng::Mesh::setVertices(std::vector<Vertex> verticies) {
+	this->verticies = verticies;
+}
+
 
 void Eng::Mesh::render(const glm::mat4& C) const {
 	//Da implementare

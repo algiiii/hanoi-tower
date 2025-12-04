@@ -89,9 +89,6 @@
     <ClInclude Include="Omni.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Orthographic.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Perspective.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -99,6 +96,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Texture.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Orthographic.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

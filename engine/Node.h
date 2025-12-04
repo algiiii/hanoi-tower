@@ -23,7 +23,7 @@
 		  void removeChildByIndex(unsigned int index);
 		  void removeChildById(unsigned int id);
 
-		  glm::mat4 getWorldCoordinates();
+		  glm::mat4 getWorldCoordinates() const;
 		  void setWorldCoordinates(glm::mat4 worldCoordsMatrix);
 
 		  glm::mat4 getMatrix();
