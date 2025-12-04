@@ -83,27 +83,6 @@ Eng::Mesh* createPyramid(std::string name)
     return mesh;
 }
 
-// 2. PIANO (Pavimento)
-Eng::Mesh* createPlane(std::string name)
-{
-    Eng::Mesh* mesh = new Eng::Mesh(name, nullptr, glm::mat4(1.0f));
-    std::vector<Eng::Mesh::Vertex> data;
-
-    float s = 10.0f; // Semilato più grande
-
-    // Un semplice quadrato piatto
-    glm::vec3 p0(-s, 0, s);
-    glm::vec3 p1(s, 0, s);
-    glm::vec3 p2(s, 0, -s);
-    glm::vec3 p3(-s, 0, -s);
-
-    // Normale verso l'alto
-    addQuad(data, p0, p1, p2, p3, glm::vec3(0, 1, 0));
-
-    mesh->setVertices(data);
-    return mesh;
-}
-
 // 3. DIAMANTE (Ottaedro - due piramidi unite)
 Eng::Mesh* createDiamond(std::string name)
 {
@@ -172,6 +151,22 @@ Eng::Mesh* createCube(std::string name)
     return cube;
 }
 
+Eng::Mesh* createPlane(std::string name)
+{
+    Eng::Mesh* plane = new Eng::Mesh(name, nullptr, glm::mat4(1.0f));
+    std::vector<Eng::Mesh::Vertex> data;
+
+    glm::vec3 p0(-100.0f, 0.0f, -100.0f);
+    glm::vec3 p1(-100.0f, 0.0f, +100.0f);
+    glm::vec3 p2(+100.0f, 0.0f, +100.0f);
+    glm::vec3 p3(+100.0f, 0.0f, -100.0f);
+
+    addQuad(data, p0, p1, p2, p3, glm::vec3(0, 1, 0));
+
+    plane->setVertices(data);
+    return plane;
+}
+
 
 /**
  * Application entry point.
@@ -209,17 +204,22 @@ int main(int argc, char *argv[])
     //aggiungiamo un cubo fatto da noi
     // 1. CUBO (Al Centro)
     Eng::Mesh* myCube = createCube("CuboCentral");
-    eng.engAddToSceneList(myCube, glm::mat4(1.0f)); // Posizione (0,0,0)
+    glm::mat4 matCube = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 10.0f, 0.0f));
+    eng.engAddToSceneList(myCube, matCube); // Posizione (0,0,0)
 
     // 2. PIRAMIDE (Spostata sull'asse X positivo -> Destra)
     Eng::Mesh* myPyramid = createPyramid("PiramideDx");
-    glm::mat4 matPyramid = glm::translate(glm::mat4(1.0f), glm::vec3(15.0f, 0.0f, 0.0f));
+    glm::mat4 matPyramid = glm::translate(glm::mat4(1.0f), glm::vec3(15.0f, 10.0f, 0.0f));
     eng.engAddToSceneList(myPyramid, matPyramid);
 
     // 3. DIAMANTE (Spostato sull'asse Z positivo -> Davanti)
     Eng::Mesh* myDiamond = createDiamond("DiamanteFront");
-    glm::mat4 matDiamond = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, 15.0f));
+    glm::mat4 matDiamond = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 10.0f, 15.0f));
     eng.engAddToSceneList(myDiamond, matDiamond);
+
+    Eng::Mesh* plane = createPlane("BasicPlane");
+    glm::mat4 matPlane = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, 0.0f));
+    eng.engAddToSceneList(plane, matPlane);
 
     eng.run();
 
