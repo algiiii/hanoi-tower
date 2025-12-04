@@ -240,9 +240,23 @@ void bababui()
     // Disegna gli assi all'origine (0,0,0) del mondo
     renderAxes();
 
+    glm::mat4 viewMatrix = glm::mat4(1.0f); // Fallback se non c'è camera
+
+    // 2. Applica la Camera
+    if (cam != nullptr) {
+        cam->apply(); // Carica la Proiezione e la Vista
+
+        // Salviamo la View Matrix per passarla alla scena!
+        viewMatrix = glm::inverse(cam->getWorldCoordinates());
+    }
+
+    //DEVO PRENDERE LA MATRICE DELLA CAMERA E INVERTIRLA PER AVERE LA MATRICE DA USARE
+    eng.engRenderScene(viewMatrix);
+
+    
+
     //glutSolidTorus(5, 10, 10, 10);
 
-    eng.engRenderScene(glm::mat4(1.0f));
 
 
     glutSwapBuffers();
