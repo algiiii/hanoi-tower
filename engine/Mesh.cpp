@@ -27,11 +27,29 @@ Eng::Mesh::Mesh(std::string name, Node* parent, glm::mat4 matrix) :Node(name, pa
 {
 }; 
 
-void Eng::Mesh::setVertices(std::vector<Vertex> verticies) {
-	this->verticies = verticies;
+void Eng::Mesh::setVertices(std::vector<Vertex> vertices) {
+	this->vertices = vertices;
 }
 
 
 void Eng::Mesh::render(const glm::mat4& C) const {
-	//Da implementare
+	Node::render(C);
+
+	//TEST
+	//glPushAttrib(GL_LIGHTING_BIT); // Salva stato luci
+	//glDisable(GL_LIGHTING);        // Spegni luci per vedere i colori puri
+
+	glBegin(GL_TRIANGLES);
+
+	for (const auto& v : this->vertices)
+	{
+		//glColor3f(1.0f, 1.0f, 1.0f);
+		glNormal3f(v.normal.x, v.normal.y, v.normal.z);
+		glVertex3f(v.vertex.x, v.vertex.y, v.vertex.z);
+	}
+
+	//TEST
+	//glPopAttrib();
+
+	glEnd();
 }
