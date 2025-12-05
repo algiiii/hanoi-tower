@@ -138,6 +138,18 @@ namespace Eng {
 
        void engRenderScene(const glm::mat4& C) const;
 
+       //move a specific object
+       void setControlledNode(Eng::Node* node);
+
+       Eng::Node* getControlledNode();
+
+       //root management
+       void setSceneRoot(Eng::Node* root);
+
+       Eng::Node* getSceneRoot();
+
+       Eng::List* getSceneList();
+
     ///////////
     private: //
     ///////////	
