@@ -4,8 +4,8 @@
 
 Eng::Node::Node(std::string name, Node* parent, glm::mat4 matrix): Object(name)
 { 
-	 this->parent = parent; 
-	 this->matrix = matrix; 
+	this->parent = parent;
+	this->matrix = matrix; 
 }
 //DISTRUTTORE 
 Eng::Node::~Node() {
@@ -60,6 +60,7 @@ unsigned int Eng::Node::getChildrenSize()
 	 return children.size();
 }
 
+//If a NODE is given, correctly set that node as parent. Else, if nullptr, sets nullptr
 void Eng::Node::addChild(Node* newChild)
 {
 	if (newChild != nullptr) {
@@ -79,30 +80,29 @@ Eng::Node* Eng::Node::getChildByIndex(unsigned int index)
 }
 
 Eng::Node* Eng::Node::getNodeByName(std::string name)
-{	 
-	 Node* tmp = NULL;
-	
-	 
-	 for (int i = 0; i < (this->getChildrenSize() - 1); i++)
-	 {
-		  tmp = getChildByIndex(i);
-		  if (tmp->getName() == name)
-				return tmp;
-
-	 }
+{
+	Node* tmp = nullptr;
+	for (int i = 0; i < this->getChildrenSize(); i++)
+	{
+		tmp = getChildByIndex(i);
+		if (tmp->getName() == name)
+			return tmp;
+	}
+	return nullptr; // <--- FONDAMENTALE: Se non trovi nulla, ritorna null!
 }
 
 
 Eng::Node* Eng::Node::getChildById(unsigned int  id)
 {
 	 Node* tmp = NULL;
-	 for (int i = 0; i < (this->getChildrenSize() - 1); i++)
+	 for (int i = 0; i < this->getChildrenSize(); i++)
 	 {
 		  tmp = getChildByIndex(i);
 		  if (tmp->getId() == id)
 				return tmp;
 
 	 }
+	 return nullptr;
 }
 
 
@@ -134,4 +134,12 @@ std::vector<Eng::Node*> Eng::Node::getChildren()
 void Eng::Node::render(const glm::mat4 &worldMatrix) const {
 	glMatrixMode(GL_MODELVIEW);
 	glLoadMatrixf(glm::value_ptr(worldMatrix));
+	/*
+	for (Eng::Node* child : this->children)
+	{
+		glm::mat4 childWorldMatrix = worldMatrix * child->getWorldCoordinates();
+
+		child->render(childWorldMatrix);
+	}
+	*/
 }
