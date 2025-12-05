@@ -70,8 +70,6 @@ glm::vec4 Eng::Light::getPosition() const {
 	return this->position;
 }
 
-
-
 unsigned int Eng::Light::getLightNumber() const {
 	return this->lightNumber;
 }
