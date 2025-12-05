@@ -19,7 +19,6 @@ void Eng::List::pass(Node* node, glm::mat4 M) {
 	Instance inst{};
 	inst.nodePtr = node;
 	inst.nodeWorldMatrix = M;
-	this->instances.push_back(inst);
 	// Recursively pass all child nodes:
 
 	Eng::Light* lightNode = dynamic_cast<Eng::Light*>(node);
