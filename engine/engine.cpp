@@ -152,15 +152,20 @@ void ENG_API Eng::Base::setDisplayCallback(void (*callback)())
 const float MOVEMENT_SPEED = 5.0f;
 const float ROTATION_SPEED = 2.0f; // Gradi
 
+Eng::Node* Eng::Base::engGetFirstLight()
+{
+    return reserved->sceneList->peek();
+}
+
 // Callback per tasti standard (ASCII: W, A, S, D)
 void keyboardCallback(unsigned char key, int x, int y)
 {
     // Recupera la camera attiva
-    Eng::Camera* cam = Eng::Base::getInstance().engGetActiveCamera();
-    if (cam == nullptr) return;
+    Eng::Node* light = Eng::Base::getInstance().engGetFirstLight();
+    if (light == nullptr) return;
 
     // Recupera la matrice attuale
-    glm::mat4 currentMat = cam->getMatrix();
+    glm::mat4 currentMat = light->getMatrix();
 
     // Modifica la matrice in base al tasto premuto (Coordinate Locali)
     // Nota: In OpenGL "avanti" è solitamente -Z
@@ -195,7 +200,7 @@ void keyboardCallback(unsigned char key, int x, int y)
     }
 
     // Applica le modifiche alla camera
-    cam->setMatrix(currentMat);
+    light->setMatrix(currentMat);
 
     // Richiede il ridisegno della scena
     glutPostWindowRedisplay(windowId);

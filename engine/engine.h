@@ -134,6 +134,8 @@ namespace Eng {
 
        Eng::Camera* engGetActiveCamera();
 
+       Eng::Node* engGetFirstLight();
+
        void engRenderScene(const glm::mat4& C) const;
 
     ///////////
