@@ -28,6 +28,8 @@
 		//uint to avoid having to include freeglut client-side
 		unsigned int getLightEnum(unsigned int index) const;
 
+		void setPosition(glm::vec3 direction);
+
 	private:
 		glm::vec4 position; //keep private
 		glm::vec4 ambient;

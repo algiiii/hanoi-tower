@@ -4,9 +4,10 @@
 
 //construtture da vedere
 
-Eng::Directional::Directional(std::string name, Node* parent, glm::mat4 matrix, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular) : Light(name, parent, matrix, ambient, diffuse, specular) {
+Eng::Directional::Directional(std::string name, Node* parent, glm::mat4 matrix, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, glm::vec3 direction) : Light(name, parent, matrix, ambient, diffuse, specular) {
 	//all setup already done
 	//DIRECTIONAL -> W = 0
+	this->setDirection(direction);
 	setW(0.0f);
 }
 
@@ -23,5 +24,5 @@ void Eng::Directional::render(const glm::mat4& worldMatrix) const {
 }
 
 void Eng::Directional::setDirection(glm::vec3 direction) {
-	
+	Light::setPosition(direction);
 }

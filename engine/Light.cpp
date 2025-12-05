@@ -70,6 +70,13 @@ glm::vec4 Eng::Light::getPosition() const {
 	return this->position;
 }
 
+void Eng::Light::setPosition(glm::vec3 direction)
+{
+	//NECESSARY FOR DIRECTIONAL LIGHT
+	float w = this->position.w;
+	this->position = glm::vec4(direction.x, direction.y, direction.z, w);
+}
+
 unsigned int Eng::Light::getLightNumber() const {
 	return this->lightNumber;
 }
@@ -77,4 +84,6 @@ unsigned int Eng::Light::getLightNumber() const {
 void Eng::Light::setLightNumber(unsigned int nr) {
 	this->lightNumber = nr;
 }
+
+
 
