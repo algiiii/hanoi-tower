@@ -6,8 +6,6 @@
 		Directional(std::string name, Node* parent, glm::mat4 matrix, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular);
 		~Directional();
 		void render(const glm::mat4 &worldMatrix) const override;
-
-		void setDirection(glm::vec3 direction);
 	};
 
 #endif

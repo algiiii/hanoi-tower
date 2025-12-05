@@ -25,7 +25,3 @@ void Eng::Directional::render(const glm::mat4& worldMatrix) const {
     float pos[] = { direction.x, direction.y, direction.z, 0.0f };
     glLightfv(nr, GL_POSITION, pos);
 }
-
-void Eng::Directional::setDirection(glm::vec3 direction) {
-	Light::setPosition(direction);
-}
