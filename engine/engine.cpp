@@ -59,10 +59,14 @@ struct Eng::Base::Reserved
 
    std::unique_ptr<Eng::List> sceneList;
 
+   Eng::Node* controlledNode;
+
+   Eng::Node* root;
+
    /**
     * Constructor.
     */
-   Reserved() : initFlag{ false } , activeCamera{ nullptr }
+   Reserved() : initFlag{ false }, activeCamera{ nullptr }, controlledNode{ nullptr }, root{ nullptr }, displayCallback{ nullptr }
    {
        sceneList = std::make_unique<Eng::List>("Scene");
    }
@@ -90,6 +94,9 @@ void renderAxes()
     glVertex3f(0.0f, 0.0f, 0.0f);
     glVertex3f(0.0f, 0.0f, 100.0f);
     glEnd();
+
+    //reset
+    glColor3f(0.0f, 0.0f, 0.0f);
 
     glEnable(GL_LIGHTING); // Riabilita le luci se le usi
 }
@@ -161,11 +168,20 @@ Eng::Node* Eng::Base::engGetFirstLight()
 void keyboardCallback(unsigned char key, int x, int y)
 {
     // Recupera la camera attiva
-    Eng::Node* light = Eng::Base::getInstance().engGetFirstLight();
-    if (light == nullptr) return;
+    Eng::Base& eng = Eng::Base::getInstance();
+
+    // 1. Cerchiamo chi dobbiamo controllare
+    Eng::Node* nodeToMove = eng.getControlledNode();
+
+    // Se non abbiamo impostato nulla, usiamo la camera come fallback
+    if (nodeToMove == nullptr) {
+        nodeToMove = eng.engGetActiveCamera();
+    }
+
+    if (nodeToMove == nullptr) return; // Se non c'è neanche la camera, esci
 
     // Recupera la matrice attuale
-    glm::mat4 currentMat = light->getMatrix();
+    glm::mat4 currentMat = nodeToMove->getMatrix();
 
     // Modifica la matrice in base al tasto premuto (Coordinate Locali)
     // Nota: In OpenGL "avanti" è solitamente -Z
@@ -197,10 +213,15 @@ void keyboardCallback(unsigned char key, int x, int y)
     case 27: // Tasto ESC per uscire
         glutLeaveMainLoop();
         break;
+        // BONUS: Tasto 'TAB' (ASCII 9) per resettare il controllo sulla Camera
+    case 9:
+        eng.setControlledNode(nullptr); // Torna a controllare la camera
+        std::cout << "Controllo: CAMERA" << std::endl;
+        return;
     }
 
     // Applica le modifiche alla camera
-    light->setMatrix(currentMat);
+    nodeToMove->setMatrix(currentMat);
 
     // Richiede il ridisegno della scena
     glutPostWindowRedisplay(windowId);
@@ -239,9 +260,16 @@ void bababui()
 {
 
     Eng::Base& eng = Eng::Base::getInstance();
+    
     Eng::Camera* cam = eng.engGetActiveCamera();
+    Eng::Node* root = eng.getSceneRoot(); // Recuperiamo la radice
 
-    cam->apply();
+    eng.getSceneList()->emptyList();
+
+    if (root != nullptr) {
+        // Passiamo la radice con una matrice identità iniziale
+        eng.getSceneList()->pass(root, glm::mat4(1.0f));
+    }
 
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -251,14 +279,9 @@ void bababui()
     //glEnable(GL_LIGHT0);
 
     // Disegna gli assi all'origine (0,0,0) del mondo SOLO IN DEBUG
-
-#ifdef _DEBUG
-    renderAxes();
-#endif
+    // 2. Applica la Camera
 
     glm::mat4 viewMatrix = glm::mat4(1.0f); // Fallback se non c'è camera
-
-    // 2. Applica la Camera
     if (cam != nullptr) {
         cam->apply(); // Carica la Proiezione e la Vista
 
@@ -266,8 +289,16 @@ void bababui()
         viewMatrix = glm::inverse(cam->getWorldCoordinates());
     }
 
-    //DEVO PRENDERE LA MATRICE DELLA CAMERA E INVERTIRLA PER AVERE LA MATRICE DA USARE
-    eng.engRenderScene(viewMatrix);
+#ifdef _DEBUG
+    renderAxes();
+#endif
+
+
+    
+    if (root != nullptr) {
+        //!!!!!!!!!SOLTANTO UNA CHIAMATA ALLA ROOT!!!!!!!!
+        eng.engRenderScene(viewMatrix);
+    }
 
     frameCount++;
     // glutGet(GLUT_ELAPSED_TIME) ritorna millisecondi dall'avvio
@@ -459,7 +490,7 @@ void renderText(float x, float y, const std::string& text) {
     glPushAttrib(GL_LIGHTING_BIT | GL_CURRENT_BIT);
     glDisable(GL_LIGHTING); // Testo deve essere bianco puro, non illuminato
     glDisable(GL_TEXTURE_2D);
-    glDisable(GL_DEPTH_TEST); // Il testo deve stare SOPRA a tutto
+    glDisable(GL_DEPTH_TEST); // Il testo deve stare SOPRA a tutto 
 
     // 2. Passa in modalità 2D (Proiezione Ortografica)
     glMatrixMode(GL_PROJECTION);
@@ -488,4 +519,29 @@ void renderText(float x, float y, const std::string& text) {
 
     glEnable(GL_DEPTH_TEST); // Riabilita profondità
     glPopAttrib(); // Ripristina luci e colori
+}
+
+void Eng::Base::setControlledNode(Eng::Node* node) {
+    reserved->controlledNode = node;
+}
+
+Eng::Node* Eng::Base::getControlledNode() {
+    return reserved->controlledNode;
+}
+
+void Eng::Base::setSceneRoot(Eng::Node* root) {
+    reserved->root = root;
+}
+
+Eng::Node* Eng::Base::getSceneRoot() {
+    return reserved->root;
+}
+
+Eng::List* Eng::Base::getSceneList() {
+    if (reserved == nullptr || reserved->sceneList == nullptr) {
+        return nullptr;
+    }
+
+    // .get() estrae il puntatore "grezzo" (raw pointer) dallo unique_ptr
+    return reserved->sceneList.get();
 }
