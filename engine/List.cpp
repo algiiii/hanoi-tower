@@ -51,6 +51,11 @@ void Eng::List::render(const glm::mat4 &C) const {
 	}
 }
 
+Eng::Node* Eng::List::peek()
+{
+	return this->instances.front().nodePtr;
+}
+
 void Eng::List::emptyList() {
 	this->instances.clear();
 
