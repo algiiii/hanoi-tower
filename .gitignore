@@ -33,3 +33,6 @@ build/
 # Altri
 *.opendb
 *.vscode/
+
+# Non versionare le dependencies
+dependencies/
