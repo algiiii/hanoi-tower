@@ -3,90 +3,84 @@ AR = ar
 LD = g++
 WINDRES = windres
 
-# 1. Trova AUTOMATICAMENTE tutti i file .cpp nella cartella engine
+# Trova tutti i sorgenti
 SRCS = $(wildcard *.cpp)
 
-# Crea la lista degli oggetti corrispondenti (.o)
 OBJDIR_DEBUG = obj/Debug
 OBJ_DEBUG = $(SRCS:%.cpp=$(OBJDIR_DEBUG)/%.o)
 
 OBJDIR_RELEASE = obj/Release
 OBJ_RELEASE = $(SRCS:%.cpp=$(OBJDIR_RELEASE)/%.o)
 
-# 2. Flag fondamentali per Linux (OpenGL, GLU, FreeGLUT)
+# Librerie di default (Linux), sovrascrivibili da riga di comando
 LIBS_LINUX = -lGL -lGLU -lglut
 
+# Flag base
 INC = 
-CFLAGS = -Wall -std=c++20 -fPIC -m64 -fexceptions
-RCFLAGS = 
-RESINC = 
-LIBDIR = 
-LIB = 
+# Aggiungiamo $(EXTRA_FLAGS) per permettere iniezioni esterne (es. -D_WINDOWS)
+CFLAGS = -Wall -std=c++20 -fPIC -m64 -fexceptions $(EXTRA_FLAGS)
 LDFLAGS = -m64
 
-# Configurazione DEBUG
+# --- DEBUG ---
 INC_DEBUG = $(INC)
 CFLAGS_DEBUG = $(CFLAGS) -g -D_DEBUG
-RESINC_DEBUG = $(RESINC)
-RCFLAGS_DEBUG = $(RCFLAGS)
-LIBDIR_DEBUG = $(LIBDIR)
-# Aggiungiamo LIBS_LINUX qui sotto
-LIB_DEBUG = $(LIB) $(LIBS_LINUX)
+LIBDIR_DEBUG = 
+LIB_DEBUG = $(LIBS_LINUX)
 LDFLAGS_DEBUG = $(LDFLAGS)
-DEP_DEBUG = 
+# Se stiamo compilando una DLL Windows (rilevato dall'estensione), aggiungiamo flag per shared
+ifeq ($(findstring .dll,$(OUT_DEBUG)),.dll)
+	LDFLAGS_DEBUG += -shared -Wl,--out-implib,bin/Debug/libengine.a
+else
+	LDFLAGS_DEBUG += -shared
+endif
 OUT_DEBUG = bin/Debug/libengine.so
 
-# Configurazione RELEASE
+# --- RELEASE ---
 INC_RELEASE = $(INC)
 CFLAGS_RELEASE = $(CFLAGS) -O2
-RESINC_RELEASE = $(RESINC)
-RCFLAGS_RELEASE = $(RCFLAGS)
-LIBDIR_RELEASE = $(LIBDIR)
-# Aggiungiamo LIBS_LINUX qui sotto
-LIB_RELEASE = $(LIB) $(LIBS_LINUX)
+LIBDIR_RELEASE = 
+LIB_RELEASE = $(LIBS_LINUX)
 LDFLAGS_RELEASE = $(LDFLAGS) -s
-DEP_RELEASE = 
+ifeq ($(findstring .dll,$(OUT_RELEASE)),.dll)
+	LDFLAGS_RELEASE += -shared -Wl,--out-implib,bin/Release/libengine.a
+else
+	LDFLAGS_RELEASE += -shared
+endif
 OUT_RELEASE = bin/Release/libengine.so
 
 all: debug release
 
 clean: clean_debug clean_release
 
-# --- TARGET DEBUG ---
+# --- TARGETS ---
 before_debug: 
 	test -d bin/Debug || mkdir -p bin/Debug
 	test -d $(OBJDIR_DEBUG) || mkdir -p $(OBJDIR_DEBUG)
 
-debug: before_debug out_debug
-
-# Regola generica per compilare qualsiasi .cpp in .o
-out_debug: $(OBJ_DEBUG)
-	$(LD) -shared $(LIBDIR_DEBUG) $(OBJ_DEBUG) -o $(OUT_DEBUG) $(LDFLAGS_DEBUG) $(LIB_DEBUG)
+debug: before_debug $(OBJ_DEBUG)
+	$(CXX) $(LIBDIR_DEBUG) $(OBJ_DEBUG) -o $(OUT_DEBUG) $(LDFLAGS_DEBUG) $(LIB_DEBUG)
 
 $(OBJDIR_DEBUG)/%.o: %.cpp
 	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c $< -o $@
 
 clean_debug: 
-	rm -f $(OBJ_DEBUG) $(OUT_DEBUG)
+	rm -f $(OBJ_DEBUG) $(OUT_DEBUG) bin/Debug/libengine.a
 	rm -rf bin/Debug
 	rm -rf $(OBJDIR_DEBUG)
 
-# --- TARGET RELEASE ---
 before_release: 
 	test -d bin/Release || mkdir -p bin/Release
 	test -d $(OBJDIR_RELEASE) || mkdir -p $(OBJDIR_RELEASE)
 
-release: before_release out_release
-
-out_release: $(OBJ_RELEASE)
-	$(LD) -shared $(LIBDIR_RELEASE) $(OBJ_RELEASE) -o $(OUT_RELEASE) $(LDFLAGS_RELEASE) $(LIB_RELEASE)
+release: before_release $(OBJ_RELEASE)
+	$(CXX) $(LIBDIR_RELEASE) $(OBJ_RELEASE) -o $(OUT_RELEASE) $(LDFLAGS_RELEASE) $(LIB_RELEASE)
 
 $(OBJDIR_RELEASE)/%.o: %.cpp
 	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c $< -o $@
 
 clean_release: 
-	rm -f $(OBJ_RELEASE) $(OUT_RELEASE)
+	rm -f $(OBJ_RELEASE) $(OUT_RELEASE) bin/Release/libengine.a
 	rm -rf bin/Release
 	rm -rf $(OBJDIR_RELEASE)
 
-.PHONY: before_debug after_debug clean_debug before_release after_release clean_release
+.PHONY: before_debug clean_debug before_release clean_release

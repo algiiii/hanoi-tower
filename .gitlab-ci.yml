@@ -1,4 +1,4 @@
-image: gcc:latest
+image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:ubuntu2404-cg
 
 stages:
   - build
@@ -7,7 +7,7 @@ stages:
 build-linux-release:
   stage: build
   script:
-    - apt-get update && apt-get install -y --no-install-recommends freeglut3-dev libglu1-mesa libgl1 libxi6 libxmu6
+    - apt-get update && apt-get install -y --no-install-recommends freeglut3-dev libglu1-mesa libgl1 libxi6 libxmu6 libglm-dev
     - make
   artifacts:
     paths:
