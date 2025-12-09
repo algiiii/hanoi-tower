@@ -14,8 +14,9 @@ build_project:
     # Ora basta un solo comando!
     - make
 
-  artifacts:
+artifacts:
+    when: always      
     paths:
-      - client/bin/Release/client # O il percorso corretto del tuo eseguibile
-      - engine/bin/Release/*.so
+      - client/bin/   # Prende sia Debug che Release del client
+      - engine/bin/   # Prende sia Debug che Release dell'engine (.so)
     expire_in: 1 week
