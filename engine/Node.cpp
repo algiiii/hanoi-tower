@@ -1,5 +1,8 @@
 #include"engine.h"
 
+//for remove if
+#include <algorithm>
+
 #include <GL/freeglut.h>
 
 Eng::Node::Node(std::string name, Node* parent, glm::mat4 matrix): Object(name)
