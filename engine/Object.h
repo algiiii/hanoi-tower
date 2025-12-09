@@ -5,7 +5,7 @@ class  ENG_API Object
 public: 
 	Object(std::string name);
 	
-	unsigned int getId();
+	unsigned int getId() const;
 		
 	std::string getName();
 	void setName(std::string newName);

@@ -11,7 +11,7 @@ Eng::Object::Object(std::string name)
 	 id = nextId++;
 }; 
 
-unsigned int Eng::Object::getId() {
+unsigned int Eng::Object::getId() const {
 	 return this->id; 
 }
 
