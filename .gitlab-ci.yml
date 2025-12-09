@@ -1,0 +1,21 @@
+image: gcc:latest
+
+stages:
+  - build
+
+build_project:
+  stage: build
+  
+  # Installazione dipendenze (FreeGLUT e GLM)
+  before_script:
+    - apt-get update && apt-get install -y make freeglut3-dev libglm-dev
+
+  script:
+    # Ora basta un solo comando!
+    - make
+
+  artifacts:
+    paths:
+      - client/bin/Release/client # O il percorso corretto del tuo eseguibile
+      - engine/bin/Release/*.so
+    expire_in: 1 week
