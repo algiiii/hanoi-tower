@@ -35,7 +35,7 @@ build-windows-exe:
     # 3. FreeGLUT: Scarichiamo la versione precompilata per MinGW
     # Il Makefile della root deve puntare a questa cartella!
     - wget -q https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW.zip
-    - unzip -q freeglut-MinGW.zip -d dependencies
+    - unzip -q -o freeglut-MinGW.zip -d dependencies
     
     # 4. Compilazione
     - make cross_win
