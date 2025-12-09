@@ -3,25 +3,47 @@ image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:ubuntu2404-cg
 stages:
   - build
 
-# JOB 1: LINUX
+# JOB 1: LINUX (Funziona già)
 build-linux-release:
   stage: build
   script:
+    # Aggiornato con GLM
     - apt-get update && apt-get install -y --no-install-recommends freeglut3-dev libglu1-mesa libgl1 libxi6 libxmu6 libglm-dev
     - make
   artifacts:
+    # Assicurati che i path puntino esattamente alle cartelle create dal tuo Makefile
     paths:
-      - hanoiTower_release.tar.gz
+      - client/bin/Release/
+      - engine/bin/Release/
     expire_in: 1 week
     when: on_success
 
-# JOB 2: WINDOWS (Aggiornato con 'unzip')
+# JOB 2: WINDOWS (Fix: Setup manuale delle dipendenze per MinGW)
 build-windows-exe:
   stage: build
   script:
-    # Aggiunto 'unzip' qui sotto
-    - apt-get update && apt-get install -y --no-install-recommends mingw-w64 make zip wget unzip
+    # 1. Installa MinGW e tool necessari
+    - apt-get update && apt-get install -y --no-install-recommends mingw-w64 make zip wget unzip libglm-dev
+    
+    # --- SETUP DIPENDENZE PER MINGW ---
+    # Creiamo la cartella locale per le librerie di cross-compilation
+    - mkdir -p dependencies
+    
+    # 2. GLM: Copiamo gli header da /usr/include (header-only, quindi compatibili)
+    - cp -r /usr/include/glm dependencies/
+    
+    # 3. FreeGLUT: Scarichiamo la versione precompilata per MinGW
+    # Il Makefile della root deve puntare a questa cartella!
+    - wget -q https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW.zip
+    - unzip -q freeglut-MinGW.zip -d dependencies
+    
+    # 4. Compilazione
     - make cross_win
+    
+    # --- ARTEFATTI: Zippiamo l'eseguibile e le DLL
+    - cd client
+    - zip -r ../hanoiTower_win.zip bin/Release/client.exe ../engine/bin/Release/engine.dll
+    
   artifacts:
     paths:
       - hanoiTower_win.zip
