@@ -343,6 +343,8 @@ bool ENG_API Eng::Base::init(int argc, char* argv[])
    //TEST
    
    basicFreeglutInitialization(argc, argv);
+
+
    
    glutReshapeFunc(Eng::Base::engReshapeCallback);
    glutDisplayFunc(bababui); //--------
@@ -408,7 +410,17 @@ void ENG_API Eng::Base::basicFreeglutInitialization(int argc, char* argv[]) {
 
     // Global OpenGL settings:
     glEnable(GL_DEPTH_TEST);
-    //glEnable(GL_LIGHTING);
+
+    glEnable(GL_CULL_FACE);
+}
+
+void ENG_API Eng::Base::engLoadSceneFromOVO(std::string path)
+{
+    Eng::OvoReader* ovorReader = new Eng::OvoReader();
+
+    Eng::Node* root = ovorReader->readFile(path);
+
+    this->setSceneRoot(root);
 }
 
 

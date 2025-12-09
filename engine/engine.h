@@ -13,7 +13,7 @@
 //////////////
 
    // C/C++:         
-   #include <memory> 
+#include <memory> 
 #include <string>
 #include <vector>
 #include <stdio.h>
@@ -23,6 +23,10 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+
+//for ovoreader
+#include <map>
+#include <glm/gtc/packing.hpp>
 
 
 /////////////
@@ -84,6 +88,7 @@ namespace Eng {
     #include "Perspective.h"
     #include "Orthographic.h"
     #include "List.h"
+    #include "Ovoreader.h"
 
     ///////////////////////
     // MAIN ENGINE CLASS //
@@ -150,6 +155,8 @@ namespace Eng {
 
        Eng::List* getSceneList();
 
+       void engLoadSceneFromOVO(std::string path);
+
     ///////////
     private: //
     ///////////	
@@ -157,6 +164,8 @@ namespace Eng {
        // Reserved:
        struct Reserved;
        std::unique_ptr<Reserved> reserved;
+
+       bool shadowsEnabled = false;
 
        // Const/dest:
        Base();
