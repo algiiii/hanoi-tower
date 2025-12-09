@@ -90,6 +90,8 @@ Eng::Node* Eng::OvoReader::recursiveLoad(FILE* dat, const std::string& path) {
 		  char textureName[FILENAME_MAX];
 		  strcpy(textureName, data + position); position += (unsigned int)strlen(textureName) + 1;
 
+		  
+
 		  char normalMap[FILENAME_MAX];
 		  strcpy(normalMap, data + position); position += (unsigned int)strlen(normalMap) + 1;
 
@@ -108,9 +110,29 @@ Eng::Node* Eng::OvoReader::recursiveLoad(FILE* dat, const std::string& path) {
 				glm::vec4(emission, 1.0f),
 				glm::vec4(albedo * 0.2f, 1.0f), // Ambient stimato
 				glm::vec4(albedo, alpha),       // Diffuse
-				glm::vec4(1.0f),                // Specular
+				glm::vec4(0.1f, 0.1f, 0.1f, 1.0f),// Specular
 				(1.0f - roughness) * 128.0f     // Shiness
 		  );
+
+		  // --- INIZIO FIX PERCORSO TEXTURE ---
+		  if (strlen(textureName) > 0) {
+			  std::string fullTexturePath = textureName;
+
+			  // 1. Troviamo la cartella in cui si trova il file .ovo (parametro 'path')
+			  // Cerchiamo l'ultimo slash '/' o backslash '\'
+			  size_t lastSlash = path.find_last_of("/\\");
+
+			  // 2. Se abbiamo trovato una cartella, la aggiungiamo prima del nome della texture
+			  if (lastSlash != std::string::npos) {
+				  std::string directory = path.substr(0, lastSlash + 1); // Include lo slash finale
+				  fullTexturePath = directory + textureName;
+			  }
+
+			  // 3. Ora carichiamo usando il percorso completo
+			  Eng::Texture* t = new Eng::Texture(textureName);
+			  t->loadFromFile(fullTexturePath); // Usa fullTexturePath, non textureName!
+			  mat->setTexture(t); // Assumendo che tu abbia aggiunto questo metodo come suggerito prima
+		  }
 
 		  materials[name] = mat;
 		  break;
@@ -172,6 +194,14 @@ Eng::Node* Eng::OvoReader::recursiveLoad(FILE* dat, const std::string& path) {
 		  memcpy(&LODs, data + position, sizeof(unsigned int)); position += sizeof(unsigned int);
 
 		  Eng::Mesh* mesh = new Eng::Mesh(name, nullptr, matrix);
+
+		  // [FIX] Cerca il materiale e assegnalo
+		  if (materials.find(matName) != materials.end()) {
+			  mesh->setMaterial(materials[matName]);
+		  }
+		  else {
+			  std::cout << "Warning: Material " << matName << " not found for mesh " << name << std::endl;
+		  }
 
 		  if (LODs > 0) {
 				unsigned int numVerts, numFaces;
