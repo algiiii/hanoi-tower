@@ -6,17 +6,16 @@ stages:
 build_project:
   stage: build
   
-  # Installazione dipendenze (FreeGLUT e GLM)
+  # Installazione dipendenze
   before_script:
     - apt-get update && apt-get install -y make freeglut3-dev libglm-dev
 
   script:
-    # Ora basta un solo comando!
     - make
 
-artifacts:
+  artifacts:
     when: always      
     paths:
-      - client/bin/   # Prende sia Debug che Release del client
-      - engine/bin/   # Prende sia Debug che Release dell'engine (.so)
+      - client/bin/   
+      - engine/bin/   
     expire_in: 1 week
