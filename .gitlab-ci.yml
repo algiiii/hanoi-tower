@@ -3,24 +3,27 @@ image: gcc:latest
 stages:
   - build
 
-build_project:
+# JOB 1: LINUX
+build-linux-release:
   stage: build
-  
-  before_script:
-    - apt-get update && apt-get install -y make freeglut3-dev libglm-dev
-
   script:
+    - apt-get update && apt-get install -y --no-install-recommends freeglut3-dev libglu1-mesa libgl1 libxi6 libxmu6
     - make
-    # --- DEBUG: Stampa cosa abbiamo creato ---
-    - echo "=== CONTROLLO FILE ENGINE ==="
-    - ls -R engine/bin || echo "Cartella engine/bin non trovata"
-    - echo "=== CONTROLLO FILE CLIENT ==="
-    - ls -R client/bin || echo "Cartella client/bin non trovata"
-
   artifacts:
-    when: always
     paths:
-      # Rimuovi lo slash finale e usa virgolette per sicurezza
-      - "client/bin"
-      - "engine/bin"
+      - hanoiTower_release.tar.gz
     expire_in: 1 week
+    when: on_success
+
+# JOB 2: WINDOWS (Aggiornato con 'unzip')
+build-windows-exe:
+  stage: build
+  script:
+    # Aggiunto 'unzip' qui sotto
+    - apt-get update && apt-get install -y --no-install-recommends mingw-w64 make zip wget unzip
+    - make cross_win
+  artifacts:
+    paths:
+      - hanoiTower_win.zip
+    expire_in: 1 week
+    when: on_success
