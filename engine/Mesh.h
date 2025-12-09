@@ -14,9 +14,15 @@ class ENG_API Mesh : public Eng::Node
 		~Mesh() = default;
 
 		void setVertices(std::vector<Vertex> vertices);
+
+		void setMaterial(Eng::Material* material);
+
+		Eng::Material* getMaterial();
 				
 private:
 		std::vector<Vertex> vertices;
+
+		Eng::Material* material;
 };
 
 

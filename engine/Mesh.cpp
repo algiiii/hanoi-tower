@@ -9,19 +9,17 @@
 //dopo per far caricare prima la parte sopra
 #include "engine.h"
 
+void Eng::Mesh::setMaterial(Eng::Material* material) {
 
-#include <GL/freeglut.h>
-/*
-void Mesh::setMaterial(material::Material* newMaterial) {
-
-	 this->material = newMaterial; 
+	 this->material = material;
 }
-material::Material* Mesh::getMaterial()
+
+Eng::Material* Eng::Mesh::getMaterial()
 {
 	 return this->material;
 }
 
-*/
+
 
 Eng::Mesh::Mesh(std::string name, Node* parent, glm::mat4 matrix) :Node(name, parent, matrix)
 {
