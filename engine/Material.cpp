@@ -58,6 +58,12 @@ float Eng::Material::getShiness()
 {
 	 return this->shiness; 
 }
+
+void Eng::Material::setTexture(Eng::Texture* texture)
+{
+	this->texture = texture;
+}
+
 void Eng::Material::render(const glm::mat4& worldMatrix) const
 {
 	 /*capire se è giusto teoricamente dovrebbe essere corretto*/
@@ -66,4 +72,12 @@ void Eng::Material::render(const glm::mat4& worldMatrix) const
 	 glMaterialfv(GL_FRONT_AND_BACK, GL_DIFFUSE, glm::value_ptr(this->diffuse));
 	 glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, glm::value_ptr(this->specular));
 	 glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, this->shiness);
+
+	 if (this->texture != nullptr) {
+		 glColor3f(1.0f, 1.0f, 1.0f); // Reset colore a bianco
+		 this->texture->render(worldMatrix); // Passiamo la matrice solo perché obbligatorio
+	 }
+	 else {
+		 glDisable(GL_TEXTURE_2D);
+	 }
 }

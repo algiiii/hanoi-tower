@@ -15,9 +15,12 @@ public:
 	glm::vec4 getSpecular();
 	float getShiness();
 	~Material() = default;
+
+	//texture
+	void setTexture(Eng::Texture* texture);
 	 
 private: 
-	Eng::Texture* texture;
+	Eng::Texture* texture = nullptr;
 	glm::vec4 emission;
 	glm::vec4 ambient; 
 	glm::vec4 diffuse; 
