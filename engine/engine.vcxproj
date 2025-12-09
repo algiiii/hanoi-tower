@@ -47,7 +47,7 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>FREEGLUT_STATIC; ENGINE_EXPORTS; _WINDOWS</PreprocessorDefinitions>
+      <PreprocessorDefinitions>FREEGLUT_STATIC; ENGINE_EXPORTS; _WINDOWS;_CRT_SECURE_NO_WARNINGS; ;_CRT_SECURE_NO_WARNINGS </PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>$(SolutionDir)dependencies\glm\include;$(SolutionDir)dependencies\freeglut\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
@@ -67,7 +67,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>FREEGLUT_STATIC; ENGINE_EXPORTS; _WINDOWS; NDEBUG</PreprocessorDefinitions>
+      <PreprocessorDefinitions>FREEGLUT_STATIC; ENGINE_EXPORTS; _WINDOWS;_CRT_SECURE_NO_WARNINGS;  NDEBUG;_CRT_SECURE_NO_WARNINGS </PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>$(SolutionDir)dependencies\glm\include;$(SolutionDir)dependencies\freeglut\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
@@ -95,6 +95,7 @@
     <ClCompile Include="Object.cpp" />
     <ClCompile Include="Omni.cpp" />
     <ClCompile Include="Orthographic.cpp" />
+    <ClCompile Include="Ovoreader.cpp" />
     <ClCompile Include="Perspective.cpp" />
     <ClCompile Include="Spot.cpp" />
     <ClCompile Include="Texture.cpp" />
@@ -111,6 +112,7 @@
     <ClInclude Include="Object.h" />
     <ClInclude Include="Omni.h" />
     <ClInclude Include="Orthographic.h" />
+    <ClInclude Include="Ovoreader.h" />
     <ClInclude Include="Perspective.h" />
     <ClInclude Include="Spot.h" />
     <ClInclude Include="Texture.h" />
