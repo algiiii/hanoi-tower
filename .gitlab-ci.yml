@@ -3,18 +3,36 @@ image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:ubuntu2404-cg
 stages:
   - build
 
-# JOB 1: LINUX (Funziona già)
+# JOB 1: LINUX (Aggiornato con Packaging e Script di avvio)
 build-linux-release:
   stage: build
   script:
-    # Aggiornato con GLM
+    # 1. Setup e Compilazione
     - apt-get update && apt-get install -y --no-install-recommends freeglut3-dev libglu1-mesa libgl1 libxi6 libxmu6 libglm-dev
     - make
+    
+    # 2. PACKAGING (Creiamo una cartella ordinata)
+    - mkdir dist_linux
+    
+    # Copiamo l'eseguibile (su Linux non ha estensione .exe)
+    - cp client/bin/Release/client dist_linux/
+    
+    # Copiamo la libreria dell'Engine (.so è come .dll)
+    - cp engine/bin/Release/libengine.so dist_linux/
+    
+    # 3. Creiamo uno script per lanciarlo comodamente
+    # Questo dice a Linux: "Prima di partire, cerca le librerie ANCHE qui nella cartella corrente"
+    - echo '#!/bin/sh' > dist_linux/run.sh
+    - echo 'export LD_LIBRARY_PATH=.:$LD_LIBRARY_PATH' >> dist_linux/run.sh
+    - echo './client' >> dist_linux/run.sh
+    - chmod +x dist_linux/run.sh
+    
+    # 4. Creiamo l'archivio (tar.gz è lo standard su Linux, meglio di zip)
+    - tar -czvf hanoiTower_linux.tar.gz dist_linux
+    
   artifacts:
-    # Assicurati che i path puntino esattamente alle cartelle create dal tuo Makefile
     paths:
-      - client/bin/Release/
-      - engine/bin/Release/
+      - hanoiTower_linux.tar.gz
     expire_in: 1 week
     when: on_success
 
