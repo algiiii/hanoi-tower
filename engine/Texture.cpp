@@ -27,7 +27,7 @@ void Eng::Texture::loadFromFile(std::string path)
 		  
 
 }
-void Eng::Texture::render()
+void Eng::Texture::render(const glm::mat4& matrix) const
 {
 	unsigned int newId = Object::getId();
 	glGenTextures(1, &newId);
@@ -42,4 +42,9 @@ void Eng::Texture::render()
 
 	glBindTexture(GL_TEXTURE_2D, Object::getId());
 	glEnable(GL_TEXTURE_2D);
+
+	if (this->textureId > 0) {
+		glEnable(GL_TEXTURE_2D);
+		glBindTexture(GL_TEXTURE_2D, this->textureId);
+	}
 }
