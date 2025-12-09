@@ -92,6 +92,26 @@ int main(int argc, char* argv[])
     Eng::Base& eng = Eng::Base::getInstance();
     eng.init(argc, argv);
 
+    //carimanto da ovo
+    
+    eng.engLoadSceneFromOVO("C:\\Users\\Utente\\Documents\\Uni\\Grafica\\GraphicsProject.ovo");
+
+    glm::vec3 camPos = glm::vec3(40.0f, 30.0f, 40.0f);
+    glm::vec3 camTarget = glm::vec3(0.0f, 0.0f, 0.0f);
+    glm::vec3 camUp = glm::vec3(0.0f, 1.0f, 0.0f);
+    glm::mat4 cameraMatrix = glm::inverse(glm::lookAt(camPos, camTarget, camUp));
+    Eng::Perspective* myCam = new Eng::Perspective("MainCam", nullptr, cameraMatrix, 0.1f, 1000.0f, 800, 600, 60.0f);
+    eng.engSetCamera(myCam);
+
+    //eng.setControlledNode
+
+    eng.run();
+
+    eng.free();
+
+    // PULIZIA CORRETTA (Basta cancellare la root e la camera)
+    delete myCam;
+    /*
     // 1. CAMERA
     glm::vec3 camPos = glm::vec3(30.0f, 30.0f, 30.0f); // Posizione ALTA per vedere bene
     glm::vec3 camTarget = glm::vec3(0.0f, 0.0f, 0.0f);
@@ -117,11 +137,11 @@ int main(int argc, char* argv[])
     // Omni
     glm::mat4 matOmni = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 20.0f, 0.0f));
     Eng::Omni* omniLight = new Eng::Omni("OmniLight", plane, matOmni, glm::vec4(0.2f, 0.2f, 0.2f, 1.0f), glm::vec4(0.5f, 0.5f, 0.5f, 1.0f), glm::vec4(1.0f, 1.0f, 1.0f, 1.0f));
-    //plane->addChild(omniLight); // <--- Aggiunto alla gerarchia
+    plane->addChild(omniLight); // <--- Aggiunto alla gerarchia
 
     glm::mat4 matSpot = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 10.0f, 0.0f));
     Eng::Spot* spotLight = new Eng::Spot("SpotLight", plane, matSpot, glm::vec4(0.2f, 0.2f, 0.2f, 1.0f), glm::vec4(0.5f, 0.5f, 0.5f, 1.0f), glm::vec4(1.0f, 1.0f, 1.0f, 1.0f), 30, glm::vec3(0.0f, -1.0f, 0.0f));
-    plane->addChild(spotLight);
+    //plane->addChild(spotLight);
 
     // Directional
     glm::mat4 sunMatrix = glm::rotate(glm::mat4(1.0f), glm::radians(-45.0f), glm::vec3(1.0f, 0.0f, 0.0f));
@@ -136,10 +156,10 @@ int main(int argc, char* argv[])
     //plane->addChild(directionalLight);
 
     // 5. CONTROLLO DI UNO SPECIFICO NODO. WASD + QE per muoversi
-    eng.setControlledNode(spotLight);
+    eng.setControlledNode(omniLight);
 
     // Run
-    eng.run();
+    
 
     // Release
     eng.free();
@@ -147,6 +167,8 @@ int main(int argc, char* argv[])
     // PULIZIA CORRETTA (Basta cancellare la root e la camera)
     delete plane; // Cancella a cascata Cube, Pyramid, Omni, Directional
     delete myCam;
+
+    */
 
     std::cout << "\n[application terminated]" << std::endl;
     return 0;
