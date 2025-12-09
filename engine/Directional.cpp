@@ -12,16 +12,19 @@ Eng::Directional::Directional(std::string name, Node* parent, glm::mat4 matrix, 
 Eng::Directional::~Directional() {}
 
 void Eng::Directional::render(const glm::mat4& worldMatrix) const {
-    // Nota: NON chiamiamo Light::render() per evitare di settare la posizione due volte in modo errato.
-    // Facciamo tutto qui o refactorizziamo Light per essere più flessibile.
-
     unsigned int nr = getLightEnum(getLightNumber());
     glEnable(nr);
 
-    // CALCOLO DIREZIONE DALLA MATRICE
-    // Prendiamo un vettore che punta in basso (0,-1,0) e lo trasformiamo con la matrice mondo
-    glm::vec4 direction = worldMatrix * glm::vec4(0.0f, -1.0f, 0.0f, 0.0f); // W=0 per direzionale
+    // 1. Carica la matrice del nodo (che include già la View della camera + la trasformazione dell'oggetto)
+    glLoadMatrixf(glm::value_ptr(worldMatrix));
 
-    float pos[] = { direction.x, direction.y, direction.z, 0.0f };
-    glLightfv(nr, GL_POSITION, pos);
+    // 2. Definisci la direzione LOCALE della luce (es. punta verso il basso, o lungo -Z)
+    // W = 0 indica che è una luce Direzionale (vettore infinito)
+    // Nota: Se vuoi che la luce segua la rotazione del nodo "Sole", usa la direzione locale standard.
+    // Solitamente si usa (0, 0, 1, 0) o (0, -1, 0, 0) come "fronte" di default.
+    float localDirection[] = { 0.0f, -1.0f, 0.0f, 0.0f };
+
+    // 3. OpenGL moltiplicherà localDirection * worldMatrix automaticamente
+    glLightfv(nr, GL_POSITION, localDirection);
+
 }
