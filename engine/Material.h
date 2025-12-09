@@ -1,6 +1,6 @@
 #pragma once
 	 class ENG_API Material : public Eng::Object {
-
+	 public:
 
 		  Material(std::string name, glm::vec4 emission, glm::vec4 ambient, glm::vec4 diffuse, glm::vec4 specular, float shiness); 
 		  void setEmission(glm::vec4 newEmission);

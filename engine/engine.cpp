@@ -7,16 +7,16 @@
 
 
 
-//////////////
-// #INCLUDE //
-//////////////
+ //////////////
+ // #INCLUDE //
+ //////////////
 
-   // Main include:
-   #include "engine.h"
-   
-   // C/C++:
-   #include <iostream>   
-   #include <source_location>
+    // Main include:
+#include "engine.h"
+
+// C/C++:
+#include <iostream>   
+#include <source_location>
 
 
 #include <GL/freeglut.h>
@@ -49,27 +49,27 @@ void renderText(float x, float y, const std::string& text);
  */
 struct Eng::Base::Reserved
 {
-   // Flags:
-   bool initFlag;
+    // Flags:
+    bool initFlag;
 
-   //display cb from client
-   void (*displayCallback)();
+    //display cb from client
+    void (*displayCallback)();
 
-   Eng::Camera* activeCamera;
+    Eng::Camera* activeCamera;
 
-   std::unique_ptr<Eng::List> sceneList;
+    std::unique_ptr<Eng::List> sceneList;
 
-   Eng::Node* controlledNode;
+    Eng::Node* controlledNode;
 
-   Eng::Node* root;
+    Eng::Node* root;
 
-   /**
-    * Constructor.
-    */
-   Reserved() : initFlag{ false }, activeCamera{ nullptr }, controlledNode{ nullptr }, root{ nullptr }, displayCallback{ nullptr }
-   {
-       sceneList = std::make_unique<Eng::List>("Scene");
-   }
+    /**
+     * Constructor.
+     */
+    Reserved() : initFlag{ false }, activeCamera{ nullptr }, controlledNode{ nullptr }, root{ nullptr }, displayCallback{ nullptr }
+    {
+        sceneList = std::make_unique<Eng::List>("Scene");
+    }
 };
 
 //funzione usata solo per debug per vedere gli assi
@@ -110,9 +110,9 @@ void renderAxes()
  * Constructor.
  */
 ENG_API Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
-{  
+{
 #ifdef _DEBUG   
-   std::cout << "[+] " << std::source_location::current().function_name() << " invoked" << std::endl;
+    std::cout << "[+] " << std::source_location::current().function_name() << " invoked" << std::endl;
 #endif
 }
 
@@ -124,7 +124,7 @@ ENG_API Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
 ENG_API Eng::Base::~Base()
 {
 #ifdef _DEBUG
-   std::cout << "[-] " << std::source_location::current().function_name() << " invoked" << std::endl;
+    std::cout << "[-] " << std::source_location::current().function_name() << " invoked" << std::endl;
 #endif
 }
 
@@ -134,10 +134,10 @@ ENG_API Eng::Base::~Base()
  * Gets a reference to the (unique) singleton instance.
  * @return reference to singleton instance
  */
-Eng::Base ENG_API &Eng::Base::getInstance()
+Eng::Base ENG_API& Eng::Base::getInstance()
 {
-   static Base instance;
-   return instance;
+    static Base instance;
+    return instance;
 }
 
 
@@ -260,7 +260,7 @@ void bababui()
 {
 
     Eng::Base& eng = Eng::Base::getInstance();
-    
+
     Eng::Camera* cam = eng.engGetActiveCamera();
     Eng::Node* root = eng.getSceneRoot(); // Recuperiamo la radice
 
@@ -294,7 +294,7 @@ void bababui()
 #endif
 
 
-    
+
     if (root != nullptr) {
         //!!!!!!!!!SOLTANTO UNA CHIAMATA ALLA ROOT!!!!!!!!
         eng.engRenderScene(viewMatrix);
@@ -322,14 +322,14 @@ void bababui()
     // Disegna in alto a sinistra (x=10, y = altezza - 20)
     int h = glutGet(GLUT_WINDOW_HEIGHT);
     renderText(10, h - 20, fpsString);
-    
+
     glutSwapBuffers();
     glutPostWindowRedisplay(windowId);
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
- * Init internal components. 
+ * Init internal components.
  * @return TF
  */
 bool ENG_API Eng::Base::init(int argc, char* argv[])
@@ -349,16 +349,16 @@ bool ENG_API Eng::Base::init(int argc, char* argv[])
    glutReshapeFunc(Eng::Base::engReshapeCallback);
    glutDisplayFunc(bababui); //--------
 
-   //PROVE
-   glutKeyboardFunc(keyboardCallback); // Registra WASD
-   glutSpecialFunc(specialCallback);   // Registra Freccette
+    //PROVE
+    glutKeyboardFunc(keyboardCallback); // Registra WASD
+    glutSpecialFunc(specialCallback);   // Registra Freccette
 
-   ///TEST
+    ///TEST
 
-   // Done:
-   std::cout << "[>] " << LIB_NAME << " initialized" << std::endl;
-   reserved->initFlag = true;
-   return true;
+    // Done:
+    std::cout << "[>] " << LIB_NAME << " initialized" << std::endl;
+    reserved->initFlag = true;
+    return true;
 }
 
 
@@ -370,7 +370,7 @@ bool ENG_API Eng::Base::init(int argc, char* argv[])
  */
 void ENG_API Eng::Base::run()
 {
-     glutMainLoop();
+    glutMainLoop();
 }
 
 
@@ -381,20 +381,20 @@ void ENG_API Eng::Base::run()
  */
 bool ENG_API Eng::Base::free()
 {
-   // Not initialized?
-   if (!reserved->initFlag)
-   {
-      std::cout << "ERROR: engine not initialized" << std::endl;
-      return false;
-   }
+    // Not initialized?
+    if (!reserved->initFlag)
+    {
+        std::cout << "ERROR: engine not initialized" << std::endl;
+        return false;
+    }
 
-   // Here you can properly dispose of any allocated resource (including third-party dependencies)...
-   reserved->sceneList->emptyList();
+    // Here you can properly dispose of any allocated resource (including third-party dependencies)...
+    reserved->sceneList->emptyList();
 
-   // Done:
-   std::cout << "[<] " << LIB_NAME << " deinitialized" << std::endl;
-   reserved->initFlag = false;
-   return true;
+    // Done:
+    std::cout << "[<] " << LIB_NAME << " deinitialized" << std::endl;
+    reserved->initFlag = false;
+    return true;
 }
 
 void ENG_API Eng::Base::basicFreeglutInitialization(int argc, char* argv[]) {
