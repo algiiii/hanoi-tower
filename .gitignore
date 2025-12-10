@@ -1,37 +1,40 @@
-# Visual Studio cache e impostazioni
+# ------------------------------------------------------
+# 1. ESCLUSIONI GENERICHE (Visual Studio, Intermedi, Log)
+# ------------------------------------------------------
+# Cartelle e file generati dall'IDE
 .vs/
-*.suo
 *.user
-*.VC.db
-*.ipch
-*.cache
-*.log
-
-# Cartelle di build
-x64/
-x86/
-Debug/
-Release/
-build/
-
-# File binari generati
-*.obj
-# *.pdb
-*.idb
-# *.exe
-#*.dll
-# *.lib
-*.tlog
-
-# File temporanei
-*.tmp
-*.bak
-
-# File specifici di workspace
+*.suo
+*.opensdf
 *.workspace
 
-# Altri
-*.opendb
-*.vscode/
-x64/*
+# File di compilazione intermedi, di debug e di log
+*.obj
+*.idb
+*.pdb
+*.ilk
+*.pch
+*.aps
+*.log
+*.tlog
 
+# ------------------------------------------------------
+# 2. ESCLUSIONI DEI TUOI OUTPUT DI BUILD (X64)
+# ------------------------------------------------------
+# Esclude le cartelle x64 dove viene generato il TUO codice eseguibile/libreria.
+# Queste regole sono ancorate alla root (/) e NON interferiscono con quelle in dependencies.
+/x64/
+/client/x64/
+/engine/x64/
+
+# ------------------------------------------------------
+# 3. INCLUSIONE FORZATA DELLE DIPENDENZE ESTERNE (CRUCIALE)
+# ------------------------------------------------------
+# Il simbolo '!' (bang) annulla le esclusioni. Diamo priorità assoluta alla cartella dependencies.
+
+# 3a. Includi la cartella 'dependencies' stessa (necessario per evitare blocchi)
+!dependencies/
+
+# 3b. Includi TUTTO il contenuto all'interno di 'dependencies',
+#     anche se ci sono cartelle chiamate x64, Debug, o file .lib/.dll
+!dependencies/**

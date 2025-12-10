@@ -48,6 +48,8 @@ void Eng::Mesh::render(const glm::mat4& C) const {
 	{
 		//glColor3f(1.0f, 1.0f, 1.0f);
 		glNormal3f(v.normal.x, v.normal.y, v.normal.z);
+
+		glTexCoord2f(v.texCoords.x, v.texCoords.y);
 		glVertex3f(v.vertex.x, v.vertex.y, v.vertex.z);
 	}
 

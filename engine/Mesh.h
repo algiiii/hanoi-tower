@@ -8,6 +8,7 @@ class ENG_API Mesh : public Eng::Node
 		struct Vertex {
 				glm::vec3 vertex; 
 				glm::vec3 normal;
+				glm::vec2 texCoords;
 		};
 
 		void render(const glm::mat4 &worldMatrix) const override;
