@@ -20,11 +20,11 @@ int main(int argc, char* argv[])
     
     eng.engLoadSceneFromOVO("..\\model\\GraphicsProject.ovo");
 
-    glm::vec3 camPos = glm::vec3(0.0f, 50.0f, -100.0f);
-    glm::vec3 camTarget = glm::vec3(0.0f, 0.0f, 0.0f);
+    glm::vec3 camPos = glm::vec3(0.0f, 50.0f, -120.0f);
+    glm::vec3 camTarget = glm::vec3(0.0f, 20.0f, 0.0f);
     glm::vec3 camUp = glm::vec3(0.0f, 1.0f, 0.0f);
     glm::mat4 cameraMatrix = glm::inverse(glm::lookAt(camPos, camTarget, camUp));
-    Eng::Perspective* myCam = new Eng::Perspective("MainCam", nullptr, cameraMatrix, 0.1f, 1000.0f, 800, 600, 60.0f);
+    Eng::Perspective* myCam = new Eng::Perspective("MainCam", nullptr, cameraMatrix, 0.1f, 1000.0f, 800, 600, 45.0f);
     eng.engSetCamera(myCam);
 
     //eng.setControlledNode

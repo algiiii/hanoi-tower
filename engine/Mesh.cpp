@@ -32,12 +32,6 @@ void Eng::Mesh::setVertices(std::vector<Vertex> vertices) {
 
 void Eng::Mesh::render(const glm::mat4& C) const {
 	Node::render(C);
-
-	//TEST
-	//glPushAttrib(GL_LIGHTING_BIT); // Salva stato luci
-	//glDisable(GL_LIGHTING);        // Spegni luci per vedere i colori puri
-
-	// [FIX] Applica il materiale se esiste
 	if (this->material) {
 		this->material->render(C);
 	}

@@ -27,6 +27,24 @@
 /client/x64/
 /engine/x64/
 
+# Ignora le cartelle di build generate da Visual Studio
+x64/
+Debug/
+Release/
+.vs/
+
+# Ignora specifici file binari ovunque si trovino
+*.pdb
+*.ilk
+*.obj
+*.iobj
+*.tlog
+*.log
+*.idb
+*.dll
+*.exe
+*.recipe
+
 # ------------------------------------------------------
 # 3. INCLUSIONE FORZATA DELLE DIPENDENZE ESTERNE (CRUCIALE)
 # ------------------------------------------------------
