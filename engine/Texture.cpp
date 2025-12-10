@@ -8,6 +8,13 @@ Eng::Texture::Texture(std::string name) : Object(name)
     this->textureId = 0;
 }
 
+Eng::Texture::~Texture() {
+    if (this->textureId != 0) {
+        glDeleteTextures(1, &textureId);
+        this->textureId = 0;
+    }
+}
+
 void Eng::Texture::loadFromFile(std::string path)
 {
     // Init FreeImage

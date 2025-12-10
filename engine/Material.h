@@ -14,7 +14,7 @@ public:
 	glm::vec4 getDiffuse();
 	glm::vec4 getSpecular();
 	float getShiness();
-	~Material() = default;
+	~Material();
 
 	//texture
 	void setTexture(Eng::Texture* texture);

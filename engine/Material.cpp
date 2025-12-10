@@ -12,6 +12,12 @@ Eng::Material::Material(std::string name, glm::vec4 emission, glm::vec4 ambient,
 	 this->shiness = shiness; 
 }
 
+Eng::Material::~Material() {
+	if (this->texture != nullptr) {
+		delete this->texture;
+		this->texture = nullptr;
+	}
+}
 
 void Eng::Material::setEmission(glm::vec4 newEmission) {
  
