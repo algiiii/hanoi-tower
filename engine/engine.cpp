@@ -413,6 +413,8 @@ void ENG_API Eng::Base::basicFreeglutInitialization(int argc, char* argv[]) {
     glEnable(GL_DEPTH_TEST);
 
     glEnable(GL_CULL_FACE);
+
+    glEnable(GL_NORMALIZE);
 }
 
 void ENG_API Eng::Base::engLoadSceneFromOVO(std::string path)
