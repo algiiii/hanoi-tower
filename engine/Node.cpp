@@ -111,20 +111,24 @@ Eng::Node* Eng::Node::getChildById(unsigned int  id)
 
 void Eng::Node::removeChildByIndex(unsigned int index)
 {
-	 if (index >= 0 && index < this->getChildrenSize())
-		  children.erase(children.begin() + index);
-
+	if (index >= 0 && index < this->getChildrenSize()) {
+		delete children.at(index); //also delete to allow deallocating
+		children.erase(children.begin() + index);
+	}
 }
 
 
 void Eng::Node::removeChildById(unsigned int id) {
-
-	 children.erase(
-		  std::remove_if(children.begin(), children.end(), [id](Node* n) {
-				return n->getId() == id;
-				}),
-		  children.end()
-	 );
+	auto it = children.begin();
+	while (it != children.end()) {
+		if ((*it)->getId() == id) {
+			delete* it; //also delete to allow deallocating
+			it = children.erase(it);
+		}
+		else {
+			++it;
+		}
+	}
 }
 
 std::vector<Eng::Node*> Eng::Node::getChildren()
