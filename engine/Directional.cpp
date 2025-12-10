@@ -12,6 +12,9 @@ Eng::Directional::Directional(std::string name, Node* parent, glm::mat4 matrix, 
 Eng::Directional::~Directional() {}
 
 void Eng::Directional::render(const glm::mat4& worldMatrix) const {
+
+    Light::render(worldMatrix);
+
     unsigned int nr = getLightEnum(getLightNumber());
     glEnable(nr);
 
