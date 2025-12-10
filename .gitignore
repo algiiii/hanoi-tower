@@ -6,6 +6,7 @@
 *.user
 *.suo
 *.opensdf
+*.workspace
 
 # File di compilazione intermedi, di debug e di log
 *.obj
