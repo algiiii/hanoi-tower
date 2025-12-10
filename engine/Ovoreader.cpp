@@ -75,67 +75,76 @@ Eng::Node* Eng::OvoReader::recursiveLoad(FILE* dat, const std::string& path) {
 	 }
 
 	 case Ovo::Type::MATERIAL: {
-		  char name[FILENAME_MAX];
-		  strcpy(name, data + position); position += (unsigned int)strlen(name) + 1;
+		 char name[FILENAME_MAX];
+		 strcpy(name, data + position); position += (unsigned int)strlen(name) + 1;
 
-		  glm::vec3 emission, albedo;
-		  memcpy(&emission, data + position, sizeof(glm::vec3)); position += sizeof(glm::vec3);
-		  memcpy(&albedo, data + position, sizeof(glm::vec3)); position += sizeof(glm::vec3);
+		 glm::vec3 emission, albedo;
+		 memcpy(&emission, data + position, sizeof(glm::vec3)); position += sizeof(glm::vec3);
+		 memcpy(&albedo, data + position, sizeof(glm::vec3)); position += sizeof(glm::vec3);
 
-		  float roughness, metalness, alpha;
-		  memcpy(&roughness, data + position, sizeof(float)); position += sizeof(float);
-		  memcpy(&metalness, data + position, sizeof(float)); position += sizeof(float);
-		  memcpy(&alpha, data + position, sizeof(float)); position += sizeof(float);
+		 float roughness, metalness, alpha;
+		 memcpy(&roughness, data + position, sizeof(float)); position += sizeof(float);
+		 memcpy(&metalness, data + position, sizeof(float)); position += sizeof(float);
+		 memcpy(&alpha, data + position, sizeof(float)); position += sizeof(float);
 
-		  char textureName[FILENAME_MAX];
-		  strcpy(textureName, data + position); position += (unsigned int)strlen(textureName) + 1;
+		 char textureName[FILENAME_MAX];
+		 strcpy(textureName, data + position); position += (unsigned int)strlen(textureName) + 1;
 
-		  
+		 char normalMap[FILENAME_MAX];
+		 strcpy(normalMap, data + position); position += (unsigned int)strlen(normalMap) + 1;
 
-		  char normalMap[FILENAME_MAX];
-		  strcpy(normalMap, data + position); position += (unsigned int)strlen(normalMap) + 1;
+		 char heightMap[FILENAME_MAX];
+		 strcpy(heightMap, data + position); position += (unsigned int)strlen(heightMap) + 1;
 
-		  char heightMap[FILENAME_MAX];
-		  strcpy(heightMap, data + position); position += (unsigned int)strlen(heightMap) + 1;
+		 char roughnessMap[FILENAME_MAX];
+		 strcpy(roughnessMap, data + position); position += (unsigned int)strlen(roughnessMap) + 1;
 
-		  char roughnessMap[FILENAME_MAX];
-		  strcpy(roughnessMap, data + position); position += (unsigned int)strlen(roughnessMap) + 1;
+		 char metalnessMap[FILENAME_MAX];
+		 strcpy(metalnessMap, data + position); position += (unsigned int)strlen(metalnessMap) + 1;
 
-		  char metalnessMap[FILENAME_MAX];
-		  strcpy(metalnessMap, data + position); position += (unsigned int)strlen(metalnessMap) + 1;
+		 // LOG DI DEBUG MATERIALE
+		 std::cout << "[DEBUG-OVO] Parsing Materiale: '" << name << "'" << std::endl;
 
-		  // Creazione Materiale usando il costruttore presente in Material.h
-		  Eng::Material* mat = new Eng::Material(
-				name,
-				glm::vec4(emission, 1.0f),
-				glm::vec4(albedo * 0.2f, 1.0f), // Ambient stimato
-				glm::vec4(albedo, alpha),       // Diffuse
-				glm::vec4(0.1f, 0.1f, 0.1f, 1.0f),// Specular
-				(1.0f - roughness) * 128.0f     // Shiness
-		  );
+		 // Creazione Materiale
+		 Eng::Material* mat = new Eng::Material(
+			 name,
+			 glm::vec4(emission, 1.0f),
+			 glm::vec4(albedo * 0.2f, 1.0f), // Ambient
+			 glm::vec4(albedo, alpha),       // Diffuse
+			 glm::vec4(0.1f, 0.1f, 0.1f, 1.0f),// Specular
+			 (1.0f - roughness) * 128.0f     // Shininess
+		 );
 
-		  // --- INIZIO FIX PERCORSO TEXTURE ---
-		  if (strlen(textureName) > 0) {
-			  std::string fullTexturePath = textureName;
+		 // --- GESTIONE TEXTURE E DEBUG PERCORSI ---
+		 if (strlen(textureName) > 0) {
+			 std::string fullTexturePath = textureName;
 
-			  // 1. Troviamo la cartella in cui si trova il file .ovo (parametro 'path')
-			  // Cerchiamo l'ultimo slash '/' o backslash '\'
-			  size_t lastSlash = path.find_last_of("/\\");
+			 std::cout << "    -> Texture trovata nel file: '" << textureName << "'" << std::endl;
 
-			  // 2. Se abbiamo trovato una cartella, la aggiungiamo prima del nome della texture
-			  if (lastSlash != std::string::npos) {
-				  std::string directory = path.substr(0, lastSlash + 1); // Include lo slash finale
-				  fullTexturePath = directory + textureName;
-			  }
+			 // 1. Troviamo la cartella in cui si trova il file .ovo
+			 size_t lastSlash = path.find_last_of("/\\");
 
-			  // 3. Ora carichiamo usando il percorso completo
-			  Eng::Texture* t = new Eng::Texture(textureName);
-			  t->loadFromFile(fullTexturePath); // Usa fullTexturePath, non textureName!
-			  mat->setTexture(t); // Assumendo che tu abbia aggiunto questo metodo come suggerito prima
-		  }
+			 // 2. Se abbiamo trovato una cartella, costruiamo il percorso completo
+			 if (lastSlash != std::string::npos) {
+				 std::string directory = path.substr(0, lastSlash + 1);
+				 fullTexturePath = directory + textureName;
+			 }
 
-		  materials[name] = mat;
-		  break;
+			 std::cout << "    -> Percorso finale calcolato: '" << fullTexturePath << "'" << std::endl;
+
+			 // 3. Carichiamo
+			 Eng::Texture* t = new Eng::Texture(textureName);
+
+			 // Qui chiamiamo la funzione che abbiamo sistemato prima (assicurati che Texture.cpp sia aggiornato!)
+			 t->loadFromFile(fullTexturePath);
+			 mat->setTexture(t);
+		 }
+		 else {
+			 std::cout << "    -> Nessuna texture associata." << std::endl;
+		 }
+
+		 materials[name] = mat;
+		 break;
 	 }
 
 	 case Ovo::Type::MESH:
@@ -208,31 +217,55 @@ Eng::Node* Eng::OvoReader::recursiveLoad(FILE* dat, const std::string& path) {
 				memcpy(&numVerts, data + position, sizeof(unsigned int)); position += sizeof(unsigned int);
 				memcpy(&numFaces, data + position, sizeof(unsigned int)); position += sizeof(unsigned int);
 
-				struct TempVertex { glm::vec3 p; glm::vec3 n; };
+				struct TempVertex {
+					glm::vec3 p;
+					glm::vec3 n;
+					glm::vec2 uv;
+				};
 				std::vector<TempVertex> tempData;
 
 				for (unsigned int i = 0; i < numVerts; i++) {
-					 glm::vec3 v; memcpy(&v, data + position, sizeof(glm::vec3)); position += sizeof(glm::vec3);
-					 unsigned int nData; memcpy(&nData, data + position, sizeof(unsigned int)); position += sizeof(unsigned int);
-					 position += sizeof(unsigned int);  
-					 position += sizeof(unsigned int); 
+					// 1. Leggi Posizione (12 byte)
+					glm::vec3 v;
+					memcpy(&v, data + position, sizeof(glm::vec3));
+					position += sizeof(glm::vec3);
 
-					 glm::vec4 unpackedNorm = glm::unpackSnorm3x10_1x2(nData);
-					 tempData.push_back({ v, glm::vec3(unpackedNorm) });
+					// 2. Leggi Normale (4 byte)
+					unsigned int nData;
+					memcpy(&nData, data + position, sizeof(unsigned int));
+					position += sizeof(unsigned int);
+
+					// 3. Salta Tangente (4 byte) - IMPORTANTE: Solo una volta!
+					position += sizeof(unsigned int);
+
+					// 4. Leggi UV (4 byte) - Sostituisce il vecchio "skip"
+					unsigned int uvData;
+					memcpy(&uvData, data + position, sizeof(unsigned int));
+					position += sizeof(unsigned int);
+
+					// Decodifica dati
+					glm::vec4 unpackedNorm = glm::unpackSnorm3x10_1x2(nData);
+					glm::vec2 texCoord = glm::unpackHalf2x16(uvData);
+
+					tempData.push_back({ v, glm::vec3(unpackedNorm), texCoord });
 				}
 
 				std::vector<Eng::Mesh::Vertex> engineVertices;
 				for (unsigned int i = 0; i < numFaces; i++) {
-					 unsigned int idx[3];
-					 memcpy(idx, data + position, sizeof(unsigned int) * 3); position += sizeof(unsigned int) * 3;
+					unsigned int idx[3];
+					memcpy(idx, data + position, sizeof(unsigned int) * 3);
+					position += sizeof(unsigned int) * 3;
 
-					 // De-indicizzazione: Creiamo 3 vertici per ogni triangolo
-					 for (int k = 0; k < 3; k++) {
-						  Eng::Mesh::Vertex finalV;
-						  finalV.vertex = tempData[idx[k]].p;
-						  finalV.normal = tempData[idx[k]].n;
-						  engineVertices.push_back(finalV);
-					 }
+					for (int k = 0; k < 3; k++) {
+						Eng::Mesh::Vertex finalV;
+						finalV.vertex = tempData[idx[k]].p;
+						finalV.normal = tempData[idx[k]].n;
+
+						// Assegna le UV al vertice finale
+						finalV.texCoords = tempData[idx[k]].uv;
+
+						engineVertices.push_back(finalV);
+					}
 				}
 				mesh->setVertices(engineVertices);
 
