@@ -16,11 +16,11 @@ build/
 
 # File binari generati
 *.obj
-*.pdb
+# *.pdb
 *.idb
-*.exe
-*.dll
-*.lib
+# *.exe
+#*.dll
+# *.lib
 *.tlog
 
 # File temporanei
@@ -33,6 +33,5 @@ build/
 # Altri
 *.opendb
 *.vscode/
+x64/*
 
-# Non versionare le dependencies
-dependencies/*
