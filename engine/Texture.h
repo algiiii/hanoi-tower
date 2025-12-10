@@ -10,6 +10,5 @@ public:
 private:
 	//need to use another ID just for the texture
 	unsigned int textureId = 0;
-	unsigned char* data;
 	
 };

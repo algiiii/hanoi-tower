@@ -18,9 +18,9 @@ int main(int argc, char* argv[])
 
     //carimanto da ovo
     
-    eng.engLoadSceneFromOVO("..\\GraphicsProject.ovo");
+    eng.engLoadSceneFromOVO("..\\model\\GraphicsProject.ovo");
 
-    glm::vec3 camPos = glm::vec3(40.0f, 30.0f, 40.0f);
+    glm::vec3 camPos = glm::vec3(0.0f, 50.0f, 100.0f);
     glm::vec3 camTarget = glm::vec3(0.0f, 0.0f, 0.0f);
     glm::vec3 camUp = glm::vec3(0.0f, 1.0f, 0.0f);
     glm::mat4 cameraMatrix = glm::inverse(glm::lookAt(camPos, camTarget, camUp));
