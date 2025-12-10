@@ -5,7 +5,7 @@
 class ENG_API OvoReader {
 public: 
 	 OvoReader();
-	 ~OvoReader() = default;
+	 ~OvoReader();
 	 Eng::Node* readFile(const std::string& filePath); 
 
 private: 

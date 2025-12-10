@@ -17,6 +17,13 @@ namespace Ovo {
 
 Eng::OvoReader::OvoReader() {}
 
+Eng::OvoReader::~OvoReader() {
+	for (auto const& [name, material] : this->materials) {
+		delete material;
+	}
+	this->materials.clear();
+}
+
 Eng::Node* Eng::OvoReader::readFile(const std::string& filePath)
 {
 	FILE* dat = fopen(filePath.c_str(), "rb");
