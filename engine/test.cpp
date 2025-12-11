@@ -154,7 +154,7 @@ int main(int argc, char* argv[]) {
 
     // Inizializziamo l'engine per avere il contesto OpenGL (necessario per le luci che chiamano glEnable)
     // Usiamo parametri fittizi
-    Eng::Base::getInstance().init(argc, argv);
+    Eng::Base::getInstance().init(argc, argv, "Grafica testing");
 
     try {
         testObject();
