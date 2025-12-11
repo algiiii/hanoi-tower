@@ -90,6 +90,16 @@ namespace Eng {
     #include "List.h"
     #include "Ovoreader.h"
 
+    // 1. Tasti Speciali mappati dall'Engine
+    enum class SpecialKey {
+        UP, DOWN, LEFT, RIGHT, UNKNOWN
+    };
+
+    // 2. Definizione della callback "pulita" per il client
+    // Nota: Non passiamo x, y del mouse perché spesso nei giochi tastiera e mouse sono gestiti separatamente
+    typedef void (*InputCallback)(SpecialKey key);
+
+
 ///////////////////////
 // MAIN ENGINE CLASS //
 ///////////////////////
@@ -114,22 +124,18 @@ namespace Eng {
         ENG_API static Base& getInstance();
 
         // Init/free:
-        ENG_API bool init(int argc, char* argv[]);
+        ENG_API bool init(int argc, char* argv[], const char* windowName);
         ENG_API bool free();
 
         ENG_API void setDisplayCallback(void (*callback)());
+
+        ENG_API void setKeyboardCallback(void (*callback)(int key));
 
         ENG_API void run();
 
         /////////////////////
         // OPENGL WRAPPERS //
         /////////////////////
-
-        ENG_API void engSetWindowName(char* name);
-
-        ENG_API void engSetColor(float r, float g, float b, float z);
-
-        ENG_API void engSwapBuffers();
 
         ENG_API  void engSwitchLight(unsigned int nr, bool lightOn);
 
@@ -141,14 +147,7 @@ namespace Eng {
 
         ENG_API void toggleActiveCamera();
 
-        ENG_API Eng::Node* engGetFirstLight();
-
         ENG_API void engRenderScene(const glm::mat4& C) const;
-
-        //move a specific object
-        ENG_API void setControlledNode(Eng::Node* node);
-
-        ENG_API Eng::Node* getControlledNode();
 
         //root management
         ENG_API void setSceneRoot(Eng::Node* root);
@@ -158,6 +157,20 @@ namespace Eng {
         ENG_API Eng::List* getSceneList();
 
         ENG_API void engLoadSceneFromOVO(std::string path);
+
+        //useful methods to allow manipulate the scene
+        ENG_API void moveNodeTo(Eng::Node* node, glm::vec3 newPosition);
+
+        ENG_API void moveNodeDelta(Eng::Node* node, glm::vec3 delta);
+;
+
+        //DA FARE USARE AL CLIENT
+        ENG_API void setSpecialKeyCallback(InputCallback callback);
+
+        //methods to wrap functions that should be in the display callback (but cant)
+        ENG_API void endFrame(int windowId);
+
+        ENG_API void toggleShowFrames();
 
     ///////////
     private: //
@@ -174,9 +187,12 @@ namespace Eng {
 
         static void engReshapeCallback(int width, int heights);
 
-        void basicFreeglutInitialization(int argc, char* argv[]);
+        void basicFreeglutInitialization(int argc, char* argv[], const char* windowName);
 
         static void engDisplayCallback();
+
+        void internalRenderLoop();
+
 
     };
 
