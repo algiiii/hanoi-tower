@@ -2,7 +2,7 @@
  * @file		engine.h
  * @brief	Graphics engine main include file
  *
- * @author	Achille Peternier (C) SUPSI [achille.peternier@supsi.ch] << change this to your group members
+ * @author	Algisi Gabriele - Figatti Lorenzo - Mondini Manuela
  */
 #pragma once
 
@@ -97,65 +97,67 @@ namespace Eng {
 /**
  * @brief Base engine main class. This class is a singleton.
  */
-    class ENG_API Base final
+    class Base final
     {
         //////////
     public: //
         //////////	      
 
            // Const/dest:
-        Base(Base const&) = delete;
-        ~Base();
+        ENG_API Base(Base const&) = delete;
+        ENG_API ~Base();
 
         // Operators:
-        void operator=(Base const&) = delete;
+        ENG_API void operator=(Base const&) = delete;
 
         // Singleton:
-        static Base& getInstance();
+        ENG_API static Base& getInstance();
 
         // Init/free:
-        bool init(int argc, char* argv[]);
-        bool free();
+        ENG_API bool init(int argc, char* argv[]);
+        ENG_API bool free();
 
-        void setDisplayCallback(void (*callback)());
+        ENG_API void setDisplayCallback(void (*callback)());
 
-        void run();
+        ENG_API void run();
 
         /////////////////////
         // OPENGL WRAPPERS //
         /////////////////////
 
-        void engSetWindowName(char* name);
+        ENG_API void engSetWindowName(char* name);
 
-        void engSetColor(float r, float g, float b, float z);
+        ENG_API void engSetColor(float r, float g, float b, float z);
 
-        void engSwapBuffers();
+        ENG_API void engSwapBuffers();
 
-        void engSwitchLight(unsigned int nr, bool lightOn);
+        ENG_API  void engSwitchLight(unsigned int nr, bool lightOn);
 
-        void engAddToSceneList(Eng::Node* obj, glm::mat4 m);
+        ENG_API void engAddToSceneList(Eng::Node* obj, glm::mat4 m);
 
-        void engSetCamera(Eng::Camera* camera);
+        ENG_API void engAddCamera(Eng::Camera* camera);
 
-        Eng::Camera* engGetActiveCamera();
+        ENG_API Eng::Camera* engGetActiveCamera();
 
-        Eng::Node* engGetFirstLight();
+        ENG_API void toggleActiveCamera();
 
-        void engRenderScene(const glm::mat4& C) const;
+        ENG_API Eng::Node* engGetFirstLight();
+
+        ENG_API void engRenderScene(const glm::mat4& C) const;
 
         //move a specific object
-        void setControlledNode(Eng::Node* node);
+        ENG_API void setControlledNode(Eng::Node* node);
 
-        Eng::Node* getControlledNode();
+        ENG_API Eng::Node* getControlledNode();
 
         //root management
-        void setSceneRoot(Eng::Node* root);
+        ENG_API void setSceneRoot(Eng::Node* root);
 
-        Eng::Node* getSceneRoot();
+        ENG_API Eng::Node* getSceneRoot();
 
-        Eng::List* getSceneList();
+        ENG_API Eng::List* getSceneList();
 
-       void engLoadSceneFromOVO(std::string path);
+        ENG_API void engLoadSceneFromOVO(std::string path);
 
     ///////////
     private: //

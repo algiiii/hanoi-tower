@@ -21,6 +21,9 @@
 
 #include <GL/freeglut.h>
 
+//needed to be able to initialize ONE TIME
+#include <FreeImage.h>
+
 
 //da valutare se lasciare qua
 
@@ -56,7 +59,10 @@ struct Eng::Base::Reserved
     //display cb from client
     void (*displayCallback)();
 
-    Eng::Camera* activeCamera;
+    std::vector<Eng::Camera*> cameraPool;
+
+    
+   size_t activeCameraIndex;
 
     std::unique_ptr<Eng::List> sceneList;
 
@@ -67,8 +73,14 @@ struct Eng::Base::Reserved
     /**
      * Constructor.
      */
-    Reserved() : initFlag{ false }, activeCamera{ nullptr }, controlledNode{ nullptr }, root{ nullptr }, displayCallback{ nullptr }
+    Reserved() :
+        initFlag{ false },
+        activeCameraIndex{ 0 },
+        controlledNode{ nullptr },
+        root{ nullptr },
+        displayCallback{ nullptr }
     {
+        // cameraPool viene lasciato vuoto di default.
         sceneList = std::make_unique<Eng::List>("Scene");
     }
 };
@@ -110,7 +122,7 @@ void renderAxes()
 /**
  * Constructor.
  */
-ENG_API Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
+Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
 {
 #ifdef _DEBUG   
     std::cout << "[+] " << std::source_location::current().function_name() << " invoked" << std::endl;
@@ -122,7 +134,7 @@ ENG_API Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
 /**
  * Destructor.
  */
-ENG_API Eng::Base::~Base()
+Eng::Base::~Base()
 {
 #ifdef _DEBUG
     std::cout << "[-] " << std::source_location::current().function_name() << " invoked" << std::endl;
@@ -147,7 +159,7 @@ Eng::Base ENG_API& Eng::Base::getInstance()
  * Set a display callback from the client environment
  * @return void
  */
-void ENG_API Eng::Base::setDisplayCallback(void (*callback)())
+void Eng::Base::setDisplayCallback(void (*callback)())
 {
     reserved->displayCallback = callback;
 }
@@ -163,6 +175,20 @@ const float ROTATION_SPEED = 2.0f; // Gradi
 Eng::Node* Eng::Base::engGetFirstLight()
 {
     return reserved->sceneList->peek();
+}
+
+void Eng::Base::engAddCamera(Eng::Camera* camera)
+{
+    if (camera == nullptr) return;
+
+    reserved->cameraPool.push_back(camera);
+
+    // Regola: Se è la prima camera aggiunta (indice 0), rendila ATTIVA.
+    if (reserved->cameraPool.size() == 1) {
+        reserved->activeCameraIndex = 0;
+        // In un setup reale, dovresti anche gestire il reshape qui
+        // per impostare le dimensioni corrette sulla nuova telecamera.
+    }
 }
 
 // Callback per tasti standard (ASCII: W, A, S, D)
@@ -210,6 +236,9 @@ void keyboardCallback(unsigned char key, int x, int y)
         break;
     case 'e': // Giù (opzionale)
         currentMat = glm::translate(currentMat, glm::vec3(0.0f, -MOVEMENT_SPEED, 0.0f));
+        break;
+    case 'p':
+        eng.toggleActiveCamera();
         break;
     case 27: // Tasto ESC per uscire
         glutLeaveMainLoop();
@@ -333,7 +362,7 @@ void bababui()
  * Init internal components.
  * @return TF
  */
-bool ENG_API Eng::Base::init(int argc, char* argv[])
+bool Eng::Base::init(int argc, char* argv[])
 {
    // Already initialized?
    if (reserved->initFlag)
@@ -369,7 +398,7 @@ bool ENG_API Eng::Base::init(int argc, char* argv[])
  * Run method that start the freeglutmainloop method
  * @return TF
  */
-void ENG_API Eng::Base::run()
+void Eng::Base::run()
 {
     glutMainLoop();
 }
@@ -380,7 +409,7 @@ void ENG_API Eng::Base::run()
  * Free internal components.
  * @return TF
  */
-bool ENG_API Eng::Base::free()
+bool Eng::Base::free()
 {
     // Not initialized?
     if (!reserved->initFlag)
@@ -392,13 +421,15 @@ bool ENG_API Eng::Base::free()
     // Here you can properly dispose of any allocated resource (including third-party dependencies)...
     reserved->sceneList->emptyList();
 
+    FreeImage_DeInitialise();
+
     // Done:
     std::cout << "[<] " << LIB_NAME << " deinitialized" << std::endl;
     reserved->initFlag = false;
     return true;
 }
 
-void ENG_API Eng::Base::basicFreeglutInitialization(int argc, char* argv[]) {
+void Eng::Base::basicFreeglutInitialization(int argc, char* argv[]) {
     // Here you can initialize most of the graphics engine's dependencies and default settings...
     glutInitDisplayMode(GLUT_RGB | GLUT_DOUBLE | GLUT_DEPTH);
     glutInitWindowPosition(100, 100);
@@ -417,9 +448,12 @@ void ENG_API Eng::Base::basicFreeglutInitialization(int argc, char* argv[]) {
     glEnable(GL_NORMALIZE);
 
     glEnable(GL_TEXTURE_2D);
+
+    // Init FreeImage
+    FreeImage_Initialise();
 }
 
-void ENG_API Eng::Base::engLoadSceneFromOVO(std::string path)
+void Eng::Base::engLoadSceneFromOVO(std::string path)
 {
     Eng::OvoReader* ovorReader = new Eng::OvoReader();
 
@@ -433,35 +467,35 @@ void ENG_API Eng::Base::engLoadSceneFromOVO(std::string path)
 // OPENGL WRAPPERS //
 /////////////////////
 
-void ENG_API Eng::Base::engSetWindowName(char* name) {
+void Eng::Base::engSetWindowName(char* name) {
     if (reserved->initFlag)
     {
         windowId = glutCreateWindow(name);
     }
 }
 
-void ENG_API Eng::Base::engSetColor(float r, float g, float b, float z) {
+void Eng::Base::engSetColor(float r, float g, float b, float z) {
     if (reserved->initFlag)
     {
         glClearColor(r, g, b, z);
     }
 }
 
-void ENG_API Eng::Base::engSwapBuffers() {
+void Eng::Base::engSwapBuffers() {
     if (reserved->initFlag)
     {
         glutSwapBuffers();
     }
 }
 
-void ENG_API Eng::Base::engSwitchLight(unsigned int nr, bool lightOn) {
+void Eng::Base::engSwitchLight(unsigned int nr, bool lightOn) {
     if (reserved->initFlag)
     {
         lightOn ? glEnable(nr) : glDisable(nr);
     }
 }
 
-void ENG_API Eng::Base::engReshapeCallback(int width, int height)
+void Eng::Base::engReshapeCallback(int width, int height)
 {
     glViewport(0, 0, width, height);
 
@@ -475,29 +509,69 @@ void ENG_API Eng::Base::engReshapeCallback(int width, int height)
     // 2. Gestione CAMERA ATTIVA (Engine moderno)
     // Accediamo all'istanza singleton per arrivare a reserved
     Eng::Base& instance = getInstance();
-    if (instance.reserved->activeCamera != nullptr)
+    Eng::Camera* activeCam = instance.engGetActiveCamera(); // Usa il nuovo getter
+
+    if (activeCam != nullptr)
     {
         // Aggiorniamo width e height della camera così ricalcola la matrice corretta
-        instance.reserved->activeCamera->setWidth((float)width);
-        instance.reserved->activeCamera->setHeight((float)height);
+        activeCam->setWidth((float)width);
+        activeCam->setHeight((float)height);
     }
 }
 
-void ENG_API Eng::Base::engAddToSceneList(Eng::Node* obj, glm::mat4 m)
+void Eng::Base::engAddToSceneList(Eng::Node* obj, glm::mat4 m)
 {
     reserved->sceneList.get()->pass(obj, m);
 }
 
-void ENG_API Eng::Base::engSetCamera(Eng::Camera* camera) {
-    reserved->activeCamera = camera;
-}
-
 Eng::Camera* Eng::Base::engGetActiveCamera()
 {
-    return reserved->activeCamera;
+    // 1. Controlla se il pool è vuoto
+    if (reserved->cameraPool.empty()) {
+        return nullptr;
+    }
+
+    // 2. Controlla se l'indice è valido
+    if (reserved->activeCameraIndex >= reserved->cameraPool.size()) {
+        // Questo non dovrebbe succedere se la logica è corretta, 
+        // ma è una buona salvaguardia.
+        return nullptr;
+    }
+
+    // 3. Ritorna la telecamera all'indice attivo
+    return reserved->cameraPool[reserved->activeCameraIndex];
 }
 
-void ENG_API Eng::Base::engRenderScene(const glm::mat4& C) const
+void Eng::Base::toggleActiveCamera()
+{
+    // 1. Deve esserci almeno una telecamera per fare lo switch
+    if (reserved->cameraPool.size() < 2) {
+        return; // Non c'è niente da scambiare
+    }
+
+    // 2. Incrementa l'indice della telecamera attiva
+    reserved->activeCameraIndex++;
+
+    // 3. Esegui il wrapping circolare
+    // Se l'indice supera la dimensione del pool, torna a 0.
+    if (reserved->activeCameraIndex >= reserved->cameraPool.size()) {
+        reserved->activeCameraIndex = 0;
+    }
+
+#ifdef _DEBUG
+    std::cout << "Camera: Switch alla telecamera indice [" << reserved->activeCameraIndex << "]" << std::endl;
+#endif
+
+    // Suggerimento: Dopo lo switch, ricalcola la matrice di proiezione per la nuova camera
+    // (potrebbe avere parametri diversi). Puoi chiamare il Reshape Callback.
+    int w = glutGet(GLUT_WINDOW_WIDTH);
+    int h = glutGet(GLUT_WINDOW_HEIGHT);
+    if (w > 0 && h > 0) {
+        engReshapeCallback(w, h);
+    }
+}
+
+void Eng::Base::engRenderScene(const glm::mat4& C) const
 {
     reserved->sceneList->render(C);
 }

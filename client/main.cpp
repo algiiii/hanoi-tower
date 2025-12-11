@@ -25,7 +25,14 @@ int main(int argc, char* argv[])
     glm::vec3 camUp = glm::vec3(0.0f, 1.0f, 0.0f);
     glm::mat4 cameraMatrix = glm::inverse(glm::lookAt(camPos, camTarget, camUp));
     Eng::Perspective* myCam = new Eng::Perspective("MainCam", nullptr, cameraMatrix, 0.1f, 1000.0f, 800, 600, 45.0f);
-    eng.engSetCamera(myCam);
+    eng.engAddCamera(myCam);
+
+    glm::vec3 camPos2 = glm::vec3(-80.0f, 50.0f, -120.0f);
+    glm::vec3 camTarget2 = glm::vec3(0.0f, 20.0f, 0.0f);
+    glm::vec3 camUp2 = glm::vec3(0.0f, 1.0f, 0.0f);
+    glm::mat4 cameraMatrix2 = glm::inverse(glm::lookAt(camPos2, camTarget2, camUp2));
+    Eng::Perspective* myCam2 = new Eng::Perspective("SecondaryCam", nullptr, cameraMatrix2, 0.1f, 1000.0f, 800, 600, 45.0f);
+    eng.engAddCamera(myCam2);
 
     //eng.setControlledNode
 
@@ -35,6 +42,7 @@ int main(int argc, char* argv[])
 
     // PULIZIA CORRETTA (Basta cancellare la root e la camera)
     delete myCam;
+    delete myCam2;
     
     std::cout << "\n[application terminated]" << std::endl;
     return 0;
