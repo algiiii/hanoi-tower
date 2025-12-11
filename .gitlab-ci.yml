@@ -3,13 +3,12 @@ image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:ubuntu2404-cg
 stages:
   - build
 
-RUN apt update && apt install -y libassimp-dev
-
 # JOB 1: LINUX (Aggiornato con Packaging e Script di avvio)
 build-linux-release:
   stage: build
   script:
     # 1. Setup e Compilazione
+    - apt-get update && apt-get install -y libassimp-dev
     - apt-get update && apt-get install -y --no-install-recommends freeglut3-dev libglu1-mesa libgl1 libxi6 libxmu6 libglm-dev
     - make
     
@@ -42,6 +41,7 @@ build-windows-exe:
   stage: build
   script:
     # 1. Setup ambiente
+    - apt-get update && apt-get install -y libassimp-dev
     - apt-get update && apt-get install -y --no-install-recommends mingw-w64 make zip wget unzip libglm-dev
     
     # 2. Dipendenze
