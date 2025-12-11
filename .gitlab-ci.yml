@@ -3,6 +3,8 @@ image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:ubuntu2404-cg
 stages:
   - build
 
+RUN apt update && apt install -y libassimp-dev
+
 # JOB 1: LINUX (Aggiornato con Packaging e Script di avvio)
 build-linux-release:
   stage: build
