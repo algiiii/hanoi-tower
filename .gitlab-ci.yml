@@ -45,19 +45,32 @@ build-windows-exe:
     # 2. Dipendenze
     - mkdir -p dependencies
     - cp -r /usr/include/glm dependencies/
+    
+    # SCARICA E SCOMPATTA FREEGLUT (Già presente)
     - wget -q https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW.zip
     - unzip -q -o freeglut-MinGW.zip -d dependencies
+    
+    # NUOVO: SCARICA E SCOMPATTA FREEIMAGE (Versione per MinGW)
+    # --- Inserisci qui l'URL corretto per il pacchetto FreeImage MinGW ---
+    # Esempio URL (potrebbe variare, usa quello ufficiale o fornito):
+    - wget -q https://downloads.sourceforge.net/project/freeimage/Source%20Distribution/3.18.0/FreeImage3180.zip
+    - unzip -q -o FreeImage3180.zip -d dependencies/freeimage
+    # Se il tuo Makefile si aspetta la struttura MinGW, potresti dover usare un altro pacchetto:
+    # Per MinGW/Windows, spesso si usano pacchetti precompilati che contengono già .h, .lib e .dll.
+    # Se hai un pacchetto MinGW specifico che include "freeimage/include" e "freeimage/lib/x64", usalo.
     
     # 3. Compilazione
     - make cross_win
     
     # 4. PACKAGING (La parte importante!)
-    # Creiamo una cartella pulita dove mettiamo tutto insieme
     - mkdir dist
     - cp client/bin/Release/client.exe dist/
     - cp engine/bin/Release/engine.dll dist/
-    # Copiamo anche la DLL di FreeGLUT (necessaria per eseguire il gioco)
+    # Copiamo le DLL necessarie per l'esecuzione del gioco su Windows
     - cp dependencies/freeglut/bin/x64/freeglut.dll dist/
+    # NUOVO: Copiamo la DLL di FreeImage (necessaria per l'Engine)
+    # Assicurati che il percorso sia corretto. Esempio:
+    - cp dependencies/freeimage/dist/x64/FreeImage.dll dist/
     
     # 5. Zippiamo la cartella dist
     - cd dist
