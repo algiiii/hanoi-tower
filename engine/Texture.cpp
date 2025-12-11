@@ -17,8 +17,6 @@ Eng::Texture::~Texture() {
 
 void Eng::Texture::loadFromFile(std::string path)
 {
-    // Init FreeImage
-    FreeImage_Initialise();
 
     // 1. Carica l'immagine dal disco
     FREE_IMAGE_FORMAT format = FreeImage_GetFileType(path.c_str(), 0);
