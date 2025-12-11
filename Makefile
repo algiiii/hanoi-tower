@@ -15,14 +15,14 @@ cross_win:
 	$(MAKE) -C engine all \
 		CXX=x86_64-w64-mingw32-g++ \
 		LD=x86_64-w64-mingw32-g++ \
-		INC="-I../dependencies -I../dependencies/freeglut/include" \
-		LIBS_LINUX="-static-libgcc -static-libstdc++ -L../dependencies/freeglut/lib/x64 -lfreeglut -lopengl32 -lglu32" \
+		INC="-I../dependencies -I../dependencies/freeglut/include -I../dependencies/freeimage/include" \
+		LIBS_LINUX="-static-libgcc -static-libstdc++ -L../dependencies/freeglut/lib/x64 -lfreeglut -lopengl32 -lglu32 -L../dependencies/freeimage/lib/x64 -lFreeImage" \
 		OUT_DEBUG="bin/Debug/engine.dll" \
 		OUT_RELEASE="bin/Release/engine.dll" \
 		EXTRA_FLAGS="-D_WINDOWS -DENGINE_EXPORTS"
 
 	# 2. Compila CLIENT (EXE)
-	# CORREZIONE QUI: Usiamo 'LIB' (singolare) per sovrascrivere la variabile del Makefile client
+	# ... (Questa sezione non ha bisogno di modifiche per l'errore FreeImage.h)
 	$(MAKE) -C client all \
 		CXX=x86_64-w64-mingw32-g++ \
 		LD=x86_64-w64-mingw32-g++ \
