@@ -137,16 +137,8 @@ std::vector<Eng::Node*> Eng::Node::getChildren()
 }
 
 
-
-void Eng::Node::render(const glm::mat4 &worldMatrix) const {
+void Eng::Node::render(const glm::mat4& worldMatrix) const {
+	// 1. Carica la matrice di questo nodo per (eventuali) operazioni di rendering qui
 	glMatrixMode(GL_MODELVIEW);
 	glLoadMatrixf(glm::value_ptr(worldMatrix));
-	/*
-	for (Eng::Node* child : this->children)
-	{
-		glm::mat4 childWorldMatrix = worldMatrix * child->getWorldCoordinates();
-
-		child->render(childWorldMatrix);
-	}
-	*/
 }
