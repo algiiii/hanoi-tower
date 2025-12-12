@@ -1,18 +1,21 @@
-# client/CMakeLists.txt
-
-# Trova i sorgenti del client
 file(GLOB CLIENT_SOURCES "*.cpp")
 
-# Crea l'eseguibile
 add_executable(client ${CLIENT_SOURCES})
 
-# Collega l'eseguibile alla libreria engine
-# CMake gestirà automaticamente i percorsi degli include definiti come PUBLIC nell'engine
 target_link_libraries(client engine)
 
-# (Opzionale) Copia le DLL (engine.dll, freeglut.dll, ecc) nella cartella dell'exe dopo la build
+# --- COPIA AUTOMATICA ASSET E DLL ---
+# Questo comando viene eseguito DOPO la compilazione (POST_BUILD)
 add_custom_command(TARGET client POST_BUILD
+    # 1. Copia engine.dll
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
-    $<TARGET_FILE:engine>
-    $<TARGET_FILE_DIR:client>
+        $<TARGET_FILE:engine>
+        $<TARGET_FILE_DIR:client>
+
+    # 3. Copia l'intera cartella 'model'
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/model
+        $<TARGET_FILE_DIR:client>/model
+        
+    COMMENT "Copia di DLL e Asset nella cartella di output..."
 )
