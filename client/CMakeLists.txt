@@ -4,6 +4,9 @@ add_executable(client ${CLIENT_SOURCES})
 
 target_link_libraries(client engine)
 
+# essential to load models
+set_property(TARGET client PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "$(OutDir)")
+
 # --- COPIA AUTOMATICA ASSET E DLL ---
 # Questo comando viene eseguito DOPO la compilazione (POST_BUILD)
 add_custom_command(TARGET client POST_BUILD
