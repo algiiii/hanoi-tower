@@ -58,3 +58,6 @@ Release/
 # 3b. Includi TUTTO il contenuto all'interno di 'dependencies',
 #     anche se ci sono cartelle chiamate x64, Debug, o file .lib/.dll
 !dependencies/**
+
+build_vs/
+build_cb/
