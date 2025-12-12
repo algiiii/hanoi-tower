@@ -7,6 +7,8 @@
 *.suo
 *.opensdf
 *.workspace
+*.sln
+*.cbp
 
 # File di compilazione intermedi, di debug e di log
 *.obj
