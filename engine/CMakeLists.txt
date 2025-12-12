@@ -4,35 +4,40 @@
 file(GLOB_RECURSE ENGINE_SOURCES "*.cpp")
 file(GLOB_RECURSE ENGINE_HEADERS "*.h")
 
-# Crea una libreria CONDIVISA (DLL) chiamata "engine"
+# Crea la libreria CONDIVISA (DLL)
 add_library(engine SHARED ${ENGINE_SOURCES} ${ENGINE_HEADERS})
 
-# Definisce ENGINE_EXPORTS solo quando si compila la libreria (per la dllexport)
+# Definisce ENGINE_EXPORTS (per la tua DLL)
 target_compile_definitions(engine PRIVATE ENGINE_EXPORTS)
-# Definisce _WINDOWS e _DEBUG se necessario (CMake gestisce DEBUG automaticamente in base alla build)
 if(WIN32)
     target_compile_definitions(engine PRIVATE _WINDOWS)
 endif()
 
-# INCLUDE DIRECTORIES: Dove trovare gli header (GLM, FreeImage, FreeGLUT)
-# NOTA: Aggiusta i percorsi "dependencies/..." se le cartelle interne hanno nomi diversi
+# Definisce FREEGLUT_STATIC perché stai usando la versione statica .lib
+target_compile_definitions(engine PRIVATE 
+    ENGINE_EXPORTS 
+    FREEGLUT_STATIC 
+    FREEIMAGE_LIB
+)
+
+# --- INCLUDE DIRECTORIES ---
 target_include_directories(engine PUBLIC 
     ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_SOURCE_DIR}/dependencies/glm
+    ${CMAKE_SOURCE_DIR}/dependencies/glm/include
     ${CMAKE_SOURCE_DIR}/dependencies/freeglut/include
-    ${CMAKE_SOURCE_DIR}/dependencies/freeimage/Dist
+    ${CMAKE_SOURCE_DIR}/dependencies/freeimage/include
 )
 
-# LINK LIBRARIES: Dove trovare i file .lib
-# Qui devi puntare ai file .lib dentro dependencies. Esempio generico:
-target_link_directories(engine PRIVATE
-    ${CMAKE_SOURCE_DIR}/dependencies/freeglut/lib
-    ${CMAKE_SOURCE_DIR}/dependencies/freeimage/Dist
-)
-
-# Collega le librerie necessarie
+# --- LINK LIBRARIES ---
+# Usiamo "debug" e "optimized" (release) per scegliere il file .lib giusto automaticamente
 target_link_libraries(engine PRIVATE 
-    opengl32 
-    freeglut    # Assicurati che il file si chiami freeglut.lib
-    FreeImage   # Assicurati che il file si chiami FreeImage.lib
+    opengl32
+    
+    # FreeGLUT (Versione Statica)
+    debug     ${CMAKE_SOURCE_DIR}/dependencies/freeglut/lib/x64/Debug/freeglut_staticd.lib
+    optimized ${CMAKE_SOURCE_DIR}/dependencies/freeglut/lib/x64/Release/freeglut_static.lib
+
+    # FreeImage
+    debug     ${CMAKE_SOURCE_DIR}/dependencies/freeimage/lib/x64/Debug/FreeImage.lib
+    optimized ${CMAKE_SOURCE_DIR}/dependencies/freeimage/lib/x64/Release/FreeImage.lib
 )
