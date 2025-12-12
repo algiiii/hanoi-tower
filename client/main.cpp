@@ -276,7 +276,7 @@ int main(int argc, char* argv[])
 
     //carimanto da ovo
     
-    eng.engLoadSceneFromOVO("..\\model\\GraphicsProject.ovo");
+    eng.engLoadSceneFromOVO("model/GraphicsProject.ovo");
 
     glm::vec3 camPos = glm::vec3(0.0f, 50.0f, -120.0f);
     glm::vec3 camTarget = glm::vec3(0.0f, 20.0f, 0.0f);
