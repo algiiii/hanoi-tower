@@ -84,14 +84,26 @@ Eng::Node* Eng::Node::getChildByIndex(unsigned int index)
 
 Eng::Node* Eng::Node::getNodeByName(std::string name)
 {
-	Node* tmp = nullptr;
+	// Scorro tutti i figli di questo nodo
 	for (int i = 0; i < this->getChildrenSize(); i++)
 	{
-		tmp = getChildByIndex(i);
-		if (tmp->getName() == name)
-			return tmp;
+		Eng::Node* currentChild = getChildByIndex(i);
+
+		// 1. Controllo se è il figlio corrente
+		if (currentChild->getName() == name)
+			return currentChild;
+
+		// 2. Se non è lui, chiedo a LUI di cercare nei SUOI figli (Ricorsione)
+		Eng::Node* foundInChild = currentChild->getNodeByName(name);
+
+		// Se la ricerca nel sotto-ramo ha avuto successo, ritorno quel puntatore
+		if (foundInChild != nullptr) {
+			return foundInChild;
+		}
 	}
-	return nullptr; // <--- FONDAMENTALE: Se non trovi nulla, ritorna null!
+
+	// Se ho controllato tutti i figli e tutti i loro discendenti senza successo:
+	return nullptr;
 }
 
 
