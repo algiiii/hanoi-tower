@@ -172,6 +172,8 @@ namespace Eng {
 
         ENG_API void toggleShowFrames();
 
+        ENG_API void renderText(float x, float z, const std::string& text);
+
     ///////////
     private: //
         ///////////	
