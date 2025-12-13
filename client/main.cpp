@@ -36,6 +36,20 @@ float diskThickness = 5.0f;   // Spessore di un disco (Regolalo se serve)
 float hoverHeight = 60.0f;    // Altezza ASSOLUTA dove il disco deve "galleggiare"
 int pickedDiskLevel = 0;      // Livello da cui ho preso il disco
 
+// Undo - Redo system
+struct MoveAction {
+    Eng::Node* diskNode;
+    int fromStackIndex;
+    int toStackIndex;
+};
+
+// Cronologia
+std::vector<MoveAction> undoStack;
+std::vector<MoveAction> redoStack;
+
+// Variabile per ricordare da dove abbiamo preso il disco corrente
+int tempSourceStick = -1;
+
 // Context params:
 int windowId;
 
@@ -65,46 +79,119 @@ int getDiskSize(Eng::Node* node) {
     }
 }
 
+void performUndo() {
+    if (undoStack.empty() || isDiskPicked) return; // Non fare undo mentre hai un disco in mano
+
+    // 1. Prendi l'ultima azione
+    MoveAction lastAction = undoStack.back();
+    undoStack.pop_back();
+
+    // 2. Logica Inversa: Sposta dal 'toStack' al 'fromStack'
+    std::vector<Eng::Node*>* currentStack = getStackByIndex(lastAction.toStackIndex);
+    std::vector<Eng::Node*>* previousStack = getStackByIndex(lastAction.fromStackIndex);
+
+    // Rimuovi dalla destinazione attuale
+    currentStack->pop_back();
+
+    // Calcolo Delta Visivo per tornare indietro
+    // X: Differenza tra gli stick * 41.0f
+    float deltaX = (lastAction.fromStackIndex - lastAction.toStackIndex) * 41.0f;
+
+    // Y: Altezza nuova destinazione - Altezza attuale
+    float currentY = (currentStack->size()) * diskThickness; // Era sopra a questo livello
+    float targetY = (previousStack->size()) * diskThickness;
+    float deltaY = targetY - currentY;
+
+    // Muovi visivamente
+    Eng::Base::getInstance().moveNodeDelta(lastAction.diskNode, glm::vec3(deltaX, deltaY, 0.0f));
+
+    // Aggiungi alla pila di destinazione (quella originale)
+    previousStack->push_back(lastAction.diskNode);
+
+    // 3. Aggiungi alla Redo Stack
+    redoStack.push_back(lastAction);
+
+    std::cout << "UNDO eseguito." << std::endl;
+}
+
+void performRedo() {
+    if (redoStack.empty() || isDiskPicked) return;
+
+    // 1. Prendi l'azione da rifare
+    MoveAction nextAction = redoStack.back();
+    redoStack.pop_back();
+
+    // 2. Logica: Sposta dal 'fromStack' al 'toStack' (Come l'originale)
+    std::vector<Eng::Node*>* sourceStack = getStackByIndex(nextAction.fromStackIndex);
+    std::vector<Eng::Node*>* destStack = getStackByIndex(nextAction.toStackIndex);
+
+    sourceStack->pop_back();
+
+    // Calcolo Delta Visivo
+    float deltaX = (nextAction.toStackIndex - nextAction.fromStackIndex) * 41.0f;
+
+    float currentY = (sourceStack->size()) * diskThickness;
+    float targetY = (destStack->size()) * diskThickness;
+    float deltaY = targetY - currentY;
+
+    Eng::Base::getInstance().moveNodeDelta(nextAction.diskNode, glm::vec3(deltaX, deltaY, 0.0f));
+
+    destStack->push_back(nextAction.diskNode);
+
+    // 3. Rimetti nello stack Undo
+    undoStack.push_back(nextAction);
+
+    std::cout << "REDO eseguito." << std::endl;
+}
+
 
 void keyboardCallback(int key)
 {
     Eng::Base& eng = Eng::Base::getInstance();
-    float moveStepX = 41.0f; // Distanza tra gli stick
+    float moveStepX = 41.0f;
 
     switch (key) {
+
+        // --- UNDO / REDO ---
+    case 'z': // Undo
+    case 'Z':
+        performUndo();
+        break;
+    case 'r': // Redo
+    case 'R':
+        performRedo();
+        break;
+        // -------------------
+
     case ' ':
     {
         std::vector<Eng::Node*>* currentStackVec = getStackByIndex(currentStick);
 
         if (!isDiskPicked)
         {
-            // --- PICK (PRENDERE) ---
+            // --- PICK ---
             if (currentStackVec->empty()) return;
 
             nodeToMove = currentStackVec->back();
 
-            // 1. Calcolo a che altezza si trova ORA il disco
-            // (Numero di dischi sotto * spessore)
+            // !!! SALVIAMO DA DOVE VIENE !!!
+            tempSourceStick = currentStick;
+
             pickedDiskLevel = (int)currentStackVec->size() - 1;
             float currentY = pickedDiskLevel * diskThickness;
-
-            // 2. Calcolo quanto devo salire per arrivare ESATTAMENTE a hoverHeight (60)
-            // Delta = Destinazione - PosizioneAttuale
             float deltaUp = hoverHeight - currentY;
 
             eng.moveNodeDelta(nodeToMove, glm::vec3(0.0f, deltaUp, 0.0f));
 
-            // Aggiorno lo stato
             currentStackVec->pop_back();
             isDiskPicked = true;
-            std::cout << "Preso! Salito di: " << deltaUp << " (Quota: " << hoverHeight << ")" << std::endl;
+            std::cout << "Preso dallo stick " << tempSourceStick << std::endl;
         }
         else
         {
-            // --- DROP (APPOGGIARE) ---
+            // --- DROP ---
             bool canDrop = false;
 
-            // Regole Hanoi
             if (currentStackVec->empty()) {
                 canDrop = true;
             }
@@ -116,22 +203,33 @@ void keyboardCallback(int key)
             }
 
             if (canDrop) {
-                // 1. Calcolo a che altezza dovrà finire il disco
                 int destLevel = (int)currentStackVec->size();
                 float targetY = destLevel * diskThickness;
-
-                // 2. Calcolo quanto devo scendere partendo da hoverHeight (60)
-                // Delta = Destinazione - PosizioneAttuale (che ora è 60)
                 float deltaDown = targetY - hoverHeight;
 
                 eng.moveNodeDelta(nodeToMove, glm::vec3(0.0f, deltaDown, 0.0f));
 
-                // Aggiorno lo stato
                 currentStackVec->push_back(nodeToMove);
+
+                // !!! REGISTRAZIONE MOSSA PER UNDO !!!
+                // Se lo stick di destinazione è diverso da quello di partenza (o anche se è lo stesso, tecnicamente è una mossa)
+                if (tempSourceStick != -1) {
+                    MoveAction action;
+                    action.diskNode = nodeToMove;
+                    action.fromStackIndex = tempSourceStick;
+                    action.toStackIndex = currentStick;
+
+                    undoStack.push_back(action);
+
+                    // IMPORTANTE: Se fai una nuova mossa, la "Redo" non è più valida
+                    redoStack.clear();
+                }
+
                 nodeToMove = nullptr;
                 isDiskPicked = false;
+                tempSourceStick = -1; // Reset
 
-                std::cout << "Appoggiato! Sceso di: " << deltaDown << " (Nuova Y: " << targetY << ")" << std::endl;
+                std::cout << "Appoggiato!" << std::endl;
             }
             else {
                 showError = true;
