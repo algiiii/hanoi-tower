@@ -22,6 +22,8 @@ Eng::Base& eng = Eng::Base::getInstance();
 
 Eng::Node* root;
 
+Eng::Node* cursor;
+
 short unsigned int currentStick;
 
 bool isDiskPicked = false;
@@ -35,6 +37,9 @@ const int ERROR_DURATION = 120; // Durata in frame (es. 120 frame a 60fps = 2 se
 float diskThickness = 5.0f;   // Spessore di un disco (Regolalo se serve)
 float hoverHeight = 60.0f;    // Altezza ASSOLUTA dove il disco deve "galleggiare"
 int pickedDiskLevel = 0;      // Livello da cui ho preso il disco
+float moveStepX = 40.0f;
+
+Eng::Material* previousMaterial;
 
 // Undo - Redo system
 struct MoveAction {
@@ -148,7 +153,7 @@ void performRedo() {
 void keyboardCallback(int key)
 {
     Eng::Base& eng = Eng::Base::getInstance();
-    float moveStepX = 41.0f;
+    
 
     switch (key) {
 
@@ -173,6 +178,12 @@ void keyboardCallback(int key)
             if (currentStackVec->empty()) return;
 
             nodeToMove = currentStackVec->back();
+
+            //save previous material
+            previousMaterial = ((Eng::Mesh*)nodeToMove)->getMaterial();
+
+            //super white
+            ((Eng::Mesh*)nodeToMove)->setMaterial(new Eng::Material("SelectedDisk", glm::vec4(1.0f, 1.0f, 1.0f, 1.0f), glm::vec4(1.0f, 1.0f, 1.0f, 1.0f), glm::vec4(1.0f, 1.0f, 1.0f, 1.0f), glm::vec4(1.0f, 1.0f, 1.0f, 1.0f), 100.0f));
 
             // !!! SALVIAMO DA DOVE VIENE !!!
             tempSourceStick = currentStick;
@@ -206,6 +217,9 @@ void keyboardCallback(int key)
                 int destLevel = (int)currentStackVec->size();
                 float targetY = destLevel * diskThickness;
                 float deltaDown = targetY - hoverHeight;
+
+                //restore previous material
+                ((Eng::Mesh*)nodeToMove)->setMaterial(previousMaterial);
 
                 eng.moveNodeDelta(nodeToMove, glm::vec3(0.0f, deltaDown, 0.0f));
 
@@ -246,6 +260,8 @@ void keyboardCallback(int key)
             if (isDiskPicked && nodeToMove != nullptr) {
                 eng.moveNodeDelta(nodeToMove, glm::vec3(-moveStepX, 0.0f, 0.0f));
             }
+            //lets also move the cursor
+            eng.moveNodeDelta(cursor, glm::vec3(-moveStepX, 0.0f, 0.0f));
         }
         break;
 
@@ -255,7 +271,12 @@ void keyboardCallback(int key)
             if (isDiskPicked && nodeToMove != nullptr) {
                 eng.moveNodeDelta(nodeToMove, glm::vec3(moveStepX, 0.0f, 0.0f));
             }
+            //lets also move the cursor
+            eng.moveNodeDelta(cursor, glm::vec3(moveStepX, 0.0f, 0.0f));
         }
+        break;
+    case 'p':
+        eng.toggleActiveCamera();
         break;
     }
 }
@@ -290,11 +311,9 @@ void specialCallback(Eng::SpecialKey key)
  //display callback
 void bababui()
 {
-
-    Eng::Base& eng = Eng::Base::getInstance();
-
     Eng::Camera* cam = eng.engGetActiveCamera();
-    Eng::Node* root = eng.getSceneRoot(); // Recuperiamo la radice
+    root = eng.getSceneRoot(); // Recuperiamo la radice
+    cursor = root->getNodeByName("Cursor");
 
     eng.getSceneList()->emptyList();
 
@@ -331,7 +350,8 @@ void bababui()
         }
     }
     
-    eng.renderLabel(Eng::Corners::TOP_RIGHT, "A->move left | D->move right", 3.0f);
+    eng.renderLabel(Eng::Corners::TOP_RIGHT, "A->move left | D->move right", 5.0f);
+    eng.renderLabel(Eng::Corners::TOP_RIGHT, "Z->undo move | R->redo move", 25.0f);
 }
 
 void initializeDisks()
@@ -405,11 +425,11 @@ int main(int argc, char* argv[])
     Eng::Perspective* myCam = new Eng::Perspective("MainCam", nullptr, cameraMatrix, 0.1f, 1000.0f, 800, 600, 45.0f);
     eng.engAddCamera(myCam);
 
-    glm::vec3 camPos2 = glm::vec3(-80.0f, 50.0f, -120.0f);
+    glm::vec3 camPos2 = glm::vec3(-50.0f, 40.0f, -120.0f);
     glm::vec3 camTarget2 = glm::vec3(0.0f, 20.0f, 0.0f);
     glm::vec3 camUp2 = glm::vec3(0.0f, 1.0f, 0.0f);
     glm::mat4 cameraMatrix2 = glm::inverse(glm::lookAt(camPos2, camTarget2, camUp2));
-    Eng::Perspective* myCam2 = new Eng::Perspective("SecondaryCam", nullptr, cameraMatrix2, 0.1f, 1000.0f, 800, 600, 45.0f);
+    Eng::Perspective* myCam2 = new Eng::Perspective("SecondaryCam", nullptr, cameraMatrix2, 0.1f, 1000.0f, 800, 600, 35.0f);
     eng.engAddCamera(myCam2);
 
     //initializign the disks structure
