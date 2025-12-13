@@ -579,18 +579,14 @@ void Eng::Base::moveNodeDelta(Eng::Node* node, glm::vec3 delta)
     node->setMatrix(currentMatrix);
 }
 
-void Eng::Base::rotateNode(Eng::Node* node, float degrees) {
+void Eng::Base::rotateNode(Eng::Node* node, float degrees, glm::vec3 direction) {
     if (node == nullptr)
         return;
 
     // 1. Recupera la matrice attuale del nodo
     glm::mat4 currentMatrix = node->getMatrix();
 
-    // 2. Applica la rotazione
-    // glm::rotate vuole: (matrice, angolo in radianti, asse di rotazione)
-    // Usiamo glm::vec3(0.0f, 1.0f, 0.0f) per ruotare attorno all'asse Y (verticale).
-    // Usiamo glm::radians(degrees) perché GLM ragiona in radianti.
-    currentMatrix = glm::rotate(currentMatrix, glm::radians(degrees), glm::vec3(0.0f, 1.0f, 0.0f));
+    currentMatrix = glm::rotate(currentMatrix, glm::radians(degrees), direction);
 
     // 3. Applica la nuova matrice al nodo
     node->setMatrix(currentMatrix);
