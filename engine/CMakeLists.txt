@@ -1,43 +1,59 @@
 # engine/CMakeLists.txt
 
-# Trova tutti i file .cpp e .h nella cartella engine
 file(GLOB_RECURSE ENGINE_SOURCES "*.cpp")
 file(GLOB_RECURSE ENGINE_HEADERS "*.h")
 
-# Crea la libreria CONDIVISA (DLL)
 add_library(engine SHARED ${ENGINE_SOURCES} ${ENGINE_HEADERS})
 
-# Definisce ENGINE_EXPORTS (per la tua DLL)
 target_compile_definitions(engine PRIVATE ENGINE_EXPORTS)
+
+# ==========================================
+#  SELEZIONE LIBRERIE IN BASE AL SISTEMA
+# ==========================================
+
 if(WIN32)
-    target_compile_definitions(engine PRIVATE _WINDOWS)
-endif()
+    # --- WINDOWS ---
+    target_compile_definitions(engine PRIVATE FREEGLUT_STATIC FREEIMAGE_LIB _WINDOWS)
 
-# Definisce FREEGLUT_STATIC perché stai usando la versione statica .lib
-target_compile_definitions(engine PRIVATE 
-    ENGINE_EXPORTS 
-    FREEGLUT_STATIC 
-    FREEIMAGE_LIB
-)
+    target_include_directories(engine PUBLIC 
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_SOURCE_DIR}/dependencies/glm/include
+        ${CMAKE_SOURCE_DIR}/dependencies/freeglut/include
+        ${CMAKE_SOURCE_DIR}/dependencies/freeimage/include
+    )
 
-# --- INCLUDE DIRECTORIES ---
-target_include_directories(engine PUBLIC 
-    ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_SOURCE_DIR}/dependencies/glm/include
-    ${CMAKE_SOURCE_DIR}/dependencies/freeglut/include
-    ${CMAKE_SOURCE_DIR}/dependencies/freeimage/include
-)
+    if(MSVC)
+        # Visual Studio
+        target_link_libraries(engine PRIVATE 
+            opengl32
+            debug     ${CMAKE_SOURCE_DIR}/dependencies/freeglut/lib/x64/Debug/freeglut_staticd.lib
+            optimized ${CMAKE_SOURCE_DIR}/dependencies/freeglut/lib/x64/Release/freeglut_static.lib
+            debug     ${CMAKE_SOURCE_DIR}/dependencies/freeimage/lib/x64/Debug/FreeImage.lib
+            optimized ${CMAKE_SOURCE_DIR}/dependencies/freeimage/lib/x64/Release/FreeImage.lib
+        )
+    else()
+        # MinGW / Code::Blocks
+        target_link_libraries(engine PRIVATE 
+            opengl32 glu32
+            ${CMAKE_SOURCE_DIR}/dependencies/freeglut/lib/mingw/libfreeglut.a
+            ${CMAKE_SOURCE_DIR}/dependencies/freeimage/lib/mingw/libFreeImage.a
+        )
+    endif()
 
-# --- LINK LIBRARIES ---
-# Usiamo "debug" e "optimized" (release) per scegliere il file .lib giusto automaticamente
-target_link_libraries(engine PRIVATE 
-    opengl32
+else()
+    # --- LINUX ---
     
-    # FreeGLUT (Versione Statica)
-    debug     ${CMAKE_SOURCE_DIR}/dependencies/freeglut/lib/x64/Debug/freeglut_staticd.lib
-    optimized ${CMAKE_SOURCE_DIR}/dependencies/freeglut/lib/x64/Release/freeglut_static.lib
+    target_include_directories(engine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
-    # FreeImage
-    debug     ${CMAKE_SOURCE_DIR}/dependencies/freeimage/lib/x64/Debug/FreeImage.lib
-    optimized ${CMAKE_SOURCE_DIR}/dependencies/freeimage/lib/x64/Release/FreeImage.lib
-)
+    find_package(OpenGL REQUIRED)
+    find_package(GLUT REQUIRED)
+
+    target_link_libraries(engine PRIVATE 
+        OpenGL::GL
+        OpenGL::GLU    # <--- AGGIUNTA FONDAMENTALE (contiene gluBuild2DMipmaps)
+        GLUT::GLUT
+        freeimage
+    )
+    
+    target_compile_options(engine PRIVATE -fPIC)
+endif()
