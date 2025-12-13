@@ -9,10 +9,14 @@ Eng::Orthographic::Orthographic(std::string name, Node* parent, glm::mat4 matrix
 }
 
 glm::mat4 Eng::Orthographic::getProjectionMatrix() const {
-	// Evitiamo divisioni per zero
-	float aspectRatio = (height != 0.0f) ? width / height : 1.0f;
+    // La camera ortografica definisce un volume a parallelepipedo.
+    // Non usa FOV. Usa le dimensioni fisiche (o unità mondo) della finestra.
+    
+    float halfWidth = width / 2.0f;
+    float halfHeight = height / 2.0f;
 
-	return glm::perspective(glm::radians(fov), aspectRatio, nearPlane, farPlane);
+    // Sintassi: glm::ortho(left, right, bottom, top, zNear, zFar)
+    return glm::ortho(-halfWidth, halfWidth, -halfHeight, halfHeight, nearPlane, farPlane);
 }
 
 void Eng::Orthographic::render(const glm::mat4 &worldMatrix) const {
