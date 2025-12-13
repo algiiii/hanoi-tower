@@ -476,7 +476,8 @@ void Eng::Base::renderLabel(Eng::Corners corner, const std::string& text, float 
         break;
     case Corners::TOP_RIGHT:
     case Corners::BOTTOM_RIGHT:
-        x = w - textWidth - padding;
+        //x = w - textWidth - padding; removed padding to allow "stacked" text
+        x = w - textWidth;
         break;
     }
 
@@ -488,7 +489,7 @@ void Eng::Base::renderLabel(Eng::Corners corner, const std::string& text, float 
         break;
     case Corners::TOP_LEFT:
     case Corners::TOP_RIGHT:
-        y = h - textHeight - padding; // Staccato dal soffitto
+        y = h - textHeight - padding;
         break;
     }
 
@@ -575,5 +576,22 @@ void Eng::Base::moveNodeDelta(Eng::Node* node, glm::vec3 delta)
     currentMatrix[3] = glm::vec4(currentPosition, 1.0f);
     
     //apply the new matrix
+    node->setMatrix(currentMatrix);
+}
+
+void Eng::Base::rotateNode(Eng::Node* node, float degrees) {
+    if (node == nullptr)
+        return;
+
+    // 1. Recupera la matrice attuale del nodo
+    glm::mat4 currentMatrix = node->getMatrix();
+
+    // 2. Applica la rotazione
+    // glm::rotate vuole: (matrice, angolo in radianti, asse di rotazione)
+    // Usiamo glm::vec3(0.0f, 1.0f, 0.0f) per ruotare attorno all'asse Y (verticale).
+    // Usiamo glm::radians(degrees) perché GLM ragiona in radianti.
+    currentMatrix = glm::rotate(currentMatrix, glm::radians(degrees), glm::vec3(0.0f, 1.0f, 0.0f));
+
+    // 3. Applica la nuova matrice al nodo
     node->setMatrix(currentMatrix);
 }

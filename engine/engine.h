@@ -166,6 +166,8 @@ namespace Eng {
         ENG_API void moveNodeTo(Eng::Node* node, glm::vec3 newPosition);
 
         ENG_API void moveNodeDelta(Eng::Node* node, glm::vec3 delta);
+
+        ENG_API void rotateNode(Eng::Node* node, float degrees);
 ;
 
         //DA FARE USARE AL CLIENT
