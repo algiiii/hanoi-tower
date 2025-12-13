@@ -432,28 +432,7 @@ void Eng::Base::internalRenderLoop() {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     
     //clean the scene list every frame
-    reserved->sceneList->emptyList();
-
-    if (reserved->root != nullptr) {
-        //start adding just the root, the List class will add the rest for us
-        reserved->sceneList->pass(reserved->root, glm::mat4(1.0f));
-    }
-
-    //keep an identity matrix as view matrix fallback
-    glm::mat4 viewMatrix = glm::mat4(1.0f);
-
-    Eng::Camera* cam = engGetActiveCamera();
-
-    if (cam != nullptr) {
-        cam->apply();
-
-        viewMatrix = glm::inverse(cam->getWorldCoordinates());
-    }
-
-    if (reserved->root != nullptr) {
-        //start render here! (passing the view matrix)
-        engRenderScene(viewMatrix);
-    }
+    reserved->displayCallback();
 
     if (reserved->showFrames) {
         std::string fpsString = "FPS: " + std::to_string((int)reserved->fps);
@@ -475,7 +454,7 @@ void Eng::Base::toggleShowFrames()
     reserved->showFrames = !reserved->showFrames;
 }
 
-void renderText(float x, float y, const std::string& text) {
+void Eng::Base::renderText(float x, float y, const std::string& text) {
     // 1. Set orthographic projection:
     glMatrixMode(GL_PROJECTION);
     glLoadMatrixf(glm::value_ptr(ortho)); // Usa la matrice calcolata nel reshape
@@ -486,6 +465,7 @@ void renderText(float x, float y, const std::string& text) {
 
     // 3. Disable lighting before rendering 2D text:
     glDisable(GL_LIGHTING);
+    glDisable(GL_TEXTURE_2D);
 
     // Nello snippet non c'è glDisable(GL_DEPTH_TEST), ma per il testo 2D 
     // sopra al 3D è spesso necessario. Se vuoi essere FEDELE al 100% allo snippet
@@ -502,8 +482,9 @@ void renderText(float x, float y, const std::string& text) {
     }
 
     // 5. Reactivate lighting (Come da snippet):
+    glEnable(GL_TEXTURE_2D);
     glEnable(GL_LIGHTING);
-    glEnable(GL_DEPTH_TEST); // Riabilita depth per il prossimo frame 3D
+    glEnable(GL_DEPTH_TEST);
 }
 
 void Eng::Base::setSceneRoot(Eng::Node* root) {
