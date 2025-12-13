@@ -95,6 +95,10 @@ namespace Eng {
         UP, DOWN, LEFT, RIGHT, UNKNOWN
     };
 
+    enum class Corners {
+        TOP_RIGHT, TOP_LEFT, BOTTOM_RIGHT, BOTTOM_LEFT
+    };
+
     // 2. Definizione della callback "pulita" per il client
     // Nota: Non passiamo x, y del mouse perché spesso nei giochi tastiera e mouse sono gestiti separatamente
     typedef void (*InputCallback)(SpecialKey key);
@@ -172,7 +176,7 @@ namespace Eng {
 
         ENG_API void toggleShowFrames();
 
-        ENG_API void renderText(float x, float z, const std::string& text);
+        ENG_API void renderLabel(Eng::Corners corner, const std::string& text, float padding);
 
     ///////////
     private: //
@@ -194,6 +198,8 @@ namespace Eng {
         static void engDisplayCallback();
 
         void internalRenderLoop();
+
+        void renderText(float x, float z, const std::string& text);
 
 
     };

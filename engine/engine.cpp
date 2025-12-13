@@ -437,7 +437,7 @@ void Eng::Base::internalRenderLoop() {
     if (reserved->showFrames) {
         std::string fpsString = "FPS: " + std::to_string((int)reserved->fps);
 
-        renderText(10.0f, 20.0f, fpsString);
+        renderLabel(Eng::Corners::BOTTOM_LEFT, fpsString, 3.0f);
     }
 
     endFrame(windowId);
@@ -452,6 +452,47 @@ void Eng::Base::endFrame(int windowId)
 void Eng::Base::toggleShowFrames()
 {
     reserved->showFrames = !reserved->showFrames;
+}
+
+void Eng::Base::renderLabel(Eng::Corners corner, const std::string& text, float padding) {
+    //get the current size of the window
+    int w = glutGet(GLUT_WINDOW_WIDTH);
+    int h = glutGet(GLUT_WINDOW_HEIGHT);
+
+    int textWidth = 0;
+    for (char c : text) {
+        textWidth += glutBitmapWidth(GLUT_BITMAP_HELVETICA_18, c);
+    }
+    int textHeight = 18;
+
+    float x = 0.0f;
+    float y = 0.0f;
+
+    // Calcolo X (Orizzontale)
+    switch (corner) {
+    case Corners::TOP_LEFT:
+    case Corners::BOTTOM_LEFT:
+        x = padding;
+        break;
+    case Corners::TOP_RIGHT:
+    case Corners::BOTTOM_RIGHT:
+        x = w - textWidth - padding;
+        break;
+    }
+
+    // Calcolo Y (Verticale) - Nota: In OpenGL (Ortho) 0 è in basso, h è in alto.
+    switch (corner) {
+    case Corners::BOTTOM_LEFT:
+    case Corners::BOTTOM_RIGHT:
+        y = padding; // Staccato dal fondo
+        break;
+    case Corners::TOP_LEFT:
+    case Corners::TOP_RIGHT:
+        y = h - textHeight - padding; // Staccato dal soffitto
+        break;
+    }
+
+    renderText(x, y, text);
 }
 
 void Eng::Base::renderText(float x, float y, const std::string& text) {

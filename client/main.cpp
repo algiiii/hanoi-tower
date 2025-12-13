@@ -189,7 +189,7 @@ void specialCallback(Eng::SpecialKey key)
     cam->setMatrix(mat);
 }
 
- //funzione muletto per testare il comportamento dei componenti
+ //display callback
 void bababui()
 {
 
@@ -218,10 +218,11 @@ void bababui()
         eng.engRenderScene(viewMatrix);
     }
 
-    // --- AGGIUNTA: GESTIONE TESTO ---
+    //texts area
+    
     if (showError && errorTimerFrames > 0) {
         // Disegna il testo
-        eng.renderText(100.0f, 20.0f, "Move not permitted!");
+        eng.renderLabel(Eng::Corners::BOTTOM_RIGHT, "Move not permitted!", 3.0f);
 
         // Decrementa il timer
         errorTimerFrames--;
@@ -231,7 +232,8 @@ void bababui()
             showError = false;
         }
     }
-    // ------------------------
+    
+    eng.renderLabel(Eng::Corners::TOP_RIGHT, "A->move left | D->move right", 3.0f);
 }
 
 void initializeDisks()
