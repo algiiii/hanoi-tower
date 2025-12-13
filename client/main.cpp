@@ -26,6 +26,11 @@ short unsigned int currentStick;
 
 bool isDiskPicked = false;
 
+// Variabili per il messaggio di errore
+bool showError = false;
+int errorTimerFrames = 0;       // Contatore di frame
+const int ERROR_DURATION = 120; // Durata in frame (es. 120 frame a 60fps = 2 secondi)
+
 // Parametri Fisici
 float diskThickness = 5.0f;   // Spessore di un disco (Regolalo se serve)
 float hoverHeight = 60.0f;    // Altezza ASSOLUTA dove il disco deve "galleggiare"
@@ -129,6 +134,8 @@ void keyboardCallback(int key)
                 std::cout << "Appoggiato! Sceso di: " << deltaDown << " (Nuova Y: " << targetY << ")" << std::endl;
             }
             else {
+                showError = true;
+                errorTimerFrames = ERROR_DURATION;
                 std::cout << "Mossa non valida!" << std::endl;
             }
         }
@@ -211,7 +218,20 @@ void bababui()
         eng.engRenderScene(viewMatrix);
     }
 
-    eng.endFrame(windowId);
+    // --- AGGIUNTA: GESTIONE TESTO ---
+    if (showError && errorTimerFrames > 0) {
+        // Disegna il testo
+        eng.renderText(100.0f, 20.0f, "Move not permitted!");
+
+        // Decrementa il timer
+        errorTimerFrames--;
+
+        // Se il tempo è finito, spegni l'errore
+        if (errorTimerFrames <= 0) {
+            showError = false;
+        }
+    }
+    // ------------------------
 }
 
 void initializeDisks()
