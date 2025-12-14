@@ -1,5 +1,9 @@
 image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:ubuntu2404-cg
 
+variables:
+  GIT_STRATEGY: clone          # Pulisce la cartella a ogni build (risolve i lock)
+  GIT_SUBMODULE_STRATEGY: none # Evita blocchi su link esterni errati
+
 stages:
   - build
 
