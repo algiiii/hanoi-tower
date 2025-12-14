@@ -15,6 +15,7 @@ build-linux-release:
     - mkdir dist_linux
     - cp client/bin/Release/client dist_linux/
     - cp engine/bin/Release/libengine.so dist_linux/
+    # Script di avvio per Linux
     - echo '#!/bin/sh' > dist_linux/run.sh
     - echo 'export LD_LIBRARY_PATH=.:$LD_LIBRARY_PATH' >> dist_linux/run.sh
     - echo './client' >> dist_linux/run.sh
@@ -32,10 +33,14 @@ build-linux-release:
 build-windows-exe:
   stage: build
   script:
-    - apt-get update && apt-get install -y libassimp-dev
+    - apt-get update
+    # Nota: libassimp-dev qui installa la versione Linux. 
+    # Se il tuo codice usa Assimp su Windows, dovrai scaricare i binari Windows (come fai per FreeImage) 
+    # o compilarlo da sorgente, altrimenti il linking fallirà.
+    - apt-get install -y libassimp-dev 
     - apt-get install -y --no-install-recommends mingw-w64 make zip wget unzip libglm-dev
     
-    # Preparazione cartella dependencies
+    # Preparazione cartella dependencies root
     - mkdir -p dependencies
     - cp -r /usr/include/glm dependencies/
     
@@ -43,16 +48,24 @@ build-windows-exe:
     - wget -q https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW.zip
     - unzip -q -o freeglut-MinGW.zip -d dependencies
     
-    # --- FREEIMAGE (FIX DEFINITIVO) ---
-    # Nota le virgolette intorno all'URL e l'opzione -O all'inizio
-    - wget -O FreeImage3180Win32.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32.zip/download"
-    - unzip -q -o FreeImage3180Win32.zip -d dependencies/freeimage
+    # --- FREEIMAGE (CORRETTO) ---
+    # 1. Scarichiamo il pacchetto combinato Win32/Win64
+    - wget -O FreeImage.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download"
     
-    # Riorganizzazione cartelle per il Makefile
+    # 2. Estraiamo direttamente in dependencies (creerà una cartella 'FreeImage')
+    - unzip -q -o FreeImage.zip -d dependencies
+    
+    # 3. Riorganizziamo per adattarci a come il tuo Makefile si aspetta i percorsi
+    # Creiamo le cartelle di destinazione
     - mkdir -p dependencies/freeimage/lib
-    - mv dependencies/freeimage/FreeImage/Dist/x64 dependencies/freeimage/lib/
     - mkdir -p dependencies/freeimage/include
-    - cp dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h dependencies/freeimage/include/
+    
+    # Copiamo l'header (FreeImage.h) dai sorgenti estratti (Dist/x64) alla cartella include
+    - cp dependencies/FreeImage/Dist/x64/FreeImage.h dependencies/freeimage/include/
+    
+    # Spostiamo l'intera cartella x64 dentro lib. 
+    # Risultato: dependencies/freeimage/lib/x64/FreeImage.lib (e .dll)
+    - cp -r dependencies/FreeImage/Dist/x64 dependencies/freeimage/lib/
     
     # Compilazione
     - make cross_win
@@ -61,6 +74,7 @@ build-windows-exe:
     - mkdir dist
     - cp client/bin/Release/client.exe dist/
     - cp engine/bin/Release/engine.dll dist/
+    # Percorsi corretti per le DLL
     - cp dependencies/freeglut/bin/x64/freeglut.dll dist/
     - cp dependencies/freeimage/lib/x64/FreeImage.dll dist/
     
