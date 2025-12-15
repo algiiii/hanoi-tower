@@ -1,15 +1,3 @@
-# ⚠️ DISCLAIMER
-
-> **Nota importante sulla configurazione**
->
-> Per questo progetto abbiamo deciso, per massimizzare la compatibilità, di introdurre dei file **CMakeLists** per creare il progetto direttamente sulla macchina dell'utilizzatore.
->
-> Abbiamo testato la procedura su **5 macchine**: 4 hanno funzionato senza problemi, mentre 1 ha dato problemi che non siamo riusciti a risolvere. Ad oggi, non abbiamo ancora capito le motivazioni specifiche di questa anomalia.
->
-> **Se dovesse esserci qualche problema, Le chiedo gentilmente di farcelo sapere: noi vedremo di mandare il prima possibile una soluzione già pronta solo per essere compilata e lanciata.**
-
----
-
 # Progetto Grafica 3D (Engine + Client)
 
 ## Istruzioni di installazione
@@ -22,8 +10,9 @@ Questo progetto contiene un motore grafico C++ e un'applicazione client.
 ## 1. Prerequisiti
 
 ### Windows
-- **CMake**. Link del file .msi usato: https://github.com/Kitware/CMake/releases/download/v4.2.1/cmake-4.2.1-windows-x86_64.msi
+- **CMake** (assicurarsi di aggiungerlo al `PATH` durante l'installazione).
 - **Visual Studio 2019/2022** con workload *Sviluppo desktop C++*.
+- **Oppure**: **Code::Blocks** con compilatore **MinGW**.
 
 > **Nota**  
 > Le librerie (*FreeGLUT, FreeImage, GLM*) sono già incluse nella cartella `dependencies`.  
@@ -35,7 +24,7 @@ Aprire il terminale ed eseguire:
 
 ```bash
 sudo apt update
-sudo apt install build-essential cmake libgl1-mesa-dev freeglut3-dev libfreeimage-dev libglm-dev libglu1-mesa-dev
+sudo apt install build-essential cmake libgl1-mesa-dev freeglut3-dev                  libfreeimage-dev libglm-dev libglu1-mesa-dev
 ```
 
 ---

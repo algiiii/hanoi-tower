@@ -3,10 +3,8 @@ AR = ar
 LD = g++
 WINDRES = windres
 
-# --- Separiamo il main di test dai sorgenti della libreria ---
-TEST_SRC = main.cpp
-# Prende tutti i .cpp tranne il main.cpp
-SRCS = $(filter-out $(TEST_SRC), $(wildcard *.cpp))
+# Trova tutti i sorgenti
+SRCS = $(wildcard *.cpp)
 
 OBJDIR_DEBUG   = obj/Debug
 OBJ_DEBUG      = $(SRCS:%.cpp=$(OBJDIR_DEBUG)/%.o)
@@ -30,7 +28,7 @@ LIBDIR_DEBUG  =
 LIB_DEBUG     = $(LIBS_LINUX)
 LDFLAGS_DEBUG = $(LDFLAGS)
 
-# Se stiamo compilando una DLL Windows (rilevato dall'estensione)
+# Se stiamo compilando una DLL Windows (rilevato dall'estensione), aggiungiamo flag per shared
 ifeq ($(findstring .dll,$(OUT_DEBUG)),.dll)
 	LDFLAGS_DEBUG += -shared -Wl,--out-implib,bin/Debug/libengine.a
 else
@@ -54,7 +52,7 @@ OUT_RELEASE = bin/Release/libengine.so
 
 all: debug release
 
-clean: clean_debug clean_release clean_test
+clean: clean_debug clean_release
 
 # --- TARGETS ---
 before_debug:
@@ -87,17 +85,4 @@ clean_release:
 	rm -rf bin/Release
 	rm -rf $(OBJDIR_RELEASE)
 
-# --- Target TEST ---
-# 1. Dipende da 'release' (per assicurarsi che la libengine esista)
-# 2. Compila test_runner linkando bin/Release e -lengine
-# 3. Esegue test_runner settando LD_LIBRARY_PATH
-test: release
-	@echo "--- COMPILAZIONE TEST ---"
-	$(CXX) $(CFLAGS_RELEASE) $(TEST_SRC) -o test_runner -Lbin/Release -lengine $(LIBS_LINUX)
-	@echo "--- ESECUZIONE TEST ---"
-	export LD_LIBRARY_PATH=bin/Release:$$LD_LIBRARY_PATH && ./test_runner
-
-clean_test:
-	rm -f test_runner
-
-.PHONY: before_debug clean_debug before_release clean_release test clean_test
+.PHONY: before_debug clean_debug before_release clean_release
