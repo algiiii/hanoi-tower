@@ -12,7 +12,7 @@
 #include "engine.h"
 
 // C/C++:
-#include <iostream>   
+#include <iostream>
 #include <source_location>
 
 
@@ -24,8 +24,8 @@
 //da valutare se lasciare qua
 int windowId;
 
-glmL::mat4 perspective;
-glmL::mat4 ortho;
+glm::mat4 perspective;
+glm::mat4 ortho;
 
 //global variable for client callback
 static Eng::InputCallback clientCallback = nullptr;
@@ -100,7 +100,7 @@ struct Eng::Base::Reserved
 /**
  * Constructor.
  */
-Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>()) 
+Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
 {
 #ifdef _DEBUG
     std::cout << "[+] " << std::source_location::current().function_name() << " invoked" << std::endl;
@@ -406,7 +406,7 @@ void Eng::Base::internalRenderLoop() {
     if (!reserved->displayCallback) return;
 
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-    
+
     //clean the scene list every frame
     reserved->displayCallback();
 
@@ -489,7 +489,7 @@ void Eng::Base::renderText(float x, float y, const std::string& text)
 
     glEnable(GL_TEXTURE_2D);
     glEnable(GL_LIGHTING);
-    glEnable(G_DEPTH_TEST);
+    glEnable(GL_DEPTH_TEST);
 }
 
 void Eng::Base::setSceneRoot(Eng::Node* root)
@@ -535,7 +535,7 @@ void Eng::Base::moveNodeDelta(Eng::Node* node, glm::vec3 delta)
 
     //insert the new position in the matrix
     currentMatrix[3] = glm::vec4(currentPosition, 1.0f);
-    
+
     //apply the new matrix
     node->setMatrix(currentMatrix);
 }
