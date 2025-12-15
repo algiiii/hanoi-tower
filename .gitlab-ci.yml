@@ -5,7 +5,7 @@ stages: [build]
 variables:
   DEBIAN_FRONTEND: noninteractive
 
-# --- BUILD LINUX (INVARIATO) ---
+# --- BUILD LINUX (CORRETTO) ---
 build-linux-release:
   stage: build
   script:
@@ -24,10 +24,8 @@ build-linux-release:
     - apt-get update -o Acquire::Retries=3
 
     # 2. Installazione dipendenze
-    - apt-get install -y --no-install-recommends \
-        ca-certificates gnupg build-essential \
-        mingw-w64 make zip pkg-config \
-        freeglut3-dev libglm-dev
+    # CORREZIONE: Tutto su una riga per evitare errori di parsing degli spazi
+    - apt-get install -y --no-install-recommends ca-certificates gnupg build-essential mingw-w64 make zip pkg-config freeglut3-dev libglm-dev
 
     # 3. Compilazione
     - echo "Compilazione in corso..."
@@ -56,7 +54,7 @@ build-linux-release:
     expire_in: 1 week
     when: on_success
 
-# --- BUILD WINDOWS (MODIFICATO E CORRETTO) ---
+# --- BUILD WINDOWS (CORRETTO) ---
 build-windows-exe:
   stage: build
   script:
@@ -88,18 +86,16 @@ build-windows-exe:
     # 4. Setup GLM
     - cp -r /usr/include/glm /usr/x86_64-w64-mingw32/include/
 
-    # 5. Setup FreeGLUT per Windows (CORREZIONE QUI)
+    # 5. Setup FreeGLUT per Windows (CORREZIONE FATTA PRIMA)
     - wget -q -O freeglut.zip "https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW-3.0.0-1.mp.zip"
     
-    # MODIFICA 1: Estrarre direttamente in 'dependencies'. 
-    # Lo zip ha già dentro una cartella "freeglut". Prima estraevi in dependencies/freeglut creando un doppio livello.
+    # Estraiamo direttamente in 'dependencies'
     - unzip -q -o freeglut.zip -d dependencies
     
-    # MODIFICA 2: Copia Headers (rimosso || true per vedere errori)
+    # Copia Headers
     - cp -r dependencies/freeglut/include/GL /usr/x86_64-w64-mingw32/include/
     
-    # MODIFICA 3: Copia Libreria statica dove il linker la cerca (rimosso || true)
-    # Questo è il comando che falliva: ora il percorso dependencies/freeglut/lib/x64 esiste correttamenente.
+    # Copia Libreria statica dove il linker la cerca
     - cp dependencies/freeglut/lib/x64/libfreeglut.a /usr/x86_64-w64-mingw32/lib/
     - cp dependencies/freeglut/lib/x64/libfreeglut.a /usr/x86_64-w64-mingw32/lib/libglut32.a
 
