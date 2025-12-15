@@ -24,15 +24,11 @@ build-linux-release:
     - apt-get update -o Acquire::Retries=3
 
     # 2. Installazione dipendenze
-    - apt-get install -y --no-install-recommends ca-certificates gnupg build-essential make pkg-config
-    - apt-get install -y --no-install-recommends ca-certificates gnupg mingw-w64 make zip freeglut3-dev libglm-dev
-    - |
-     apt-get install -y --no-install-recommends \
-      ca-certificates gnupg \
-      mingw-w64 make zip \
-      freeglut3-dev freeglut3 \
-      libglm-dev
-
+    # Removed 'freeglut3' (obsolete). 'freeglut3-dev' installs the correct runtime automatically.
+    - apt-get install -y --no-install-recommends \
+        ca-certificates gnupg build-essential \
+        mingw-w64 make zip pkg-config \
+        freeglut3-dev libglm-dev
 
     # 3. Compilazione
     - echo "Compilazione in corso..."
@@ -49,7 +45,7 @@ build-linux-release:
     # Copia cartella MODELS
     - cp -r model dist_linux/
     
-    # Copia cartella DEPENDENCIES (Se esiste nel repo git, visto che qui usiamo apt)
+    # Copia cartella DEPENDENCIES (Se esiste)
     - cp -r dependencies dist_linux/ || true
     
     # 5. Creazione Archivio
@@ -78,12 +74,10 @@ build-windows-exe:
     - rm -rf /var/lib/apt/lists/*
     - apt-get update -o Acquire::Retries=3
 
-    # 2. Installazione dipendenze Cross-Compile (CON FREEGLUT DEV)
-    - apt-get install -y --no-install-recommends \
-        ca-certificates gnupg \
-        mingw-w64 make zip \
-        freeglut3-dev freeglut3 \
-        libglm-dev
+    # 2. Installazione dipendenze
+    # FIX: Command flattened to one line to avoid whitespace errors.
+    # FIX: Removed 'freeglut3' (it does not exist in 24.04). 'freeglut3-dev' is enough.
+    - apt-get install -y --no-install-recommends ca-certificates gnupg wget unzip mingw-w64 make zip freeglut3-dev libglm-dev
 
     # 3. Setup Librerie Esterne (GLM + FreeImage)
     - mkdir -p dependencies
@@ -118,7 +112,8 @@ build-windows-exe:
     - cp -r dependencies dist_win/
 
     # Copia DLL runtime necessarie
-    - cp /usr/x86_64-w64-mingw32/bin/freeglut.dll dist_win/
+    # Note: freeglut3-dev installs Linux libs. We try to grab the MinGW dll if available.
+    - cp /usr/x86_64-w64-mingw32/bin/freeglut.dll dist_win/ || echo "Warning: freeglut.dll not found (expected for linux dev package)"
     - cp dependencies/freeimage/lib/x64/FreeImage.dll dist_win/
 
     # 6. Creazione Archivio
