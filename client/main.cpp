@@ -24,6 +24,8 @@ Eng::Node* root;
 
 Eng::Node* cursor;
 
+Eng::Mesh* table; //for showing shadows
+
 Eng::Perspective* myCam;
 
 Eng::Perspective* myCam2;
@@ -426,6 +428,13 @@ void bababui()
             showError = false;
         }
     }
+
+    //shadows
+
+    //taking table from the scene
+    table = (Eng::Mesh*) root->getNodeByName("Table");
+
+    eng.engRenderShadows(viewMatrix, table, 1.5f);
 
     //TEXT AREA
     eng.renderLabel(Eng::Corners::TOP_RIGHT, "A->move left | D->move right", 5.0f);
