@@ -1,86 +1,97 @@
-CXX = g++
-AR = ar
-LD = g++
-WINDRES = windres
+# ==========================================
+# CONFIGURAZIONE COMPILATORI
+# ==========================================
+CXX_LINUX = g++
+CXX_WIN   = x86_64-w64-mingw32-g++
 
-# Trova tutti i sorgenti
-SRCS = $(wildcard *.cpp)
+# ==========================================
+# SORGENTI (Adatta i percorsi se necessario)
+# ==========================================
+# Cerca i file .cpp sia nella root delle cartelle che in eventuali sottocartelle src
+SRC_ENGINE = $(wildcard engine/*.cpp engine/src/*.cpp)
+SRC_CLIENT = $(wildcard client/*.cpp client/src/*.cpp)
 
-OBJDIR_DEBUG = obj/Debug
-OBJ_DEBUG = $(SRCS:%.cpp=$(OBJDIR_DEBUG)/%.o)
+# ==========================================
+# PERCORSI DI OUTPUT (Come richiesto dal CI)
+# ==========================================
+DIR_OUT_LINUX_ENG = engine/bin/Release
+DIR_OUT_LINUX_CLI = client/bin/Release
+DIR_OUT_WIN_ENG   = engine/bin/Release
+DIR_OUT_WIN_CLI   = client/bin/Release
 
-OBJDIR_RELEASE = obj/Release
-OBJ_RELEASE = $(SRCS:%.cpp=$(OBJDIR_RELEASE)/%.o)
+OUT_LINUX_ENGINE = $(DIR_OUT_LINUX_ENG)/libengine.so
+OUT_LINUX_CLIENT = $(DIR_OUT_LINUX_CLI)/client
+OUT_WIN_ENGINE   = $(DIR_OUT_WIN_ENG)/engine.dll
+OUT_WIN_CLIENT   = $(DIR_OUT_WIN_CLI)/client.exe
 
-# Librerie di default (Linux), sovrascrivibili da riga di comando
-LIBS_LINUX = -lGL -lGLU -lglut
+# ==========================================
+# FLAG COMUNI
+# ==========================================
+# Standard C++20 come nel tuo makefile originale
+CXXFLAGS_COMMON = -O2 -Wall -std=c++20 -m64
 
-# Flag base
-INC = 
-# Aggiungiamo $(EXTRA_FLAGS) per permettere iniezioni esterne (es. -D_WINDOWS)
-CFLAGS = -Wall -std=c++20 -fPIC -m64 -fexceptions $(EXTRA_FLAGS)
-LDFLAGS = -m64
+# --- LINUX FLAGS ---
+# -fPIC è obbligatorio per le shared library .so
+# -Iengine serve al client per trovare gli header dell'engine
+INC_LINUX = -Iengine -Iclient -Imodels
+CXXFLAGS_LINUX = $(CXXFLAGS_COMMON) -fPIC $(INC_LINUX)
+LIBS_LINUX = -lGL -lGLU -lglut -lfreeimage
 
-# --- DEBUG ---
-INC_DEBUG = $(INC)
-CFLAGS_DEBUG = $(CFLAGS) -g -D_DEBUG
-LIBDIR_DEBUG = 
-LIB_DEBUG = $(LIBS_LINUX)
-LDFLAGS_DEBUG = $(LDFLAGS)
-# Se stiamo compilando una DLL Windows (rilevato dall'estensione), aggiungiamo flag per shared
-ifeq ($(findstring .dll,$(OUT_DEBUG)),.dll)
-	LDFLAGS_DEBUG += -shared -Wl,--out-implib,bin/Debug/libengine.a
-else
-	LDFLAGS_DEBUG += -shared
-endif
-OUT_DEBUG = bin/Debug/libengine.so
+# Linker per Client Linux: -Wl,-rpath,'$ORIGIN' permette all'eseguibile di trovare la .so nella stessa cartella
+LDFLAGS_CLI_LINUX = -L$(DIR_OUT_LINUX_ENG) -lengine -Wl,-rpath,'$$ORIGIN'
 
-# --- RELEASE ---
-INC_RELEASE = $(INC)
-CFLAGS_RELEASE = $(CFLAGS) -O2
-LIBDIR_RELEASE = 
-LIB_RELEASE = $(LIBS_LINUX)
-LDFLAGS_RELEASE = $(LDFLAGS) -s
-ifeq ($(findstring .dll,$(OUT_RELEASE)),.dll)
-	LDFLAGS_RELEASE += -shared -Wl,--out-implib,bin/Release/libengine.a
-else
-	LDFLAGS_RELEASE += -shared
-endif
-OUT_RELEASE = bin/Release/libengine.so
+# --- WINDOWS FLAGS (Cross-Compile) ---
+# Include paths per le dipendenze scaricate dal CI
+INC_WIN = -Iengine -Iclient -Imodels -Idependencies -Idependencies/glm -Idependencies/freeglut/include -Idependencies/freeimage/include
+CXXFLAGS_WIN = $(CXXFLAGS_COMMON) -D_WIN32 -D_WINDOWS $(INC_WIN)
 
-all: debug release
+# Percorsi librerie Windows
+LIBS_WIN_PATHS = -Ldependencies/freeglut/bin/x64 -Ldependencies/freeimage/lib/x64
+LIBS_WIN = -lfreeglut -lFreeImage -lopengl32 -lglu32 -lws2_32
 
-clean: clean_debug clean_release
+# Linker Engine Windows: deve creare anche il file .a di importazione
+LDFLAGS_ENG_WIN = -shared $(LIBS_WIN_PATHS) $(LIBS_WIN) -Wl,--out-implib,$(DIR_OUT_WIN_ENG)/libengine.a
+# Linker Client Windows
+LDFLAGS_CLI_WIN = $(LIBS_WIN_PATHS) -L$(DIR_OUT_WIN_ENG) -lengine $(LIBS_WIN)
 
-# --- TARGETS ---
-before_debug: 
-	test -d bin/Debug || mkdir -p bin/Debug
-	test -d $(OBJDIR_DEBUG) || mkdir -p $(OBJDIR_DEBUG)
+# ==========================================
+# REGOLE DI BUILD
+# ==========================================
 
-debug: before_debug $(OBJ_DEBUG)
-	$(CXX) $(LIBDIR_DEBUG) $(OBJ_DEBUG) -o $(OUT_DEBUG) $(LDFLAGS_DEBUG) $(LIB_DEBUG)
+.PHONY: all clean cross_win dirs_linux dirs_win
 
-$(OBJDIR_DEBUG)/%.o: %.cpp
-	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c $< -o $@
+# 1. DEFAULT (Linux): Compila Engine poi Client
+all: dirs_linux linux_engine linux_client
 
-clean_debug: 
-	rm -f $(OBJ_DEBUG) $(OUT_DEBUG) bin/Debug/libengine.a
-	rm -rf bin/Debug
-	rm -rf $(OBJDIR_DEBUG)
+# 2. CI WINDOWS (Cross-Compile): Compila Engine poi Client
+cross_win: dirs_win win_engine win_client
 
-before_release: 
-	test -d bin/Release || mkdir -p bin/Release
-	test -d $(OBJDIR_RELEASE) || mkdir -p $(OBJDIR_RELEASE)
+# --- TARGET LINUX ---
+linux_engine: $(SRC_ENGINE)
+	@echo "--- Building Engine (Linux) ---"
+	$(CXX_LINUX) $(CXXFLAGS_LINUX) -shared -o $(OUT_LINUX_ENGINE) $(SRC_ENGINE) $(LIBS_LINUX)
 
-release: before_release $(OBJ_RELEASE)
-	$(CXX) $(LIBDIR_RELEASE) $(OBJ_RELEASE) -o $(OUT_RELEASE) $(LDFLAGS_RELEASE) $(LIB_RELEASE)
+linux_client: $(SRC_CLIENT)
+	@echo "--- Building Client (Linux) ---"
+	$(CXX_LINUX) $(CXXFLAGS_LINUX) -o $(OUT_LINUX_CLIENT) $(SRC_CLIENT) $(LDFLAGS_CLI_LINUX)
 
-$(OBJDIR_RELEASE)/%.o: %.cpp
-	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c $< -o $@
+# --- TARGET WINDOWS ---
+win_engine: $(SRC_ENGINE)
+	@echo "--- Building Engine (Windows) ---"
+	$(CXX_WIN) $(CXXFLAGS_WIN) -shared -o $(OUT_WIN_ENGINE) $(SRC_ENGINE) $(LDFLAGS_ENG_WIN)
 
-clean_release: 
-	rm -f $(OBJ_RELEASE) $(OUT_RELEASE) bin/Release/libengine.a
-	rm -rf bin/Release
-	rm -rf $(OBJDIR_RELEASE)
+win_client: $(SRC_CLIENT)
+	@echo "--- Building Client (Windows) ---"
+	$(CXX_WIN) $(CXXFLAGS_WIN) -o $(OUT_WIN_CLIENT) $(SRC_CLIENT) $(LDFLAGS_CLI_WIN)
 
-.PHONY: before_debug clean_debug before_release clean_release
+# --- UTILS ---
+dirs_linux:
+	mkdir -p $(DIR_OUT_LINUX_ENG)
+	mkdir -p $(DIR_OUT_LINUX_CLI)
+
+dirs_win:
+	mkdir -p $(DIR_OUT_WIN_ENG)
+	mkdir -p $(DIR_OUT_WIN_CLI)
+
+clean:
+	rm -rf engine/bin client/bin engine/obj client/obj dist_linux dist_win
