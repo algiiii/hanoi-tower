@@ -25,7 +25,15 @@ build-linux-release:
 
     # 2. Installazione dipendenze
     - apt-get install -y --no-install-recommends ca-certificates gnupg build-essential make pkg-config
-    - apt-get install -y --no-install-recommends freeglut3-dev libglu1-mesa-dev libgl1-mesa-dev libxi-dev libxmu-dev libglm-dev libfreeimage-dev
+    - apt-get install -y --no-install-recommends ca-certificates gnupg mingw-w64 make zip freeglut3-dev freeglut3 libglm-dev
+
+- |
+  apt-get install -y --no-install-recommends \
+    ca-certificates gnupg \
+    mingw-w64 make zip \
+    freeglut3-dev freeglut3 \
+    libglm-dev
+
 
     # 3. Compilazione
     - echo "Compilazione in corso..."
