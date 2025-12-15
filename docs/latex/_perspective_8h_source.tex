@@ -1,0 +1,18 @@
+\doxysection{Perspective.\+h}
+\hypertarget{_perspective_8h_source}{}\label{_perspective_8h_source}\mbox{\hyperlink{_perspective_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{keyword}{class\ }\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \mbox{\hyperlink{class_perspective_af0dc5abff8ca6c282a8277126bcd88a2}{Perspective}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_eng_1_1_camera}{Eng::Camera}}}
+\DoxyCodeLine{00004\ \{}
+\DoxyCodeLine{00005\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00006\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_perspective_af0dc5abff8ca6c282a8277126bcd88a2}{Perspective}}(std::string\ name,\ \mbox{\hyperlink{class_eng_1_1_node_ad3af0476ffac47691d6b116b5809157f}{Node}}*\ parent,\ glm::mat4\ matrix,\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_eng_1_1_camera_adbd3eb8bffadbba50f2a2ac49970b320}{nearPlane}},\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_eng_1_1_camera_a397d4bb596607ffefbca94a8655ac5f9}{farPlane}},\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_eng_1_1_camera_a87252c4f7fa0a2a41a1d0be640329d1f}{width}},\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_eng_1_1_camera_a0046a653f4a1ec99375c15c66fbd215c}{height}},\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_eng_1_1_camera_aa1db6ad94e824a2ad3cb1905fd5bf514}{fov}});}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \ \ \ \ \ \ \ \ glm::mat4\ \mbox{\hyperlink{class_perspective_a9c7e16cc511e66e422981e5dd8243c1b}{getProjectionMatrix}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_perspective_a37fb49f3e79362b7d117ce2b15581492}{render}}(\textcolor{keyword}{const}\ glm::mat4\ \&worldMatrix)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_perspective_a68993795f5a70b7448856f51fef01aa6}{apply}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00013\ \};}
+
+\end{DoxyCode}

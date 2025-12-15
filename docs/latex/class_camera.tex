@@ -1,0 +1,334 @@
+\doxysection{Camera Class Reference}
+\hypertarget{class_camera}{}\label{class_camera}\index{Camera@{Camera}}
+
+
+An abstract camera node in the scene graph.  
+
+
+
+
+{\ttfamily \#include $<$Camera.\+h$>$}
+
+Inheritance diagram for Camera\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_camera}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_camera_afa5965ebaa74f40834db6641a7315c0c}{Camera}} (std\+::string name, \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}parent, glm\+::mat4 matrix, float \mbox{\hyperlink{class_camera_a78d8722a95e4f7770d79c950bda2bfdc}{near\+Plane}}, float \mbox{\hyperlink{class_camera_a8e8436cced3a180e13bfafa0791fb82a}{far\+Plane}}, float \mbox{\hyperlink{class_camera_a6fd29b8dd0cff815956c30f310a9b610}{width}}, float \mbox{\hyperlink{class_camera_a956ccfce53f1bced41a82f6a4c6cd99a}{height}}, float \mbox{\hyperlink{class_camera_aff7393c9cfbccd7e369091f00008da93}{fov}})
+\begin{DoxyCompactList}\small\item\em Constructs a new \doxylink{class_camera}{Camera} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_camera_a733fb6fc530d03f207fd34c4006a310e}{set\+Near\+Plane}} (float new\+Near\+Plane)
+\begin{DoxyCompactList}\small\item\em Sets the distance to the near clipping plane. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_camera_a3c35a632a9f8d81889ef0513ac8eba35}{set\+Far\+Plane}} (float new\+Far\+Plane)
+\begin{DoxyCompactList}\small\item\em Sets the distance to the far clipping plane. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_camera_afe8e563793ce49bc18245c0497c1156d}{set\+Width}} (float new\+Width)
+\begin{DoxyCompactList}\small\item\em Sets the width of the camera\textquotesingle{}s view. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_camera_a6588c636c49e69d86bef70e5cc4c5f77}{set\+Height}} (float new\+Height)
+\begin{DoxyCompactList}\small\item\em Sets the height of the camera\textquotesingle{}s view. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_camera_aa626c27241aa2749821bb4ac3dca483a}{set\+Fov}} (float new\+Fov)
+\begin{DoxyCompactList}\small\item\em Sets the field of view of the camera. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{class_camera_ad3ed0c5e02c46f73ba92673598e40514}{\texorpdfstring{$\sim$}{\string~}\+Camera}} ()=default
+\begin{DoxyCompactList}\small\item\em Destroys the \doxylink{class_camera}{Camera} object. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{class_camera_aa00cf101fb7195fd18c747afe7260205}{render}} (const glm\+::mat4 \&world\+Matrix) const override=0
+\begin{DoxyCompactList}\small\item\em Renders the camera. \end{DoxyCompactList}\item 
+virtual glm\+::mat4 \mbox{\hyperlink{class_camera_a1734d5310819d773409584e4777fd49b}{get\+Projection\+Matrix}} () const =0
+\begin{DoxyCompactList}\small\item\em Gets the projection matrix of the camera. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{class_camera_a1c101d0e95b79cab8491f44bb80b22a9}{apply}} () const =0
+\begin{DoxyCompactList}\small\item\em Applies the camera\textquotesingle{}s projection matrix. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_node_ad3af0476ffac47691d6b116b5809157f}{Node}} (std\+::string name, \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}parent, glm\+::mat4 matrix)
+\begin{DoxyCompactList}\small\item\em Constructs a new \doxylink{class_eng_1_1_node}{Node} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_af16d18f3e47bc4be903d0c43c070d534}{set\+Matrix}} (glm\+::mat4 new\+Matrix)
+\begin{DoxyCompactList}\small\item\em Sets the transformation matrix of the node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_eng_1_1_node_aa0840c3cb5c7159be6d992adecd2097c}{\texorpdfstring{$\sim$}{\string~}\+Node}} ()
+\begin{DoxyCompactList}\small\item\em Destroys the \doxylink{class_eng_1_1_node}{Node} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_af6ac78f1da4dbeae095cc8067dc7a5e0}{get\+Parent}} ()
+\begin{DoxyCompactList}\small\item\em Gets the parent node of the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a7e23fcd1d980e25960c4cc049ad80258}{set\+Parent}} (\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}new\+Parent)
+\begin{DoxyCompactList}\small\item\em Sets the parent node of the node. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{class_eng_1_1_node_a1b91660f1428e7b785c9d55a9f0997de}{get\+Children}} ()
+\begin{DoxyCompactList}\small\item\em Gets the children of the node. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{class_eng_1_1_node_ab46a95c35061662de2123dded3d08776}{get\+Children\+Size}} ()
+\begin{DoxyCompactList}\small\item\em Gets the number of children of the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a4705dca2698859370c18aca65db2a2ce}{add\+Child}} (\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}new\+Child)
+\begin{DoxyCompactList}\small\item\em Adds a child to the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_adf7d059e63dddb29facda3851b3d9ede}{remove\+Child\+By\+Index}} (unsigned int index)
+\begin{DoxyCompactList}\small\item\em Removes a child from the node by its index. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a4661e133b6ff709bd54a283b3a553098}{remove\+Child\+By\+Id}} (unsigned int id)
+\begin{DoxyCompactList}\small\item\em Removes a child from the node by its id. \end{DoxyCompactList}\item 
+glm\+::mat4 \mbox{\hyperlink{class_eng_1_1_node_a0aca4b177a750388885f7822292b023e}{get\+World\+Coordinates}} () const
+\begin{DoxyCompactList}\small\item\em Gets the world coordinates of the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a40c713fc0f8553b60535adbac2a21994}{set\+World\+Coordinates}} (glm\+::mat4 world\+Coords\+Matrix)
+\begin{DoxyCompactList}\small\item\em Sets the world coordinates of the node. \end{DoxyCompactList}\item 
+glm\+::mat4 \mbox{\hyperlink{class_eng_1_1_node_a114b338b42c09c85698b4642f1c81215}{get\+Matrix}} ()
+\begin{DoxyCompactList}\small\item\em Gets the transformation matrix of the node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_a19c962f6195aca620f99438dfd0d5c67}{get\+Node\+By\+Name}} (std\+::string name)
+\begin{DoxyCompactList}\small\item\em Gets a node by its name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_a54c84a7b9bfcd2d9cd5a53a069b8c2fa}{get\+Child\+By\+Index}} (unsigned int index)
+\begin{DoxyCompactList}\small\item\em Gets a child of the node by its index. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_a6dfce9f0985cd42d11771b5c336f3a5c}{get\+Child\+By\+Id}} (unsigned int id)
+\begin{DoxyCompactList}\small\item\em Gets a child of the node by its id. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_adbc41d787de96fd315c33c6ab09ca417}{render}} (const glm\+::mat4 \&world\+Matrix) const override
+\begin{DoxyCompactList}\small\item\em Renders the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_ac0f06952f4a73f2c24c0e0f668a88098}{render\+Shadow}} (const glm\+::mat4 \&world\+Matrix) const
+\begin{DoxyCompactList}\small\item\em Renders the shadow of the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_object_ae07c6d39eff0d3b7678ea6633303e05e}{Object}} (std\+::string name)
+\item 
+unsigned int \mbox{\hyperlink{class_eng_1_1_object_ace6903473ab7ca31cd6817a0d7b2aa2e}{get\+Id}} () const
+\item 
+std\+::string \mbox{\hyperlink{class_eng_1_1_object_acb9b466607cb80beaaa30ece2f7f570a}{get\+Name}} () const
+\item 
+void \mbox{\hyperlink{class_eng_1_1_object_a741baf738c82a3f9186d7ff1374c3763}{set\+Name}} (std\+::string new\+Name)
+\item 
+virtual \mbox{\hyperlink{class_eng_1_1_object_a0e68a379f620491d70729d948ea01b0e}{\texorpdfstring{$\sim$}{\string~}\+Object}} ()=default
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+float \mbox{\hyperlink{class_camera_a78d8722a95e4f7770d79c950bda2bfdc}{near\+Plane}}
+\begin{DoxyCompactList}\small\item\em The distance to the near clipping plane. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{class_camera_a8e8436cced3a180e13bfafa0791fb82a}{far\+Plane}}
+\begin{DoxyCompactList}\small\item\em The distance to the far clipping plane. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{class_camera_a6fd29b8dd0cff815956c30f310a9b610}{width}}
+\begin{DoxyCompactList}\small\item\em The width of the camera\textquotesingle{}s view. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{class_camera_a956ccfce53f1bced41a82f6a4c6cd99a}{height}}
+\begin{DoxyCompactList}\small\item\em The height of the camera\textquotesingle{}s view. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{class_camera_aff7393c9cfbccd7e369091f00008da93}{fov}}
+\begin{DoxyCompactList}\small\item\em The field of view of the camera. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+An abstract camera node in the scene graph. 
+
+\label{doc-constructors}
+\Hypertarget{class_camera_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_camera_afa5965ebaa74f40834db6641a7315c0c}\index{Camera@{Camera}!Camera@{Camera}}
+\index{Camera@{Camera}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{Camera()}{Camera()}}
+{\footnotesize\ttfamily \label{class_camera_afa5965ebaa74f40834db6641a7315c0c} 
+Camera\+::\+Camera (\begin{DoxyParamCaption}\item[{std\+::string}]{name}{, }\item[{\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}}]{parent}{, }\item[{glm\+::mat4}]{matrix}{, }\item[{float}]{near\+Plane}{, }\item[{float}]{far\+Plane}{, }\item[{float}]{width}{, }\item[{float}]{height}{, }\item[{float}]{fov}{}\end{DoxyParamCaption})}
+
+
+
+Constructs a new \doxylink{class_camera}{Camera} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & The name of the camera. \\
+\hline
+{\em parent} & The parent node of the camera. \\
+\hline
+{\em matrix} & The transformation matrix of the camera. \\
+\hline
+{\em near\+Plane} & The distance to the near clipping plane. \\
+\hline
+{\em far\+Plane} & The distance to the far clipping plane. \\
+\hline
+{\em width} & The width of the camera\textquotesingle{}s view. \\
+\hline
+{\em height} & The height of the camera\textquotesingle{}s view. \\
+\hline
+{\em fov} & The field of view of the camera. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_camera_ad3ed0c5e02c46f73ba92673598e40514}\index{Camera@{Camera}!````~Camera@{\texorpdfstring{$\sim$}{\string~}Camera}}
+\index{````~Camera@{\texorpdfstring{$\sim$}{\string~}Camera}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Camera()}{\string~Camera()}}
+{\footnotesize\ttfamily \label{class_camera_ad3ed0c5e02c46f73ba92673598e40514} 
+virtual Camera\+::\texorpdfstring{$\sim$}{\string~}\+Camera (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+
+
+Destroys the \doxylink{class_camera}{Camera} object. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_camera_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_camera_a1c101d0e95b79cab8491f44bb80b22a9}\index{Camera@{Camera}!apply@{apply}}
+\index{apply@{apply}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{apply()}{apply()}}
+{\footnotesize\ttfamily \label{class_camera_a1c101d0e95b79cab8491f44bb80b22a9} 
+virtual void Camera\+::apply (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Applies the camera\textquotesingle{}s projection matrix. 
+
+\Hypertarget{class_camera_a1734d5310819d773409584e4777fd49b}\index{Camera@{Camera}!getProjectionMatrix@{getProjectionMatrix}}
+\index{getProjectionMatrix@{getProjectionMatrix}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{getProjectionMatrix()}{getProjectionMatrix()}}
+{\footnotesize\ttfamily \label{class_camera_a1734d5310819d773409584e4777fd49b} 
+virtual glm\+::mat4 Camera\+::get\+Projection\+Matrix (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Gets the projection matrix of the camera. 
+
+\begin{DoxyReturn}{Returns}
+The projection matrix of the camera. 
+\end{DoxyReturn}
+\Hypertarget{class_camera_aa00cf101fb7195fd18c747afe7260205}\index{Camera@{Camera}!render@{render}}
+\index{render@{render}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{render()}{render()}}
+{\footnotesize\ttfamily \label{class_camera_aa00cf101fb7195fd18c747afe7260205} 
+virtual void Camera\+::render (\begin{DoxyParamCaption}\item[{const glm\+::mat4 \&}]{world\+Matrix}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [pure virtual]}}
+
+
+
+Renders the camera. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em world\+Matrix} & The world matrix to apply to the camera. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{class_eng_1_1_object_ae94476473d2688268fb389b0e1f61404}{Eng\+::\+Object}}.
+
+\Hypertarget{class_camera_a3c35a632a9f8d81889ef0513ac8eba35}\index{Camera@{Camera}!setFarPlane@{setFarPlane}}
+\index{setFarPlane@{setFarPlane}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{setFarPlane()}{setFarPlane()}}
+{\footnotesize\ttfamily \label{class_camera_a3c35a632a9f8d81889ef0513ac8eba35} 
+void Camera\+::set\+Far\+Plane (\begin{DoxyParamCaption}\item[{float}]{new\+Far\+Plane}{}\end{DoxyParamCaption})}
+
+
+
+Sets the distance to the far clipping plane. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Far\+Plane} & The new distance to the far clipping plane. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_camera_aa626c27241aa2749821bb4ac3dca483a}\index{Camera@{Camera}!setFov@{setFov}}
+\index{setFov@{setFov}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{setFov()}{setFov()}}
+{\footnotesize\ttfamily \label{class_camera_aa626c27241aa2749821bb4ac3dca483a} 
+void Camera\+::set\+Fov (\begin{DoxyParamCaption}\item[{float}]{new\+Fov}{}\end{DoxyParamCaption})}
+
+
+
+Sets the field of view of the camera. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Fov} & The new field of view of the camera. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_camera_a6588c636c49e69d86bef70e5cc4c5f77}\index{Camera@{Camera}!setHeight@{setHeight}}
+\index{setHeight@{setHeight}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{setHeight()}{setHeight()}}
+{\footnotesize\ttfamily \label{class_camera_a6588c636c49e69d86bef70e5cc4c5f77} 
+void Camera\+::set\+Height (\begin{DoxyParamCaption}\item[{float}]{new\+Height}{}\end{DoxyParamCaption})}
+
+
+
+Sets the height of the camera\textquotesingle{}s view. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Height} & The new height of the camera\textquotesingle{}s view. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_camera_a733fb6fc530d03f207fd34c4006a310e}\index{Camera@{Camera}!setNearPlane@{setNearPlane}}
+\index{setNearPlane@{setNearPlane}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{setNearPlane()}{setNearPlane()}}
+{\footnotesize\ttfamily \label{class_camera_a733fb6fc530d03f207fd34c4006a310e} 
+void Camera\+::set\+Near\+Plane (\begin{DoxyParamCaption}\item[{float}]{new\+Near\+Plane}{}\end{DoxyParamCaption})}
+
+
+
+Sets the distance to the near clipping plane. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Near\+Plane} & The new distance to the near clipping plane. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_camera_afe8e563793ce49bc18245c0497c1156d}\index{Camera@{Camera}!setWidth@{setWidth}}
+\index{setWidth@{setWidth}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{setWidth()}{setWidth()}}
+{\footnotesize\ttfamily \label{class_camera_afe8e563793ce49bc18245c0497c1156d} 
+void Camera\+::set\+Width (\begin{DoxyParamCaption}\item[{float}]{new\+Width}{}\end{DoxyParamCaption})}
+
+
+
+Sets the width of the camera\textquotesingle{}s view. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Width} & The new width of the camera\textquotesingle{}s view. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-variable-members}
+\Hypertarget{class_camera_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_camera_a8e8436cced3a180e13bfafa0791fb82a}\index{Camera@{Camera}!farPlane@{farPlane}}
+\index{farPlane@{farPlane}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{farPlane}{farPlane}}
+{\footnotesize\ttfamily \label{class_camera_a8e8436cced3a180e13bfafa0791fb82a} 
+float Camera\+::far\+Plane\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+The distance to the far clipping plane. 
+
+\Hypertarget{class_camera_aff7393c9cfbccd7e369091f00008da93}\index{Camera@{Camera}!fov@{fov}}
+\index{fov@{fov}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{fov}{fov}}
+{\footnotesize\ttfamily \label{class_camera_aff7393c9cfbccd7e369091f00008da93} 
+float Camera\+::fov\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+The field of view of the camera. 
+
+\Hypertarget{class_camera_a956ccfce53f1bced41a82f6a4c6cd99a}\index{Camera@{Camera}!height@{height}}
+\index{height@{height}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{height}{height}}
+{\footnotesize\ttfamily \label{class_camera_a956ccfce53f1bced41a82f6a4c6cd99a} 
+float Camera\+::height\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+The height of the camera\textquotesingle{}s view. 
+
+\Hypertarget{class_camera_a78d8722a95e4f7770d79c950bda2bfdc}\index{Camera@{Camera}!nearPlane@{nearPlane}}
+\index{nearPlane@{nearPlane}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{nearPlane}{nearPlane}}
+{\footnotesize\ttfamily \label{class_camera_a78d8722a95e4f7770d79c950bda2bfdc} 
+float Camera\+::near\+Plane\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+The distance to the near clipping plane. 
+
+\Hypertarget{class_camera_a6fd29b8dd0cff815956c30f310a9b610}\index{Camera@{Camera}!width@{width}}
+\index{width@{width}!Camera@{Camera}}
+\doxysubsubsection{\texorpdfstring{width}{width}}
+{\footnotesize\ttfamily \label{class_camera_a6fd29b8dd0cff815956c30f310a9b610} 
+float Camera\+::width\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+The width of the camera\textquotesingle{}s view. 
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_camera_8h}{Camera.\+h}}\end{DoxyCompactItemize}

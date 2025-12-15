@@ -1,0 +1,46 @@
+\doxysection{Light.\+h}
+\hypertarget{_light_8h_source}{}\label{_light_8h_source}\mbox{\hyperlink{_light_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \ \ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \mbox{\hyperlink{class_light_a0384b02faa9dee0b4b0c25f7ae2a9eb4}{Light}}\ :\textcolor{keyword}{public}\ \mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}\ \{}
+\DoxyCodeLine{00004\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00005\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_light_a0384b02faa9dee0b4b0c25f7ae2a9eb4}{Light}}(std::string\ name,\ \mbox{\hyperlink{class_eng_1_1_node_ad3af0476ffac47691d6b116b5809157f}{Node}}*\ parent,\ glm::mat4\ matrix,\ glm::vec4\ ambient,\ glm::vec4\ diffuse,\ glm::vec4\ specular);}
+\DoxyCodeLine{00006\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_light_a0b27120f0ba5f0b3b38b3e8f32883da3}{\string~Light}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_light_a7a9f3b7fa887fc05f09bdbc686582d91}{setAmbient}}(glm::vec4\ ambient);}
+\DoxyCodeLine{00009\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_light_a01a783d689d194c1d0823304721bbc74}{setDiffuse}}(glm::vec4\ ambient);}
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_light_a27de139691da34fc0d5b920dc5c698d7}{setSpecular}}(glm::vec4\ ambient);}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ glm::vec4\ \mbox{\hyperlink{class_light_af8301704fd80d5948ffb0f50a9919810}{getAmbient}}();}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ glm::vec4\ \mbox{\hyperlink{class_light_a77698b0dab118c9d8a07be583f5fb890}{getDiffuse}}();}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ glm::vec4\ \mbox{\hyperlink{class_light_a8300421f327aed73849e0cf944c875b9}{getSpecular}}();}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ glm::vec4\ \mbox{\hyperlink{class_light_aadf31d98e73142db66f9612cb9cb68a8}{getPosition}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \textcolor{comment}{//virtual,\ so\ Light\ is\ abstract}}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_light_a1d2d57feb57357195a76498b079f6e8b}{render}}(\textcolor{keyword}{const}\ glm::mat4\ \&worldMatrix)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_light_af56ad5ab718f64e10d06646c00613f28}{getLightNumber}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \textcolor{comment}{//TODO\ used\ by\ list\ to\ assign\ correct\ number}}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_light_a8c2005958def02cd485a58d585add05c}{setLightNumber}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ nr);}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_light_a896cc8ad545d05d5600dcb0dd8365316}{setW}}(\textcolor{keywordtype}{float}\ w);}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \textcolor{comment}{//uint\ to\ avoid\ having\ to\ include\ freeglut\ client-\/side}}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_light_acd6f9ef94b217983ea7e5fcc7879a11c}{getLightEnum}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ index)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_light_aba7347b8a23b16cc82d12aaf6b1babe7}{setPosition}}(glm::vec3\ direction);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ glm::vec4\ position;\ \textcolor{comment}{//keep\ private}}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ glm::vec4\ ambient;}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ glm::vec4\ diffuse;}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ glm::vec4\ specular;}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ lightNumber;}
+\DoxyCodeLine{00040\ \ \ \ \ \};}
+\DoxyCodeLine{00041\ }
+
+\end{DoxyCode}

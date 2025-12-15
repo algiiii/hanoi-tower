@@ -1,0 +1,81 @@
+\doxysection{engine.\+cpp File Reference}
+\hypertarget{engine_8cpp}{}\label{engine_8cpp}\index{engine.cpp@{engine.cpp}}
+
+
+Graphics engine main file.  
+
+
+{\ttfamily \#include "{}engine.\+h"{}}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$source\+\_\+location$>$}\newline
+{\ttfamily \#include $<$GL/freeglut.\+h$>$}\newline
+{\ttfamily \#include $<$Free\+Image.\+h$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved}{Eng\+::\+Base\+::\+Reserved}}
+\begin{DoxyCompactList}\small\item\em \doxylink{class_eng_1_1_base}{Base} class reserved structure (using PIMPL/\+Bridge design pattern \href{https://en.wikipedia.org/wiki/Opaque_pointer}{\texttt{https\+://en.\+wikipedia.\+org/wiki/\+Opaque\+\_\+pointer}}). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{engine_8cpp_ac3f862fadf99951ffd9e2f4f63d77211}{render\+Text}} (float x, float y, const std\+::string \&text)
+\item 
+void \mbox{\hyperlink{engine_8cpp_a3df2372c61e952ad0b6f5a69106323a2}{internal\+Glut\+Special}} (int key, int x, int y)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{engine_8cpp_a4f77f6cde6e60ee7c22594950e788b3b}{window\+Id}}
+\item 
+glm\+L\+::mat4 \mbox{\hyperlink{engine_8cpp_a42126a4e90413fc3adc6cf6328dd7b71}{perspective}}
+\item 
+glm\+L\+::mat4 \mbox{\hyperlink{engine_8cpp_a8a017905d6a4d0903218a733e0bd090d}{ortho}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Graphics engine main file. 
+
+\begin{DoxyAuthor}{Author}
+Algisi Gabriele -\/ Figatti Lorenzo -\/ Mondini Manuela 
+\end{DoxyAuthor}
+
+
+\label{doc-func-members}
+\Hypertarget{engine_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{engine_8cpp_a3df2372c61e952ad0b6f5a69106323a2}\index{engine.cpp@{engine.cpp}!internalGlutSpecial@{internalGlutSpecial}}
+\index{internalGlutSpecial@{internalGlutSpecial}!engine.cpp@{engine.cpp}}
+\doxysubsubsection{\texorpdfstring{internalGlutSpecial()}{internalGlutSpecial()}}
+{\footnotesize\ttfamily \label{engine_8cpp_a3df2372c61e952ad0b6f5a69106323a2} 
+void internal\+Glut\+Special (\begin{DoxyParamCaption}\item[{int}]{key}{, }\item[{int}]{x}{, }\item[{int}]{y}{}\end{DoxyParamCaption})}
+
+\Hypertarget{engine_8cpp_ac3f862fadf99951ffd9e2f4f63d77211}\index{engine.cpp@{engine.cpp}!renderText@{renderText}}
+\index{renderText@{renderText}!engine.cpp@{engine.cpp}}
+\doxysubsubsection{\texorpdfstring{renderText()}{renderText()}}
+{\footnotesize\ttfamily \label{engine_8cpp_ac3f862fadf99951ffd9e2f4f63d77211} 
+void render\+Text (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{, }\item[{const std\+::string \&}]{text}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-var-members}
+\Hypertarget{engine_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{engine_8cpp_a8a017905d6a4d0903218a733e0bd090d}\index{engine.cpp@{engine.cpp}!ortho@{ortho}}
+\index{ortho@{ortho}!engine.cpp@{engine.cpp}}
+\doxysubsubsection{\texorpdfstring{ortho}{ortho}}
+{\footnotesize\ttfamily \label{engine_8cpp_a8a017905d6a4d0903218a733e0bd090d} 
+glm\+L\+::mat4 ortho}
+
+\Hypertarget{engine_8cpp_a42126a4e90413fc3adc6cf6328dd7b71}\index{engine.cpp@{engine.cpp}!perspective@{perspective}}
+\index{perspective@{perspective}!engine.cpp@{engine.cpp}}
+\doxysubsubsection{\texorpdfstring{perspective}{perspective}}
+{\footnotesize\ttfamily \label{engine_8cpp_a42126a4e90413fc3adc6cf6328dd7b71} 
+glm\+L\+::mat4 perspective}
+
+\Hypertarget{engine_8cpp_a4f77f6cde6e60ee7c22594950e788b3b}\index{engine.cpp@{engine.cpp}!windowId@{windowId}}
+\index{windowId@{windowId}!engine.cpp@{engine.cpp}}
+\doxysubsubsection{\texorpdfstring{windowId}{windowId}}
+{\footnotesize\ttfamily \label{engine_8cpp_a4f77f6cde6e60ee7c22594950e788b3b} 
+int window\+Id}
+

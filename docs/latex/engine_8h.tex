@@ -1,0 +1,167 @@
+\doxysection{engine.\+h File Reference}
+\hypertarget{engine_8h}{}\label{engine_8h}\index{engine.h@{engine.h}}
+
+
+Graphics engine main include file.  
+
+
+{\ttfamily \#include $<$memory$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$glm/glm.\+hpp$>$}\newline
+{\ttfamily \#include $<$glm/gtc/matrix\+\_\+transform.\+hpp$>$}\newline
+{\ttfamily \#include $<$glm/gtc/type\+\_\+ptr.\+hpp$>$}\newline
+{\ttfamily \#include $<$map$>$}\newline
+{\ttfamily \#include $<$glm/gtc/packing.\+hpp$>$}\newline
+{\ttfamily \#include "{}Object.\+h"{}}\newline
+{\ttfamily \#include "{}Node.\+h"{}}\newline
+{\ttfamily \#include "{}Texture.\+h"{}}\newline
+{\ttfamily \#include "{}Material.\+h"{}}\newline
+{\ttfamily \#include "{}Mesh.\+h"{}}\newline
+{\ttfamily \#include "{}Light.\+h"{}}\newline
+{\ttfamily \#include "{}Omni.\+h"{}}\newline
+{\ttfamily \#include "{}Spot.\+h"{}}\newline
+{\ttfamily \#include "{}Directional.\+h"{}}\newline
+{\ttfamily \#include "{}Camera.\+h"{}}\newline
+{\ttfamily \#include "{}Perspective.\+h"{}}\newline
+{\ttfamily \#include "{}Orthographic.\+h"{}}\newline
+{\ttfamily \#include "{}List.\+h"{}}\newline
+{\ttfamily \#include "{}Ovoreader.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}
+\begin{DoxyCompactList}\small\item\em A node in the scene graph. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{class_eng_1_1_texture}{Eng\+::\+Texture}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_material}{Eng\+::\+Material}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_mesh}{Eng\+::\+Mesh}}
+\item 
+struct \mbox{\hyperlink{struct_eng_1_1_mesh_1_1_vertex}{Eng\+::\+Mesh\+::\+Vertex}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_light}{Eng\+::\+Light}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_omni}{Eng\+::\+Omni}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_spot}{Eng\+::\+Spot}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_directional}{Eng\+::\+Directional}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_camera}{Eng\+::\+Camera}}
+\begin{DoxyCompactList}\small\item\em An abstract camera node in the scene graph. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{class_eng_1_1_perspective}{Eng\+::\+Perspective}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_orthographic}{Eng\+::\+Orthographic}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_list}{Eng\+::\+List}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_ovo_reader}{Eng\+::\+Ovo\+Reader}}
+\item 
+class \mbox{\hyperlink{class_eng_1_1_base}{Eng\+::\+Base}}
+\begin{DoxyCompactList}\small\item\em \doxylink{class_eng_1_1_base}{Base} engine main class. This class is a singleton. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespace_eng}{Eng}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{engine_8h_a6e43beaa714b1bf01ce2271440786e38}{LIB\+\_\+\+NAME}}~"{}My Graphics Engine v0.\+1a"{}
+\begin{DoxyCompactList}\small\item\em Library credits. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{engine_8h_a1418b909446cf0c11d3f26ef91d8e850}{LIB\+\_\+\+VERSION}}~10
+\begin{DoxyCompactList}\small\item\em Library version (divide by 10). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}}
+\item 
+\#define \mbox{\hyperlink{engine_8h_aca5404fe65e290bc88ebdaa73f1bf472}{OMNI\+\_\+H}}
+\item 
+\#define \mbox{\hyperlink{engine_8h_a3a9a5a1b1cedea6068749b24811593a4}{SPOT\+\_\+H}}
+\item 
+\#define \mbox{\hyperlink{engine_8h_aa7ad15fa2ceea554785bd690ffa1b0ab}{DIRECTIONAL\+\_\+H}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespace_eng_a0abf641832321fe2082ed4a935e8a14a}{Eng\+::\+Input\+Callback}}) (\mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833}{Special\+Key}} key)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833}{Eng\+::\+Special\+Key}} \{ \newline
+\mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833afbaedde498cdead4f2780217646e9ba1}{Eng\+::\+UP}}
+, \mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833ac4e0e4e3118472beeb2ae75827450f1f}{Eng\+::\+DOWN}}
+, \mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833a684d325a7303f52e64011467ff5c5758}{Eng\+::\+LEFT}}
+, \mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833a21507b40c80068eda19865706fdc2403}{Eng\+::\+RIGHT}}
+, \newline
+\mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833a696b031073e74bf2cb98e5ef201d4aa3}{Eng\+::\+UNKNOWN}}
+ \}
+\item 
+enum class \mbox{\hyperlink{namespace_eng_ae174b7f9ac68c532b913361ccac53fb6}{Eng\+::\+Corners}} \{ \mbox{\hyperlink{namespace_eng_ae174b7f9ac68c532b913361ccac53fb6a901d87dedda8db733f5e6d34c4eb5fe0}{Eng\+::\+TOP\+\_\+\+RIGHT}}
+, \mbox{\hyperlink{namespace_eng_ae174b7f9ac68c532b913361ccac53fb6a747385047b85ae751f83adb36435a3c1}{Eng\+::\+TOP\+\_\+\+LEFT}}
+, \mbox{\hyperlink{namespace_eng_ae174b7f9ac68c532b913361ccac53fb6a341b72aaab1308a3e6667af1e52f5def}{Eng\+::\+BOTTOM\+\_\+\+RIGHT}}
+, \mbox{\hyperlink{namespace_eng_ae174b7f9ac68c532b913361ccac53fb6a8d81ac82421d1b03da58fccb9174892e}{Eng\+::\+BOTTOM\+\_\+\+LEFT}}
+ \}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Graphics engine main include file. 
+
+\begin{DoxyAuthor}{Author}
+Algisi Gabriele -\/ Figatti Lorenzo -\/ Mondini Manuela 
+\end{DoxyAuthor}
+
+
+\label{doc-define-members}
+\Hypertarget{engine_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{engine_8h_aa7ad15fa2ceea554785bd690ffa1b0ab}\index{engine.h@{engine.h}!DIRECTIONAL\_H@{DIRECTIONAL\_H}}
+\index{DIRECTIONAL\_H@{DIRECTIONAL\_H}!engine.h@{engine.h}}
+\doxysubsubsection{\texorpdfstring{DIRECTIONAL\_H}{DIRECTIONAL\_H}}
+{\footnotesize\ttfamily \label{engine_8h_aa7ad15fa2ceea554785bd690ffa1b0ab} 
+\#define DIRECTIONAL\+\_\+H}
+
+\Hypertarget{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}\index{engine.h@{engine.h}!ENG\_API@{ENG\_API}}
+\index{ENG\_API@{ENG\_API}!engine.h@{engine.h}}
+\doxysubsubsection{\texorpdfstring{ENG\_API}{ENG\_API}}
+{\footnotesize\ttfamily \label{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996} 
+\#define ENG\+\_\+\+API}
+
+\Hypertarget{engine_8h_a6e43beaa714b1bf01ce2271440786e38}\index{engine.h@{engine.h}!LIB\_NAME@{LIB\_NAME}}
+\index{LIB\_NAME@{LIB\_NAME}!engine.h@{engine.h}}
+\doxysubsubsection{\texorpdfstring{LIB\_NAME}{LIB\_NAME}}
+{\footnotesize\ttfamily \label{engine_8h_a6e43beaa714b1bf01ce2271440786e38} 
+\#define LIB\+\_\+\+NAME~"{}My Graphics Engine v0.\+1a"{}}
+
+
+
+Library credits. 
+
+\Hypertarget{engine_8h_a1418b909446cf0c11d3f26ef91d8e850}\index{engine.h@{engine.h}!LIB\_VERSION@{LIB\_VERSION}}
+\index{LIB\_VERSION@{LIB\_VERSION}!engine.h@{engine.h}}
+\doxysubsubsection{\texorpdfstring{LIB\_VERSION}{LIB\_VERSION}}
+{\footnotesize\ttfamily \label{engine_8h_a1418b909446cf0c11d3f26ef91d8e850} 
+\#define LIB\+\_\+\+VERSION~10}
+
+
+
+Library version (divide by 10). 
+
+\Hypertarget{engine_8h_aca5404fe65e290bc88ebdaa73f1bf472}\index{engine.h@{engine.h}!OMNI\_H@{OMNI\_H}}
+\index{OMNI\_H@{OMNI\_H}!engine.h@{engine.h}}
+\doxysubsubsection{\texorpdfstring{OMNI\_H}{OMNI\_H}}
+{\footnotesize\ttfamily \label{engine_8h_aca5404fe65e290bc88ebdaa73f1bf472} 
+\#define OMNI\+\_\+H}
+
+\Hypertarget{engine_8h_a3a9a5a1b1cedea6068749b24811593a4}\index{engine.h@{engine.h}!SPOT\_H@{SPOT\_H}}
+\index{SPOT\_H@{SPOT\_H}!engine.h@{engine.h}}
+\doxysubsubsection{\texorpdfstring{SPOT\_H}{SPOT\_H}}
+{\footnotesize\ttfamily \label{engine_8h_a3a9a5a1b1cedea6068749b24811593a4} 
+\#define SPOT\+\_\+H}
+

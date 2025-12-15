@@ -1,0 +1,171 @@
+\doxysection{Eng\+::Base\+::Reserved Struct Reference}
+\hypertarget{struct_eng_1_1_base_1_1_reserved}{}\label{struct_eng_1_1_base_1_1_reserved}\index{Eng::Base::Reserved@{Eng::Base::Reserved}}
+
+
+\doxylink{class_eng_1_1_base}{Base} class reserved structure (using PIMPL/\+Bridge design pattern \href{https://en.wikipedia.org/wiki/Opaque_pointer}{\texttt{https\+://en.\+wikipedia.\+org/wiki/\+Opaque\+\_\+pointer}}).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved_a23a63ad2e2bb27c78351c21dd08e6ae1}{Reserved}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved_a6494f18fd9a93527e4abaa11f2f9a7d3}{show\+Frames}} = false
+\begin{DoxyCompactList}\small\item\em show frames per second \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved_afb391ca2a7325c2a40b866e8a3dee92b}{frame\+Count}}
+\begin{DoxyCompactList}\small\item\em frame counter \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved_a589412fb0040df018e09c1167f128e9c}{last\+Time}}
+\begin{DoxyCompactList}\small\item\em last time fps was calculated \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved_adef1c2e4b4ab1181b723d02bc400257d}{fps}}
+\begin{DoxyCompactList}\small\item\em frames per second \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved_a0c566c4c75e7ee7d668436f942dc9ec8}{init\+Flag}}
+\begin{DoxyCompactList}\small\item\em initialization flag \end{DoxyCompactList}\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved_a699d123c11f57a21592ed7b3721837ee}{display\+Callback}} )()
+\begin{DoxyCompactList}\small\item\em display callback from client \end{DoxyCompactList}\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved_a6f011d4a4f79ac902cdb1ec154845852}{keyboard\+Callback}} )(int key)
+\begin{DoxyCompactList}\small\item\em keyboard callback from client \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{class_eng_1_1_camera}{Eng\+::\+Camera}} \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved_ac1b6b2ea5b4a19f370b2a1b38f13099f}{camera\+Pool}}
+\begin{DoxyCompactList}\small\item\em vector containing all cameras \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved_ad8bdf83e71e879813d03a76a2840cb56}{active\+Camera\+Index}}
+\begin{DoxyCompactList}\small\item\em index to identify the current active camera in the camera\+Pool \end{DoxyCompactList}\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{class_eng_1_1_list}{Eng\+::\+List}} $>$ \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved_af4e5214f672b894d8ef4255dd9a55b36}{scene\+List}}
+\begin{DoxyCompactList}\small\item\em list of all Nodes present in the scene \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved_aef1846453ea802352d66db3f061115c3}{root}}
+\begin{DoxyCompactList}\small\item\em pointer to the root to start render from there \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{class_eng_1_1_base}{Base} class reserved structure (using PIMPL/\+Bridge design pattern \href{https://en.wikipedia.org/wiki/Opaque_pointer}{\texttt{https\+://en.\+wikipedia.\+org/wiki/\+Opaque\+\_\+pointer}}). 
+
+\label{doc-constructors}
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_a23a63ad2e2bb27c78351c21dd08e6ae1}\index{Eng::Base::Reserved@{Eng::Base::Reserved}!Reserved@{Reserved}}
+\index{Reserved@{Reserved}!Eng::Base::Reserved@{Eng::Base::Reserved}}
+\doxysubsubsection{\texorpdfstring{Reserved()}{Reserved()}}
+{\footnotesize\ttfamily \label{struct_eng_1_1_base_1_1_reserved_a23a63ad2e2bb27c78351c21dd08e6ae1} 
+Eng\+::\+Base\+::\+Reserved\+::\+Reserved (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Constructor. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_ad8bdf83e71e879813d03a76a2840cb56}\index{Eng::Base::Reserved@{Eng::Base::Reserved}!activeCameraIndex@{activeCameraIndex}}
+\index{activeCameraIndex@{activeCameraIndex}!Eng::Base::Reserved@{Eng::Base::Reserved}}
+\doxysubsubsection{\texorpdfstring{activeCameraIndex}{activeCameraIndex}}
+{\footnotesize\ttfamily \label{struct_eng_1_1_base_1_1_reserved_ad8bdf83e71e879813d03a76a2840cb56} 
+size\+\_\+t Eng\+::\+Base\+::\+Reserved\+::active\+Camera\+Index}
+
+
+
+index to identify the current active camera in the camera\+Pool 
+
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_ac1b6b2ea5b4a19f370b2a1b38f13099f}\index{Eng::Base::Reserved@{Eng::Base::Reserved}!cameraPool@{cameraPool}}
+\index{cameraPool@{cameraPool}!Eng::Base::Reserved@{Eng::Base::Reserved}}
+\doxysubsubsection{\texorpdfstring{cameraPool}{cameraPool}}
+{\footnotesize\ttfamily \label{struct_eng_1_1_base_1_1_reserved_ac1b6b2ea5b4a19f370b2a1b38f13099f} 
+std\+::vector$<$\mbox{\hyperlink{class_eng_1_1_camera}{Eng\+::\+Camera}}\texorpdfstring{$\ast$}{*}$>$ Eng\+::\+Base\+::\+Reserved\+::camera\+Pool}
+
+
+
+vector containing all cameras 
+
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_a699d123c11f57a21592ed7b3721837ee}\index{Eng::Base::Reserved@{Eng::Base::Reserved}!displayCallback@{displayCallback}}
+\index{displayCallback@{displayCallback}!Eng::Base::Reserved@{Eng::Base::Reserved}}
+\doxysubsubsection{\texorpdfstring{displayCallback}{displayCallback}}
+{\footnotesize\ttfamily \label{struct_eng_1_1_base_1_1_reserved_a699d123c11f57a21592ed7b3721837ee} 
+void(\texorpdfstring{$\ast$}{*} Eng\+::\+Base\+::\+Reserved\+::display\+Callback) ()}
+
+
+
+display callback from client 
+
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_adef1c2e4b4ab1181b723d02bc400257d}\index{Eng::Base::Reserved@{Eng::Base::Reserved}!fps@{fps}}
+\index{fps@{fps}!Eng::Base::Reserved@{Eng::Base::Reserved}}
+\doxysubsubsection{\texorpdfstring{fps}{fps}}
+{\footnotesize\ttfamily \label{struct_eng_1_1_base_1_1_reserved_adef1c2e4b4ab1181b723d02bc400257d} 
+float Eng\+::\+Base\+::\+Reserved\+::fps}
+
+
+
+frames per second 
+
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_afb391ca2a7325c2a40b866e8a3dee92b}\index{Eng::Base::Reserved@{Eng::Base::Reserved}!frameCount@{frameCount}}
+\index{frameCount@{frameCount}!Eng::Base::Reserved@{Eng::Base::Reserved}}
+\doxysubsubsection{\texorpdfstring{frameCount}{frameCount}}
+{\footnotesize\ttfamily \label{struct_eng_1_1_base_1_1_reserved_afb391ca2a7325c2a40b866e8a3dee92b} 
+int Eng\+::\+Base\+::\+Reserved\+::frame\+Count}
+
+
+
+frame counter 
+
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_a0c566c4c75e7ee7d668436f942dc9ec8}\index{Eng::Base::Reserved@{Eng::Base::Reserved}!initFlag@{initFlag}}
+\index{initFlag@{initFlag}!Eng::Base::Reserved@{Eng::Base::Reserved}}
+\doxysubsubsection{\texorpdfstring{initFlag}{initFlag}}
+{\footnotesize\ttfamily \label{struct_eng_1_1_base_1_1_reserved_a0c566c4c75e7ee7d668436f942dc9ec8} 
+bool Eng\+::\+Base\+::\+Reserved\+::init\+Flag}
+
+
+
+initialization flag 
+
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_a6f011d4a4f79ac902cdb1ec154845852}\index{Eng::Base::Reserved@{Eng::Base::Reserved}!keyboardCallback@{keyboardCallback}}
+\index{keyboardCallback@{keyboardCallback}!Eng::Base::Reserved@{Eng::Base::Reserved}}
+\doxysubsubsection{\texorpdfstring{keyboardCallback}{keyboardCallback}}
+{\footnotesize\ttfamily \label{struct_eng_1_1_base_1_1_reserved_a6f011d4a4f79ac902cdb1ec154845852} 
+void(\texorpdfstring{$\ast$}{*} Eng\+::\+Base\+::\+Reserved\+::keyboard\+Callback) (int key)}
+
+
+
+keyboard callback from client 
+
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_a589412fb0040df018e09c1167f128e9c}\index{Eng::Base::Reserved@{Eng::Base::Reserved}!lastTime@{lastTime}}
+\index{lastTime@{lastTime}!Eng::Base::Reserved@{Eng::Base::Reserved}}
+\doxysubsubsection{\texorpdfstring{lastTime}{lastTime}}
+{\footnotesize\ttfamily \label{struct_eng_1_1_base_1_1_reserved_a589412fb0040df018e09c1167f128e9c} 
+int Eng\+::\+Base\+::\+Reserved\+::last\+Time}
+
+
+
+last time fps was calculated 
+
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_aef1846453ea802352d66db3f061115c3}\index{Eng::Base::Reserved@{Eng::Base::Reserved}!root@{root}}
+\index{root@{root}!Eng::Base::Reserved@{Eng::Base::Reserved}}
+\doxysubsubsection{\texorpdfstring{root}{root}}
+{\footnotesize\ttfamily \label{struct_eng_1_1_base_1_1_reserved_aef1846453ea802352d66db3f061115c3} 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}\texorpdfstring{$\ast$}{*} Eng\+::\+Base\+::\+Reserved\+::root}
+
+
+
+pointer to the root to start render from there 
+
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_af4e5214f672b894d8ef4255dd9a55b36}\index{Eng::Base::Reserved@{Eng::Base::Reserved}!sceneList@{sceneList}}
+\index{sceneList@{sceneList}!Eng::Base::Reserved@{Eng::Base::Reserved}}
+\doxysubsubsection{\texorpdfstring{sceneList}{sceneList}}
+{\footnotesize\ttfamily \label{struct_eng_1_1_base_1_1_reserved_af4e5214f672b894d8ef4255dd9a55b36} 
+std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{class_eng_1_1_list}{Eng\+::\+List}}$>$ Eng\+::\+Base\+::\+Reserved\+::scene\+List}
+
+
+
+list of all Nodes present in the scene 
+
+\Hypertarget{struct_eng_1_1_base_1_1_reserved_a6494f18fd9a93527e4abaa11f2f9a7d3}\index{Eng::Base::Reserved@{Eng::Base::Reserved}!showFrames@{showFrames}}
+\index{showFrames@{showFrames}!Eng::Base::Reserved@{Eng::Base::Reserved}}
+\doxysubsubsection{\texorpdfstring{showFrames}{showFrames}}
+{\footnotesize\ttfamily \label{struct_eng_1_1_base_1_1_reserved_a6494f18fd9a93527e4abaa11f2f9a7d3} 
+bool Eng\+::\+Base\+::\+Reserved\+::show\+Frames = false}
+
+
+
+show frames per second 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{engine_8cpp}{engine.\+cpp}}\end{DoxyCompactItemize}

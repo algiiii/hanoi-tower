@@ -24,8 +24,8 @@
 //da valutare se lasciare qua
 int windowId;
 
-glm::mat4 perspective;
-glm::mat4 ortho;
+glmL::mat4 perspective;
+glmL::mat4 ortho;
 
 //global variable for client callback
 static Eng::InputCallback clientCallback = nullptr;
@@ -44,31 +44,34 @@ void renderText(float x, float y, const std::string& text);
  */
 struct Eng::Base::Reserved
 {
-    // FPS Variables
+    /** @brief show frames per second */
     bool showFrames = false;
+    /** @brief frame counter */
     int frameCount;
+    /** @brief last time fps was calculated */
     int lastTime;
+    /** @brief frames per second */
     float fps;
 
-    // flags
+    /** @brief initialization flag */
     bool initFlag;
 
-    // display cb from client
+    /** @brief display callback from client */
     void (*displayCallback)();
 
-    // keyboard cb from client
+    /** @brief keyboard callback from client */
     void (*keyboardCallback)(int key);
 
-    // vector containing all cameras
+    /** @brief vector containing all cameras */
     std::vector<Eng::Camera*> cameraPool;
 
-    // index to identify the current active camera in the cameraPool
+    /** @brief index to identify the current active camera in the cameraPool */
     size_t activeCameraIndex;
 
-    // list of all Nodes present in the scene
+    /** @brief list of all Nodes present in the scene */
     std::unique_ptr<Eng::List> sceneList;
 
-    // pointer to the root to start render from there
+    /** @brief pointer to the root to start render from there */
     Eng::Node* root;
 
     /**
@@ -97,7 +100,7 @@ struct Eng::Base::Reserved
 /**
  * Constructor.
  */
-Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
+Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>()) 
 {
 #ifdef _DEBUG
     std::cout << "[+] " << std::source_location::current().function_name() << " invoked" << std::endl;
@@ -486,7 +489,7 @@ void Eng::Base::renderText(float x, float y, const std::string& text)
 
     glEnable(GL_TEXTURE_2D);
     glEnable(GL_LIGHTING);
-    glEnable(GL_DEPTH_TEST);
+    glEnable(G_DEPTH_TEST);
 }
 
 void Eng::Base::setSceneRoot(Eng::Node* root)
@@ -546,29 +549,35 @@ void Eng::Base::rotateNode(Eng::Node* node, float degrees, glm::vec3 direction)
     node->setMatrix(currentMatrix);
 }
 
+/**
+ * @brief Renders shadows on a ground plane.
+ * @param viewMatrix The view matrix of the camera.
+ * @param groundNode The mesh of the ground.
+ * @param offset The offset to apply to the shadow plane to avoid Z-fighting.
+ */
 void Eng::Base::engRenderShadows(const glm::mat4& viewMatrix, Eng::Mesh* groundNode, float offset)
 {
     if (!reserved->sceneList || groundNode == nullptr) return;
 
-    // 1. Calcoliamo l'altezza del piano su cui proiettare (es. il tavolo o il pavimento)
+    // 1. Calculate the height of the plane on which to project (e.g., the table or the floor)
     float groundY = groundNode->getWorldCoordinates()[3].y;
 
-    // 2. Alziamo leggermente il piano di rendering dell'ombra per evitare Z-fighting col pavimento
+    // 2. Slightly raise the shadow rendering plane to avoid Z-fighting with the floor
     float shadowPlaneY = groundY + offset;
 
-    // 3. Matrice di appiattimento (Schiaccia tutto a Y=0 e sposta all'altezza shadowPlaneY)
+    // 3. Flattening matrix (Crushes everything to Y=0 and moves to the shadowPlaneY height)
     glm::mat4 shadowMatrix = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, shadowPlaneY, 0.0f))
         * glm::scale(glm::mat4(1.0f), glm::vec3(1.0f, 0.0f, 1.0f));
 
-    // 4. Attiviamo la modalità ombra (Mesh nera)
+    // 4. Activate shadow mode (black mesh)
     Eng::Mesh::shadowRenderMode = true;
 
-    // 5. CHIAMATA FILTRATA:
-    //    Passiamo la matrice combinata (Vista * Ombra)
-    //    E passiamo 'groundY' come livello di taglio: disegnerà solo oggetti con Y > groundY
+    // 5. FILTERED CALL:
+    //    We pass the combined matrix (View * Shadow)
+    //    And we pass 'groundY' as the clipping level: it will only draw objects with Y > groundY
     reserved->sceneList->renderShadows(viewMatrix * shadowMatrix, groundY);
 
-    // 6. Ripristino
+    // 6. Restore
     Eng::Mesh::shadowRenderMode = false;
     glEnable(GL_LIGHTING);
     glEnable(GL_TEXTURE_2D);

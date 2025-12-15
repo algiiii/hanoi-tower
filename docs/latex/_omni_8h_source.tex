@@ -1,0 +1,20 @@
+\doxysection{Omni.\+h}
+\hypertarget{_omni_8h_source}{}\label{_omni_8h_source}\mbox{\hyperlink{_omni_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ OMNI\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ OMNI\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \ \ \ \ \textcolor{keyword}{class\ \ }\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \mbox{\hyperlink{class_omni_a1f6a5bccf6d66537b3ddd603ce7c8b8c}{Omni}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_eng_1_1_light}{Eng::Light}}\ \{}
+\DoxyCodeLine{00006\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00007\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_omni_a1f6a5bccf6d66537b3ddd603ce7c8b8c}{Omni}}(std::string\ name,\ \mbox{\hyperlink{class_eng_1_1_node_ad3af0476ffac47691d6b116b5809157f}{Node}}*\ parent,\ glm::mat4\ matrix,\ glm::vec4\ ambient,\ glm::vec4\ diffuse,\ glm::vec4\ specular);}
+\DoxyCodeLine{00008\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_omni_a494f413cfce4d6198103b85f01e1308f}{\string~Omni}}();}
+\DoxyCodeLine{00009\ \ \ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_omni_a607333c7160bbc93edbae55e077fcfe5}{render}}(\textcolor{keyword}{const}\ glm::mat4\ \&worldMatrix)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ cutoff\ =\ 180.0f;\ \textcolor{comment}{//hardcoded\ as\ it\ should}}
+\DoxyCodeLine{00013\ \ \ \ \ \};}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

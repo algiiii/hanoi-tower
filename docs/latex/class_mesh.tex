@@ -1,0 +1,163 @@
+\doxysection{Mesh Class Reference}
+\hypertarget{class_mesh}{}\label{class_mesh}\index{Mesh@{Mesh}}
+
+
+{\ttfamily \#include $<$Mesh.\+h$>$}
+
+Inheritance diagram for Mesh\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_mesh}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_mesh_1_1_vertex}{Vertex}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_mesh_a80abcdc19fce61f0af7fc4b7588ec2be}{Mesh}} (std\+::string name, \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}parent, glm\+::mat4 matrix)
+\item 
+void \mbox{\hyperlink{class_mesh_a86910aa046073ba05acf52302091a45a}{render}} (const glm\+::mat4 \&world\+Matrix) const override
+\item 
+\mbox{\hyperlink{class_mesh_a3654f011325ece82e0dffe148cef6e63}{\texorpdfstring{$\sim$}{\string~}\+Mesh}} ()=default
+\item 
+void \mbox{\hyperlink{class_mesh_ad6799b45ba77c28e4770e54909f09274}{set\+Vertices}} (std\+::vector$<$ \mbox{\hyperlink{struct_mesh_1_1_vertex}{Vertex}} $>$ vertices)
+\item 
+void \mbox{\hyperlink{class_mesh_a6cce6f47847606434e28c946ecf45264}{set\+Material}} (\mbox{\hyperlink{class_eng_1_1_material}{Eng\+::\+Material}} \texorpdfstring{$\ast$}{*}material)
+\item 
+\mbox{\hyperlink{class_eng_1_1_material}{Eng\+::\+Material}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_mesh_aa2b2c79ee4f1db04f0b97844eec1038f}{get\+Material}} ()
+\item 
+float \mbox{\hyperlink{class_mesh_ad7137f96f0b1ab1fa38d7da08cfb0fd2}{get\+Maximum\+Height}} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_node_ad3af0476ffac47691d6b116b5809157f}{Node}} (std\+::string name, \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}parent, glm\+::mat4 matrix)
+\begin{DoxyCompactList}\small\item\em Constructs a new \doxylink{class_eng_1_1_node}{Node} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_af16d18f3e47bc4be903d0c43c070d534}{set\+Matrix}} (glm\+::mat4 new\+Matrix)
+\begin{DoxyCompactList}\small\item\em Sets the transformation matrix of the node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_eng_1_1_node_aa0840c3cb5c7159be6d992adecd2097c}{\texorpdfstring{$\sim$}{\string~}\+Node}} ()
+\begin{DoxyCompactList}\small\item\em Destroys the \doxylink{class_eng_1_1_node}{Node} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_af6ac78f1da4dbeae095cc8067dc7a5e0}{get\+Parent}} ()
+\begin{DoxyCompactList}\small\item\em Gets the parent node of the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a7e23fcd1d980e25960c4cc049ad80258}{set\+Parent}} (\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}new\+Parent)
+\begin{DoxyCompactList}\small\item\em Sets the parent node of the node. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{class_eng_1_1_node_a1b91660f1428e7b785c9d55a9f0997de}{get\+Children}} ()
+\begin{DoxyCompactList}\small\item\em Gets the children of the node. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{class_eng_1_1_node_ab46a95c35061662de2123dded3d08776}{get\+Children\+Size}} ()
+\begin{DoxyCompactList}\small\item\em Gets the number of children of the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a4705dca2698859370c18aca65db2a2ce}{add\+Child}} (\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}new\+Child)
+\begin{DoxyCompactList}\small\item\em Adds a child to the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_adf7d059e63dddb29facda3851b3d9ede}{remove\+Child\+By\+Index}} (unsigned int index)
+\begin{DoxyCompactList}\small\item\em Removes a child from the node by its index. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a4661e133b6ff709bd54a283b3a553098}{remove\+Child\+By\+Id}} (unsigned int id)
+\begin{DoxyCompactList}\small\item\em Removes a child from the node by its id. \end{DoxyCompactList}\item 
+glm\+::mat4 \mbox{\hyperlink{class_eng_1_1_node_a0aca4b177a750388885f7822292b023e}{get\+World\+Coordinates}} () const
+\begin{DoxyCompactList}\small\item\em Gets the world coordinates of the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a40c713fc0f8553b60535adbac2a21994}{set\+World\+Coordinates}} (glm\+::mat4 world\+Coords\+Matrix)
+\begin{DoxyCompactList}\small\item\em Sets the world coordinates of the node. \end{DoxyCompactList}\item 
+glm\+::mat4 \mbox{\hyperlink{class_eng_1_1_node_a114b338b42c09c85698b4642f1c81215}{get\+Matrix}} ()
+\begin{DoxyCompactList}\small\item\em Gets the transformation matrix of the node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_a19c962f6195aca620f99438dfd0d5c67}{get\+Node\+By\+Name}} (std\+::string name)
+\begin{DoxyCompactList}\small\item\em Gets a node by its name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_a54c84a7b9bfcd2d9cd5a53a069b8c2fa}{get\+Child\+By\+Index}} (unsigned int index)
+\begin{DoxyCompactList}\small\item\em Gets a child of the node by its index. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_a6dfce9f0985cd42d11771b5c336f3a5c}{get\+Child\+By\+Id}} (unsigned int id)
+\begin{DoxyCompactList}\small\item\em Gets a child of the node by its id. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_adbc41d787de96fd315c33c6ab09ca417}{render}} (const glm\+::mat4 \&world\+Matrix) const override
+\begin{DoxyCompactList}\small\item\em Renders the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_ac0f06952f4a73f2c24c0e0f668a88098}{render\+Shadow}} (const glm\+::mat4 \&world\+Matrix) const
+\begin{DoxyCompactList}\small\item\em Renders the shadow of the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_object_ae07c6d39eff0d3b7678ea6633303e05e}{Object}} (std\+::string name)
+\item 
+unsigned int \mbox{\hyperlink{class_eng_1_1_object_ace6903473ab7ca31cd6817a0d7b2aa2e}{get\+Id}} () const
+\item 
+std\+::string \mbox{\hyperlink{class_eng_1_1_object_acb9b466607cb80beaaa30ece2f7f570a}{get\+Name}} () const
+\item 
+void \mbox{\hyperlink{class_eng_1_1_object_a741baf738c82a3f9186d7ff1374c3763}{set\+Name}} (std\+::string new\+Name)
+\item 
+virtual \mbox{\hyperlink{class_eng_1_1_object_a0e68a379f620491d70729d948ea01b0e}{\texorpdfstring{$\sim$}{\string~}\+Object}} ()=default
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static bool \mbox{\hyperlink{class_mesh_a92777cceb92ea4f8d1b58ea9ca6b2c86}{shadow\+Render\+Mode}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_mesh_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_mesh_a80abcdc19fce61f0af7fc4b7588ec2be}\index{Mesh@{Mesh}!Mesh@{Mesh}}
+\index{Mesh@{Mesh}!Mesh@{Mesh}}
+\doxysubsubsection{\texorpdfstring{Mesh()}{Mesh()}}
+{\footnotesize\ttfamily \label{class_mesh_a80abcdc19fce61f0af7fc4b7588ec2be} 
+Mesh\+::\+Mesh (\begin{DoxyParamCaption}\item[{std\+::string}]{name}{, }\item[{\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}}]{parent}{, }\item[{glm\+::mat4}]{matrix}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_mesh_a3654f011325ece82e0dffe148cef6e63}\index{Mesh@{Mesh}!````~Mesh@{\texorpdfstring{$\sim$}{\string~}Mesh}}
+\index{````~Mesh@{\texorpdfstring{$\sim$}{\string~}Mesh}!Mesh@{Mesh}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Mesh()}{\string~Mesh()}}
+{\footnotesize\ttfamily \label{class_mesh_a3654f011325ece82e0dffe148cef6e63} 
+Mesh\+::\texorpdfstring{$\sim$}{\string~}\+Mesh (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_mesh_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_mesh_aa2b2c79ee4f1db04f0b97844eec1038f}\index{Mesh@{Mesh}!getMaterial@{getMaterial}}
+\index{getMaterial@{getMaterial}!Mesh@{Mesh}}
+\doxysubsubsection{\texorpdfstring{getMaterial()}{getMaterial()}}
+{\footnotesize\ttfamily \label{class_mesh_aa2b2c79ee4f1db04f0b97844eec1038f} 
+\mbox{\hyperlink{class_eng_1_1_material}{Eng\+::\+Material}} \texorpdfstring{$\ast$}{*} Mesh\+::get\+Material (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_mesh_ad7137f96f0b1ab1fa38d7da08cfb0fd2}\index{Mesh@{Mesh}!getMaximumHeight@{getMaximumHeight}}
+\index{getMaximumHeight@{getMaximumHeight}!Mesh@{Mesh}}
+\doxysubsubsection{\texorpdfstring{getMaximumHeight()}{getMaximumHeight()}}
+{\footnotesize\ttfamily \label{class_mesh_ad7137f96f0b1ab1fa38d7da08cfb0fd2} 
+float Mesh\+::get\+Maximum\+Height (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_mesh_a86910aa046073ba05acf52302091a45a}\index{Mesh@{Mesh}!render@{render}}
+\index{render@{render}!Mesh@{Mesh}}
+\doxysubsubsection{\texorpdfstring{render()}{render()}}
+{\footnotesize\ttfamily \label{class_mesh_a86910aa046073ba05acf52302091a45a} 
+void Mesh\+::render (\begin{DoxyParamCaption}\item[{const glm\+::mat4 \&}]{world\+Matrix}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_eng_1_1_object_ae94476473d2688268fb389b0e1f61404}{Eng\+::\+Object}}.
+
+\Hypertarget{class_mesh_a6cce6f47847606434e28c946ecf45264}\index{Mesh@{Mesh}!setMaterial@{setMaterial}}
+\index{setMaterial@{setMaterial}!Mesh@{Mesh}}
+\doxysubsubsection{\texorpdfstring{setMaterial()}{setMaterial()}}
+{\footnotesize\ttfamily \label{class_mesh_a6cce6f47847606434e28c946ecf45264} 
+void Mesh\+::set\+Material (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_eng_1_1_material}{Eng\+::\+Material}} \texorpdfstring{$\ast$}{*}}]{material}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_mesh_ad6799b45ba77c28e4770e54909f09274}\index{Mesh@{Mesh}!setVertices@{setVertices}}
+\index{setVertices@{setVertices}!Mesh@{Mesh}}
+\doxysubsubsection{\texorpdfstring{setVertices()}{setVertices()}}
+{\footnotesize\ttfamily \label{class_mesh_ad6799b45ba77c28e4770e54909f09274} 
+void Mesh\+::set\+Vertices (\begin{DoxyParamCaption}\item[{std\+::vector$<$ \mbox{\hyperlink{struct_mesh_1_1_vertex}{Vertex}} $>$}]{vertices}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_mesh_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_mesh_a92777cceb92ea4f8d1b58ea9ca6b2c86}\index{Mesh@{Mesh}!shadowRenderMode@{shadowRenderMode}}
+\index{shadowRenderMode@{shadowRenderMode}!Mesh@{Mesh}}
+\doxysubsubsection{\texorpdfstring{shadowRenderMode}{shadowRenderMode}}
+{\footnotesize\ttfamily \label{class_mesh_a92777cceb92ea4f8d1b58ea9ca6b2c86} 
+bool Mesh\+::shadow\+Render\+Mode\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_mesh_8h}{Mesh.\+h}}\end{DoxyCompactItemize}

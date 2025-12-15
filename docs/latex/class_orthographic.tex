@@ -1,0 +1,175 @@
+\doxysection{Orthographic Class Reference}
+\hypertarget{class_orthographic}{}\label{class_orthographic}\index{Orthographic@{Orthographic}}
+
+
+{\ttfamily \#include $<$Orthographic.\+h$>$}
+
+Inheritance diagram for Orthographic\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=4.000000cm]{class_orthographic}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_orthographic_a9f366479a327c60bd8e2f407ad1999aa}{Orthographic}} (std\+::string name, \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}parent, glm\+::mat4 matrix, float \mbox{\hyperlink{class_eng_1_1_camera_adbd3eb8bffadbba50f2a2ac49970b320}{near\+Plane}}, float \mbox{\hyperlink{class_eng_1_1_camera_a397d4bb596607ffefbca94a8655ac5f9}{far\+Plane}}, float \mbox{\hyperlink{class_eng_1_1_camera_a87252c4f7fa0a2a41a1d0be640329d1f}{width}}, float \mbox{\hyperlink{class_eng_1_1_camera_a0046a653f4a1ec99375c15c66fbd215c}{height}}, float \mbox{\hyperlink{class_eng_1_1_camera_aa1db6ad94e824a2ad3cb1905fd5bf514}{fov}})
+\item 
+glm\+::mat4 \mbox{\hyperlink{class_orthographic_adcb44395cecc731b522b8e7a9289cf5f}{get\+Projection\+Matrix}} () const override
+\begin{DoxyCompactList}\small\item\em Gets the projection matrix of the camera. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_orthographic_a14918d7f71cd211a1eb67beb4c800c1e}{render}} (const glm\+::mat4 \&world\+Matrix) const override
+\begin{DoxyCompactList}\small\item\em Renders the camera. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_orthographic_a33babfe43406bd99f0cf325f47c2a1ca}{apply}} () const override
+\begin{DoxyCompactList}\small\item\em Applies the camera\textquotesingle{}s projection matrix. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_camera}{Eng\+::\+Camera}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_camera_afa5965ebaa74f40834db6641a7315c0c}{Camera}} (std\+::string name, \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}parent, glm\+::mat4 matrix, float \mbox{\hyperlink{class_eng_1_1_camera_adbd3eb8bffadbba50f2a2ac49970b320}{near\+Plane}}, float \mbox{\hyperlink{class_eng_1_1_camera_a397d4bb596607ffefbca94a8655ac5f9}{far\+Plane}}, float \mbox{\hyperlink{class_eng_1_1_camera_a87252c4f7fa0a2a41a1d0be640329d1f}{width}}, float \mbox{\hyperlink{class_eng_1_1_camera_a0046a653f4a1ec99375c15c66fbd215c}{height}}, float \mbox{\hyperlink{class_eng_1_1_camera_aa1db6ad94e824a2ad3cb1905fd5bf514}{fov}})
+\begin{DoxyCompactList}\small\item\em Constructs a new \doxylink{class_eng_1_1_camera}{Camera} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_camera_a733fb6fc530d03f207fd34c4006a310e}{set\+Near\+Plane}} (float new\+Near\+Plane)
+\begin{DoxyCompactList}\small\item\em Sets the distance to the near clipping plane. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_camera_a3c35a632a9f8d81889ef0513ac8eba35}{set\+Far\+Plane}} (float new\+Far\+Plane)
+\begin{DoxyCompactList}\small\item\em Sets the distance to the far clipping plane. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_camera_afe8e563793ce49bc18245c0497c1156d}{set\+Width}} (float new\+Width)
+\begin{DoxyCompactList}\small\item\em Sets the width of the camera\textquotesingle{}s view. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_camera_a6588c636c49e69d86bef70e5cc4c5f77}{set\+Height}} (float new\+Height)
+\begin{DoxyCompactList}\small\item\em Sets the height of the camera\textquotesingle{}s view. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_camera_aa626c27241aa2749821bb4ac3dca483a}{set\+Fov}} (float new\+Fov)
+\begin{DoxyCompactList}\small\item\em Sets the field of view of the camera. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{class_eng_1_1_camera_a4b09ae37ffd7b6722026bd1651c87596}{\texorpdfstring{$\sim$}{\string~}\+Camera}} ()=default
+\begin{DoxyCompactList}\small\item\em Destroys the \doxylink{class_eng_1_1_camera}{Camera} object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_node_ad3af0476ffac47691d6b116b5809157f}{Node}} (std\+::string name, \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}parent, glm\+::mat4 matrix)
+\begin{DoxyCompactList}\small\item\em Constructs a new \doxylink{class_eng_1_1_node}{Node} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_af16d18f3e47bc4be903d0c43c070d534}{set\+Matrix}} (glm\+::mat4 new\+Matrix)
+\begin{DoxyCompactList}\small\item\em Sets the transformation matrix of the node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_eng_1_1_node_aa0840c3cb5c7159be6d992adecd2097c}{\texorpdfstring{$\sim$}{\string~}\+Node}} ()
+\begin{DoxyCompactList}\small\item\em Destroys the \doxylink{class_eng_1_1_node}{Node} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_af6ac78f1da4dbeae095cc8067dc7a5e0}{get\+Parent}} ()
+\begin{DoxyCompactList}\small\item\em Gets the parent node of the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a7e23fcd1d980e25960c4cc049ad80258}{set\+Parent}} (\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}new\+Parent)
+\begin{DoxyCompactList}\small\item\em Sets the parent node of the node. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{class_eng_1_1_node_a1b91660f1428e7b785c9d55a9f0997de}{get\+Children}} ()
+\begin{DoxyCompactList}\small\item\em Gets the children of the node. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{class_eng_1_1_node_ab46a95c35061662de2123dded3d08776}{get\+Children\+Size}} ()
+\begin{DoxyCompactList}\small\item\em Gets the number of children of the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a4705dca2698859370c18aca65db2a2ce}{add\+Child}} (\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}new\+Child)
+\begin{DoxyCompactList}\small\item\em Adds a child to the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_adf7d059e63dddb29facda3851b3d9ede}{remove\+Child\+By\+Index}} (unsigned int index)
+\begin{DoxyCompactList}\small\item\em Removes a child from the node by its index. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a4661e133b6ff709bd54a283b3a553098}{remove\+Child\+By\+Id}} (unsigned int id)
+\begin{DoxyCompactList}\small\item\em Removes a child from the node by its id. \end{DoxyCompactList}\item 
+glm\+::mat4 \mbox{\hyperlink{class_eng_1_1_node_a0aca4b177a750388885f7822292b023e}{get\+World\+Coordinates}} () const
+\begin{DoxyCompactList}\small\item\em Gets the world coordinates of the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a40c713fc0f8553b60535adbac2a21994}{set\+World\+Coordinates}} (glm\+::mat4 world\+Coords\+Matrix)
+\begin{DoxyCompactList}\small\item\em Sets the world coordinates of the node. \end{DoxyCompactList}\item 
+glm\+::mat4 \mbox{\hyperlink{class_eng_1_1_node_a114b338b42c09c85698b4642f1c81215}{get\+Matrix}} ()
+\begin{DoxyCompactList}\small\item\em Gets the transformation matrix of the node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_a19c962f6195aca620f99438dfd0d5c67}{get\+Node\+By\+Name}} (std\+::string name)
+\begin{DoxyCompactList}\small\item\em Gets a node by its name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_a54c84a7b9bfcd2d9cd5a53a069b8c2fa}{get\+Child\+By\+Index}} (unsigned int index)
+\begin{DoxyCompactList}\small\item\em Gets a child of the node by its index. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_a6dfce9f0985cd42d11771b5c336f3a5c}{get\+Child\+By\+Id}} (unsigned int id)
+\begin{DoxyCompactList}\small\item\em Gets a child of the node by its id. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_ac0f06952f4a73f2c24c0e0f668a88098}{render\+Shadow}} (const glm\+::mat4 \&world\+Matrix) const
+\begin{DoxyCompactList}\small\item\em Renders the shadow of the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_object_ae07c6d39eff0d3b7678ea6633303e05e}{Object}} (std\+::string name)
+\item 
+unsigned int \mbox{\hyperlink{class_eng_1_1_object_ace6903473ab7ca31cd6817a0d7b2aa2e}{get\+Id}} () const
+\item 
+std\+::string \mbox{\hyperlink{class_eng_1_1_object_acb9b466607cb80beaaa30ece2f7f570a}{get\+Name}} () const
+\item 
+void \mbox{\hyperlink{class_eng_1_1_object_a741baf738c82a3f9186d7ff1374c3763}{set\+Name}} (std\+::string new\+Name)
+\item 
+virtual \mbox{\hyperlink{class_eng_1_1_object_a0e68a379f620491d70729d948ea01b0e}{\texorpdfstring{$\sim$}{\string~}\+Object}} ()=default
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_eng_1_1_camera}{Eng\+::\+Camera}}}
+\begin{DoxyCompactItemize}
+\item 
+float \mbox{\hyperlink{class_eng_1_1_camera_adbd3eb8bffadbba50f2a2ac49970b320}{near\+Plane}}
+\begin{DoxyCompactList}\small\item\em The distance to the near clipping plane. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{class_eng_1_1_camera_a397d4bb596607ffefbca94a8655ac5f9}{far\+Plane}}
+\begin{DoxyCompactList}\small\item\em The distance to the far clipping plane. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{class_eng_1_1_camera_a87252c4f7fa0a2a41a1d0be640329d1f}{width}}
+\begin{DoxyCompactList}\small\item\em The width of the camera\textquotesingle{}s view. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{class_eng_1_1_camera_a0046a653f4a1ec99375c15c66fbd215c}{height}}
+\begin{DoxyCompactList}\small\item\em The height of the camera\textquotesingle{}s view. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{class_eng_1_1_camera_aa1db6ad94e824a2ad3cb1905fd5bf514}{fov}}
+\begin{DoxyCompactList}\small\item\em The field of view of the camera. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_orthographic_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_orthographic_a9f366479a327c60bd8e2f407ad1999aa}\index{Orthographic@{Orthographic}!Orthographic@{Orthographic}}
+\index{Orthographic@{Orthographic}!Orthographic@{Orthographic}}
+\doxysubsubsection{\texorpdfstring{Orthographic()}{Orthographic()}}
+{\footnotesize\ttfamily \label{class_orthographic_a9f366479a327c60bd8e2f407ad1999aa} 
+Orthographic\+::\+Orthographic (\begin{DoxyParamCaption}\item[{std\+::string}]{name}{, }\item[{\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}}]{parent}{, }\item[{glm\+::mat4}]{matrix}{, }\item[{float}]{near\+Plane}{, }\item[{float}]{far\+Plane}{, }\item[{float}]{width}{, }\item[{float}]{height}{, }\item[{float}]{fov}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_orthographic_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_orthographic_a33babfe43406bd99f0cf325f47c2a1ca}\index{Orthographic@{Orthographic}!apply@{apply}}
+\index{apply@{apply}!Orthographic@{Orthographic}}
+\doxysubsubsection{\texorpdfstring{apply()}{apply()}}
+{\footnotesize\ttfamily \label{class_orthographic_a33babfe43406bd99f0cf325f47c2a1ca} 
+void Orthographic\+::apply (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Applies the camera\textquotesingle{}s projection matrix. 
+
+
+
+Implements \mbox{\hyperlink{class_eng_1_1_camera_ad41146b59e08ce4452f7af2d786bc934}{Eng\+::\+Camera}}.
+
+\Hypertarget{class_orthographic_adcb44395cecc731b522b8e7a9289cf5f}\index{Orthographic@{Orthographic}!getProjectionMatrix@{getProjectionMatrix}}
+\index{getProjectionMatrix@{getProjectionMatrix}!Orthographic@{Orthographic}}
+\doxysubsubsection{\texorpdfstring{getProjectionMatrix()}{getProjectionMatrix()}}
+{\footnotesize\ttfamily \label{class_orthographic_adcb44395cecc731b522b8e7a9289cf5f} 
+glm\+::mat4 Orthographic\+::get\+Projection\+Matrix (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Gets the projection matrix of the camera. 
+
+\begin{DoxyReturn}{Returns}
+The projection matrix of the camera. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_eng_1_1_camera_a2f8198d1d6593cba86327be5b064141b}{Eng\+::\+Camera}}.
+
+\Hypertarget{class_orthographic_a14918d7f71cd211a1eb67beb4c800c1e}\index{Orthographic@{Orthographic}!render@{render}}
+\index{render@{render}!Orthographic@{Orthographic}}
+\doxysubsubsection{\texorpdfstring{render()}{render()}}
+{\footnotesize\ttfamily \label{class_orthographic_a14918d7f71cd211a1eb67beb4c800c1e} 
+void Orthographic\+::render (\begin{DoxyParamCaption}\item[{const glm\+::mat4 \&}]{world\+Matrix}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Renders the camera. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em world\+Matrix} & The world matrix to apply to the camera. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{class_eng_1_1_camera_a9577e81f913f9be64c77096518f08e14}{Eng\+::\+Camera}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_orthographic_8h}{Orthographic.\+h}}\end{DoxyCompactItemize}
