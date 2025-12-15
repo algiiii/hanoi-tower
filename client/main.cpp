@@ -439,6 +439,9 @@ void bababui()
     //TEXT AREA
     eng.renderLabel(Eng::Corners::TOP_RIGHT, "A->move left | D->move right", 5.0f);
     eng.renderLabel(Eng::Corners::TOP_RIGHT, "Z->undo move | R->redo move", 25.0f);
+    eng.renderLabel(Eng::Corners::TOP_RIGHT, "[arrows]->move camera view", 45.0f);
+    eng.renderLabel(Eng::Corners::TOP_RIGHT, "C->toggle camera mode", 65.0f);
+    eng.renderLabel(Eng::Corners::TOP_RIGHT, "R->reset", 85.0f);
 
     if (cameraMode == true) {
         //print in bottom right corner

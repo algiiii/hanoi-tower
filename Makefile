@@ -1,43 +1,86 @@
-MAKE = make
+CXX = g++
+AR = ar
+LD = g++
+WINDRES = windres
 
-all: build_engine build_client
+# Trova tutti i sorgenti
+SRCS = $(wildcard *.cpp)
 
-build_engine: 
-	$(MAKE) -C engine all
+OBJDIR_DEBUG = obj/Debug
+OBJ_DEBUG = $(SRCS:%.cpp=$(OBJDIR_DEBUG)/%.o)
 
-build_client: build_engine
-	$(MAKE) -C client all
+OBJDIR_RELEASE = obj/Release
+OBJ_RELEASE = $(SRCS:%.cpp=$(OBJDIR_RELEASE)/%.o)
 
-# --- CROSS COMPILATION WINDOWS ---
-cross_win:
-	# 1. Compila ENGINE (DLL)
-	# Qui usiamo LIBS_LINUX perché il Makefile dell'Engine (che ti ho dato) usa quella variabile
-	$(MAKE) -C engine all \
-		CXX=x86_64-w64-mingw32-g++ \
-		LD=x86_64-w64-mingw32-g++ \
-		INC="-I../dependencies -I../dependencies/freeglut/include -I../dependencies/freeimage/include" \
-		LIBS_LINUX="-static-libgcc -static-libstdc++ -L../dependencies/freeglut/lib/x64 -lfreeglut -lopengl32 -lglu32 -L../dependencies/freeimage/lib/x64 -lFreeImage" \
-		OUT_DEBUG="bin/Debug/engine.dll" \
-		OUT_RELEASE="bin/Release/engine.dll" \
-		EXTRA_FLAGS="-D_WINDOWS -DENGINE_EXPORTS"
+# Librerie di default (Linux), sovrascrivibili da riga di comando
+LIBS_LINUX = -lGL -lGLU -lglut
 
-	# 2. Compila CLIENT (EXE)
-	# ... (Questa sezione non ha bisogno di modifiche per l'errore FreeImage.h)
-	$(MAKE) -C client all \
-		CXX=x86_64-w64-mingw32-g++ \
-		LD=x86_64-w64-mingw32-g++ \
-		INC="-I../engine -I../dependencies -I../dependencies/freeglut/include" \
-		LIB="-static-libgcc -static-libstdc++ -L../engine/bin/Debug -lengine -L../dependencies/freeglut/lib/x64 -lfreeglut -lopengl32 -lglu32" \
-		OUT_DEBUG="bin/Debug/client.exe" \
-		OUT_RELEASE="bin/Release/client.exe"
+# Flag base
+INC = 
+# Aggiungiamo $(EXTRA_FLAGS) per permettere iniezioni esterne (es. -D_WINDOWS)
+CFLAGS = -Wall -std=c++20 -fPIC -m64 -fexceptions $(EXTRA_FLAGS)
+LDFLAGS = -m64
 
+# --- DEBUG ---
+INC_DEBUG = $(INC)
+CFLAGS_DEBUG = $(CFLAGS) -g -D_DEBUG
+LIBDIR_DEBUG = 
+LIB_DEBUG = $(LIBS_LINUX)
+LDFLAGS_DEBUG = $(LDFLAGS)
+# Se stiamo compilando una DLL Windows (rilevato dall'estensione), aggiungiamo flag per shared
+ifeq ($(findstring .dll,$(OUT_DEBUG)),.dll)
+	LDFLAGS_DEBUG += -shared -Wl,--out-implib,bin/Debug/libengine.a
+else
+	LDFLAGS_DEBUG += -shared
+endif
+OUT_DEBUG = bin/Debug/libengine.so
 
-clean: clean_engine clean_client
+# --- RELEASE ---
+INC_RELEASE = $(INC)
+CFLAGS_RELEASE = $(CFLAGS) -O2
+LIBDIR_RELEASE = 
+LIB_RELEASE = $(LIBS_LINUX)
+LDFLAGS_RELEASE = $(LDFLAGS) -s
+ifeq ($(findstring .dll,$(OUT_RELEASE)),.dll)
+	LDFLAGS_RELEASE += -shared -Wl,--out-implib,bin/Release/libengine.a
+else
+	LDFLAGS_RELEASE += -shared
+endif
+OUT_RELEASE = bin/Release/libengine.so
 
-clean_engine: 
-	$(MAKE) -C engine clean
+all: debug release
 
-clean_client: 
-	$(MAKE) -C client clean
+clean: clean_debug clean_release
 
-.PHONY: all build_engine build_client cross_win clean clean_engine clean_client
+# --- TARGETS ---
+before_debug: 
+	test -d bin/Debug || mkdir -p bin/Debug
+	test -d $(OBJDIR_DEBUG) || mkdir -p $(OBJDIR_DEBUG)
+
+debug: before_debug $(OBJ_DEBUG)
+	$(CXX) $(LIBDIR_DEBUG) $(OBJ_DEBUG) -o $(OUT_DEBUG) $(LDFLAGS_DEBUG) $(LIB_DEBUG)
+
+$(OBJDIR_DEBUG)/%.o: %.cpp
+	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c $< -o $@
+
+clean_debug: 
+	rm -f $(OBJ_DEBUG) $(OUT_DEBUG) bin/Debug/libengine.a
+	rm -rf bin/Debug
+	rm -rf $(OBJDIR_DEBUG)
+
+before_release: 
+	test -d bin/Release || mkdir -p bin/Release
+	test -d $(OBJDIR_RELEASE) || mkdir -p $(OBJDIR_RELEASE)
+
+release: before_release $(OBJ_RELEASE)
+	$(CXX) $(LIBDIR_RELEASE) $(OBJ_RELEASE) -o $(OUT_RELEASE) $(LDFLAGS_RELEASE) $(LIB_RELEASE)
+
+$(OBJDIR_RELEASE)/%.o: %.cpp
+	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c $< -o $@
+
+clean_release: 
+	rm -f $(OBJ_RELEASE) $(OUT_RELEASE) bin/Release/libengine.a
+	rm -rf bin/Release
+	rm -rf $(OBJDIR_RELEASE)
+
+.PHONY: before_debug clean_debug before_release clean_release

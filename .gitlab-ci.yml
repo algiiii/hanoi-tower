@@ -2,45 +2,51 @@ image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:ubuntu2404-cg
 
 stages: [build]
 
+variables:
+  DEBIAN_FRONTEND: noninteractive
+
+# --- BUILD LINUX ---
 build-linux-release:
   stage: build
   script:
-    - >
-      bash -lc '
-      set -eux;
-      export DEBIAN_FRONTEND=noninteractive;
-
-      cat /etc/os-release;
-      ls -la /etc/apt/sources.list* /etc/apt/sources.list.d || true;
-
-      cat > /etc/apt/sources.list << "EOF"
+    # 1. Setup Repository e Update
+    - echo "Configurazione repository..."
+    - cat /etc/os-release
+    - rm -f /etc/apt/sources.list.d/*.sources || true
+    - |
+      cat > /etc/apt/sources.list << EOF
       deb https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
       deb https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
       deb https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse
       EOF
-      rm -f /etc/apt/sources.list.d/*.sources || true;
+    - apt-get clean
+    - rm -rf /var/lib/apt/lists/*
+    - apt-get update -o Acquire::Retries=3
 
-      apt-get clean;
-      rm -rf /var/lib/apt/lists/*;
-      apt-get update -o Acquire::Retries=3;
+    # 2. Installazione dipendenze
+    - apt-get install -y --no-install-recommends ca-certificates gnupg build-essential make pkg-config
+    - apt-get install -y --no-install-recommends freeglut3-dev libglu1-mesa-dev libgl1-mesa-dev libxi-dev libxmu-dev libglm-dev libfreeimage-dev
 
-      test -n "$(ls -A /var/lib/apt/lists 2>/dev/null | head -n 1)" || (echo "APT lists vuote: update fallito"; cat /etc/apt/sources.list; exit 1);
+    # 3. Compilazione
+    - echo "Compilazione in corso..."
+    - make
 
-      apt-get install -y --no-install-recommends ca-certificates gnupg;
-      apt-cache policy build-essential || true;
-
-      apt-get install -y --no-install-recommends
-        build-essential make pkg-config
-        freeglut3-dev libglu1-mesa-dev libgl1-mesa-dev
-        libxi-dev libxmu-dev libglm-dev libfreeimage-dev;
-
-      make;
-
-      mkdir -p dist_linux;
-      cp client/bin/Release/client dist_linux/;
-      cp engine/bin/Release/libengine.so dist_linux/;
-      tar -czvf hanoiTower_linux.tar.gz dist_linux;
-      '
+    # 4. Preparazione Cartella Distibuzione
+    - echo "Creazione pacchetto..."
+    - mkdir -p dist_linux
+    
+    # Copia eseguibili e librerie engine
+    - cp client/bin/Release/client dist_linux/
+    - cp engine/bin/Release/libengine.so dist_linux/
+    
+    # Copia cartella MODELS
+    - cp -r models dist_linux/
+    
+    # Copia cartella DEPENDENCIES (Se esiste nel repo git, visto che qui usiamo apt)
+    - cp -r dependencies dist_linux/ || true
+    
+    # 5. Creazione Archivio
+    - tar -czvf hanoiTower_linux.tar.gz -C dist_linux .
 
   artifacts:
     paths:
@@ -48,56 +54,71 @@ build-linux-release:
     expire_in: 1 week
     when: on_success
 
-
+# --- BUILD WINDOWS ---
 build-windows-exe:
   stage: build
   script:
-    - >
-      bash -lc '
-      set -eux;
-      export DEBIAN_FRONTEND=noninteractive;
-
-      cat > /etc/apt/sources.list << "EOF"
+    # 1. Setup Repository e Update
+    - echo "Configurazione repository..."
+    - rm -f /etc/apt/sources.list.d/*.sources || true
+    - |
+      cat > /etc/apt/sources.list << EOF
       deb https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
       deb https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
       deb https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse
       EOF
-      rm -f /etc/apt/sources.list.d/*.sources || true;
+    - apt-get clean
+    - rm -rf /var/lib/apt/lists/*
+    - apt-get update -o Acquire::Retries=3
 
-      apt-get clean;
-      rm -rf /var/lib/apt/lists/*;
-      apt-get update -o Acquire::Retries=3;
+    # 2. Installazione dipendenze Cross-Compile
+    - apt-get install -y --no-install-recommends ca-certificates gnupg mingw-w64 make zip wget unzip libglm-dev
 
-      test -n "$(ls -A /var/lib/apt/lists 2>/dev/null | head -n 1)" || (echo "APT lists vuote: update fallito"; cat /etc/apt/sources.list; exit 1);
+    # 3. Setup Librerie Esterne (FreeImage / FreeGlut)
+    - mkdir -p dependencies
+    # Se GLM è installato in system (apt), lo copiamo dentro dependencies per coerenza
+    - cp -r /usr/include/glm dependencies/ || true
+    
+    # Download FreeGlut
+    - wget -q -O freeglut-MinGW.zip https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW.zip
+    - unzip -q -o freeglut-MinGW.zip -d dependencies
+    
+    # Download FreeImage
+    - wget -q -O FreeImage3180Win32Win64.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download"
+    - unzip -q -o FreeImage3180Win32Win64.zip -d dependencies/freeimage
+    
+    # Fix FreeImage paths per compilazione
+    - mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64
+    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h   dependencies/freeimage/include/ || true
+    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/ || true
+    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/ || true
 
-      apt-get install -y --no-install-recommends ca-certificates gnupg;
-      apt-get install -y --no-install-recommends mingw-w64 make zip wget unzip libglm-dev;
+    # 4. Compilazione
+    - echo "Compilazione Windows in corso..."
+    - make cross_win
 
-      mkdir -p dependencies;
-      cp -r /usr/include/glm dependencies/ || true;
+    # 5. Preparazione Cartella Distibuzione
+    - echo "Creazione pacchetto..."
+    - mkdir -p dist_win
+    
+    # Copia eseguibili
+    - cp client/bin/Release/client.exe dist_win/
+    - cp engine/bin/Release/engine.dll dist_win/
+    
+    # Copia cartella MODELS
+    - cp -r models dist_win/
 
-      wget -q -O freeglut-MinGW.zip https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW.zip;
-      unzip -q -o freeglut-MinGW.zip -d dependencies;
+    # Copia INTERA cartella DEPENDENCIES
+    - cp -r dependencies dist_win/
 
-      wget -q -O FreeImage3180Win32Win64.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download";
-      unzip -q -o FreeImage3180Win32Win64.zip -d dependencies/freeimage;
+    # Copia DLL necessarie all'esecuzione nella root (accanto all'exe)
+    # Nota: Anche se copiamo la cartella dependencies, l'exe cerca le dll nella sua stessa cartella.
+    - cp dependencies/freeglut/bin/x64/freeglut.dll dist_win/
+    - cp dependencies/freeimage/lib/x64/FreeImage.dll dist_win/
 
-      mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64;
-      cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h   dependencies/freeimage/include/ || true;
-      cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/ || true;
-      cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/ || true;
-
-      make cross_win;
-
-      mkdir -p dist;
-      cp client/bin/Release/client.exe dist/;
-      cp engine/bin/Release/engine.dll dist/;
-      cp dependencies/freeglut/bin/x64/freeglut.dll dist/;
-      cp dependencies/freeimage/lib/x64/FreeImage.dll dist/;
-
-      cd dist;
-      zip -r ../hanoiTower_win.zip .;
-      '
+    # 6. Creazione Archivio
+    - cd dist_win
+    - zip -r ../hanoiTower_win.zip .
 
   artifacts:
     paths:

@@ -3,12 +3,12 @@
 
 class ENG_API List : public Eng::Object {
 	
-	public:
-
 		struct Instance {
 			Eng::Node* nodePtr;
 			glm::mat4 nodeWorldMatrix;
 		};
+public:
+
 		
 		 List(std::string name);
 		 void increaseLightNumber(); 
