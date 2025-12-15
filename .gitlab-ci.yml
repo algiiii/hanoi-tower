@@ -11,28 +11,22 @@ build-linux-release:
   script:
     - export DEBIAN_FRONTEND=noninteractive
 
-    # Reset aggressivo: se le liste sono rotte/vuote, così le ricrei
-    - rm -rf /var/lib/apt/lists/*
+    - |
+      cat > /etc/apt/sources.list << 'EOF'
+      deb http://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
+      deb http://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
+      deb http://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse
+      EOF
+
     - apt-get clean
+    - rm -rf /var/lib/apt/lists/*
     - apt-get update
 
-    # install base toolchain (make deve esistere sempre qui, se update ha funzionato)
-    - apt-get install -y --no-install-recommends \
-        make cmake pkg-config
-
-    # install librerie grafiche
-    - apt-get install -y --no-install-recommends \
-        freeglut3-dev \
-        libglu1-mesa-dev \
-        libgl1-mesa-dev \
-        libxi-dev \
-        libxmu-dev \
-        libglm-dev \
-        libfreeimage-dev
+    - apt-get install -y --no-install-recommends make cmake pkg-config
+    - apt-get install -y --no-install-recommends freeglut3-dev libglu1-mesa-dev libgl1-mesa-dev libxi-dev libxmu-dev libglm-dev libfreeimage-dev
 
     - make
 
-    # se vuoi davvero l'artifact
     - mkdir -p dist_linux
     - cp client/bin/Release/client dist_linux/ || true
     - cp engine/bin/Release/libengine.so dist_linux/ || true
@@ -43,6 +37,7 @@ build-linux-release:
       - hanoiTower_linux.tar.gz
     expire_in: 1 week
     when: on_success
+
 
 # -------------------------------------------------------------------------
 # JOB 2: WINDOWS (Cross-compilazione con MinGW)
