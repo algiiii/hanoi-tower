@@ -1,40 +1,34 @@
+#pragma once
 
-#ifndef MESH_H
-#define MESH_H
-
-#include "Node.h"
-#include	"Vertex.h"
-#include<string>
-#include<vector> 
-
-#include <GL/freeglut.h>
-
-
-
-namespace mesh
+class ENG_API Mesh : public Eng::Node
 {
-	 class Mesh :public node::Node
-	 {
-		  public:
+	public:
+		Mesh(std::string name, Node* parent, glm::mat4 matrix);
 
-				struct Vertex {
-					 glm::vec3 vertex; 
-					 glm::vec3 normal;
-				};
+		struct Vertex {
+				glm::vec3 vertex; 
+				glm::vec3 normal;
+				glm::vec2 texCoords;
+		};
 
-				//da capire come implementarlo
-				void render() override; 
-				/*
-					 capire come fare in modo che venga disegnata la mesh, quindi capire he tipo di triangolo costruire etc. 
-					 Chiedere al prof come poterlo implementare.
-				*/
-				~Mesh() = default;
+		void render(const glm::mat4 &worldMatrix) const override;
+		~Mesh() = default;
+
+		void setVertices(std::vector<Vertex> vertices);
+
+		void setMaterial(Eng::Material* material);
+
+		Eng::Material* getMaterial();
+
+		static bool shadowRenderMode;
+
+		float getMaximumHeight() const;
 				
-		private:
-			 
-			 std::vector <Vertex > verticies;
-	 };
-}
-#endif
+private:
+		std::vector<Vertex> vertices;
+
+		Eng::Material* material;
+};
+
 
 

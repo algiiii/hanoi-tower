@@ -1,0 +1,17 @@
+\doxysection{Orthographic.\+h}
+\hypertarget{_orthographic_8h_source}{}\label{_orthographic_8h_source}\mbox{\hyperlink{_orthographic_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{keyword}{class\ \ }\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \mbox{\hyperlink{class_orthographic_a9f366479a327c60bd8e2f407ad1999aa}{Orthographic}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_eng_1_1_camera}{Eng::Camera}}}
+\DoxyCodeLine{00004\ \{}
+\DoxyCodeLine{00005\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00006\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_orthographic_a9f366479a327c60bd8e2f407ad1999aa}{Orthographic}}(std::string\ name,\ \mbox{\hyperlink{class_eng_1_1_node_ad3af0476ffac47691d6b116b5809157f}{Node}}*\ parent,\ glm::mat4\ matrix,\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_eng_1_1_camera_adbd3eb8bffadbba50f2a2ac49970b320}{nearPlane}},\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_eng_1_1_camera_a397d4bb596607ffefbca94a8655ac5f9}{farPlane}},\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_eng_1_1_camera_a87252c4f7fa0a2a41a1d0be640329d1f}{width}},\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_eng_1_1_camera_a0046a653f4a1ec99375c15c66fbd215c}{height}},\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_eng_1_1_camera_aa1db6ad94e824a2ad3cb1905fd5bf514}{fov}});}
+\DoxyCodeLine{00007\ \ \ \ \ \ \ \ \ glm::mat4\ \mbox{\hyperlink{class_orthographic_adcb44395cecc731b522b8e7a9289cf5f}{getProjectionMatrix}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_orthographic_a14918d7f71cd211a1eb67beb4c800c1e}{render}}(\textcolor{keyword}{const}\ glm::mat4\&\ worldMatrix)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_orthographic_a33babfe43406bd99f0cf325f47c2a1ca}{apply}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00012\ \};}
+
+\end{DoxyCode}

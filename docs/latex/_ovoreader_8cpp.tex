@@ -1,0 +1,62 @@
+\doxysection{Ovoreader.\+cpp File Reference}
+\hypertarget{_ovoreader_8cpp}{}\label{_ovoreader_8cpp}\index{Ovoreader.cpp@{Ovoreader.cpp}}
+{\ttfamily \#include "{}engine.\+h"{}}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$cstring$>$}\newline
+{\ttfamily \#include $<$glm/gtc/packing.\+hpp$>$}\newline
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespace_ovo}{Ovo}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101}{Ovo\+::\+Type}} \+: int \{ \newline
+\mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101a8eee8e217391199668cbac89472ace53}{Ovo\+::\+OBJECT}} = 0
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101a0cc25b606fe928a0c9a58f7f209c4495}{Ovo\+::\+NODE}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101afb28ce4a9636089d093c7e779ae2c23b}{Ovo\+::\+OBJECT2D}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101a9877ab4c625e2f67e1c007925520ff10}{Ovo\+::\+OBJECT3D}}
+, \newline
+\mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101a298cb25408234de02baf2085803a464a}{Ovo\+::\+LIST}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101a17de626bcae5109bb2f7a66dfc4a8a1d}{Ovo\+::\+BUFFER}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101aa05d35337eb28027e70aef2ea40ff1df}{Ovo\+::\+SHADER}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101a3f92f542bd9ec48f912b9350e22736ac}{Ovo\+::\+TEXTURE}}
+, \newline
+\mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101ae75ab17a550f46adbbe891b819cf951d}{Ovo\+::\+FILTER}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101ac740ce1ae95095daaa5eb2362f3151b3}{Ovo\+::\+MATERIAL}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101ab794765689021599d383933d5386652b}{Ovo\+::\+FBO}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101ac88da92039291f825814816096db2ea2}{Ovo\+::\+QUAD}}
+, \newline
+\mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101ae657cce1913c857166b0475f18668ef5}{Ovo\+::\+BOX}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101ae3d53ff832d50102618d4fd24ca85a85}{Ovo\+::\+SKYBOX}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101a4aaf23261cd3bd2064183cf1b53f1023}{Ovo\+::\+FONT}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101addf0d6b21537d984fea6544f58101fa8}{Ovo\+::\+CAMERA}}
+, \newline
+\mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101af8589806bbf66241917092b2a6e18c6f}{Ovo\+::\+LIGHT}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101a0094cf00637aee49b23c4f44baafe0de}{Ovo\+::\+BONE}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101a5b65fe46c5dd90ebcec69c472c3be1d9}{Ovo\+::\+MESH}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101ae8dd8cfa1f14182ffd1b54bbb2aa0663}{Ovo\+::\+SKINNED}}
+, \newline
+\mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101a9fe7d911cd8b3f664ba66466d0f5e2dd}{Ovo\+::\+INSTANCED}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101afa8209e5d0927f905a0aa86fa12a3061}{Ovo\+::\+PIPELINE}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101a2d9ac520f450c7217669186118540235}{Ovo\+::\+EMITTER}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101a801e4429e6c1785b2cda151cf15217b2}{Ovo\+::\+ANIM}}
+, \newline
+\mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101a947832f2ea8e42b1bd9ec7792656fa11}{Ovo\+::\+PHYSICS}}
+, \mbox{\hyperlink{namespace_ovo_a37b72dfec5852d5e785098804a094101af447f5c03508de4d88e340390ba7c78f}{Ovo\+::\+LAST}}
+ \}
+\item 
+enum class \mbox{\hyperlink{namespace_ovo_a9efd0b0c4508072e962a0526e848507c}{Ovo\+::\+Light\+Subtype}} \+: int \{ \mbox{\hyperlink{namespace_ovo_a9efd0b0c4508072e962a0526e848507ca63389071b9b8e84b1c40330b2eeecac0}{Ovo\+::\+OMNI}} = 0
+, \mbox{\hyperlink{namespace_ovo_a9efd0b0c4508072e962a0526e848507cab6f2249394a4def60a78b342dcc925b9}{Ovo\+::\+DIRECTIONAL}}
+, \mbox{\hyperlink{namespace_ovo_a9efd0b0c4508072e962a0526e848507ca5bac85a0c611ddef64ab0dfb383056f4}{Ovo\+::\+SPOT}}
+, \mbox{\hyperlink{namespace_ovo_a9efd0b0c4508072e962a0526e848507caf447f5c03508de4d88e340390ba7c78f}{Ovo\+::\+LAST}}
+ \}
+\item 
+enum class \mbox{\hyperlink{namespace_ovo_ab41df42751896b6eb6c113069886f72f}{Ovo\+::\+Mesh\+Subtype}} \+: int \{ \mbox{\hyperlink{namespace_ovo_ab41df42751896b6eb6c113069886f72fa5b39c8b553c821e7cddc6da64b5bd2ee}{Ovo\+::\+DEFAULT}} = 0
+, \mbox{\hyperlink{namespace_ovo_ab41df42751896b6eb6c113069886f72fad6710d6c7ec010e7a3d16901c245071a}{Ovo\+::\+NORMALMAPPED}}
+, \mbox{\hyperlink{namespace_ovo_ab41df42751896b6eb6c113069886f72fa187d7360a001dce0e4e78e1cf7b7e882}{Ovo\+::\+TESSELLATED}}
+, \mbox{\hyperlink{namespace_ovo_ab41df42751896b6eb6c113069886f72faf447f5c03508de4d88e340390ba7c78f}{Ovo\+::\+LAST}}
+ \}
+\end{DoxyCompactItemize}

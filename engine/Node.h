@@ -1,49 +1,118 @@
 
-#ifndef NODE_H
-#define NODE_H
+#pragma once
 
-#include "Object.h"
+/**
+ * @brief A node in the scene graph.
+ */
+class ENG_API Node :public Eng::Object{
+public:
+    /**
+     * @brief Constructs a new Node object.
+     * @param name The name of the node.
+     * @param parent The parent node of the node.
+     * @param matrix The transformation matrix of the node.
+     */
+	Node(std::string name,Node* parent, glm::mat4 matrix);
+    /**
+     * @brief Sets the transformation matrix of the node.
+     * @param newMatrix The new transformation matrix of the node.
+     */
+	void setMatrix(glm::mat4 newMatrix);
+    /**
+     * @brief Destroys the Node object.
+     */
+	~Node();
+    /**
+     * @brief Gets the parent node of the node.
+     * @return The parent node of the node.
+     */
+	Node* getParent();
+    /**
+     * @brief Sets the parent node of the node.
+     * @param newParent The new parent node of the node.
+     */
+	void setParent(Node* newParent);
 
-#include<string>
-#include<vector>
-//include delle funzioni per GLM
+    /**
+     * @brief Gets the children of the node.
+     * @return The children of the node.
+     */
+	std::vector<Node*> getChildren();
 
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp>
+    /**
+     * @brief Gets the number of children of the node.
+     * @return The number of children of the node.
+     */
+	unsigned int getChildrenSize();
 
-namespace node
-{
+    /**
+     * @brief Adds a child to the node.
+     * @param newChild The new child to add to the node.
+     */
+	void addChild(Node* newChild);
+    /**
+     * @brief Removes a child from the node by its index.
+     * @param index The index of the child to remove.
+     */
+	void removeChildByIndex(unsigned int index);
+    /**
+     * @brief Removes a child from the node by its id.
+     * @param id The id of the child to remove.
+     */
+	void removeChildById(unsigned int id);
 
-	 class Node :public obj::Object{
-	 public: 
-		  void setMatrix(glm::mat4 newMatrix);
-		  ~Node();
-		  Node* getParent();
-		  void setParent(Node* newParent);
+    /**
+     * @brief Gets the world coordinates of the node.
+     * @return The world coordinates of the node.
+     */
+	glm::mat4 getWorldCoordinates() const;
+    /**
+     * @brief Sets the world coordinates of the node.
+     * @param worldCoordsMatrix The new world coordinates of the node.
+     */
+	void setWorldCoordinates(glm::mat4 worldCoordsMatrix);
 
-		  unsigned int getChildrenSize();
+    /**
+     * @brief Gets the transformation matrix of the node.
+     * @return The transformation matrix of the node.
+     */
+	glm::mat4 getMatrix();
 
-		  void addChild(Node* newChild);
-		  void removeChildByIndex(unsigned int index);
-		  void removeChildById(unsigned int id);
+    /**
+     * @brief Gets a node by its name.
+     * @param name The name of the node to get.
+     * @return The node with the given name.
+     */
+	Node* getNodeByName(std::string name);
+    /**
+     * @brief Gets a child of the node by its index.
+     * @param index The index of the child to get.
+     * @return The child with the given index.
+     */
+	Node* getChildByIndex(unsigned int index);
+    /**
+     * @brief Gets a child of the node by its id.
+     * @param id The id of the child to get.
+     * @return The child with the given id.
+     */
+	Node* getChildById(unsigned int  id);
 
-		  glm::mat4 getWorldCoordinates();
-		  void setWorldCoordinates(glm::mat4 worldCoordsMatrix);
+    /**
+     * @brief Renders the node.
+     * @param worldMatrix The world matrix to apply to the node.
+     */
+	void render(const glm::mat4 &worldMatrix) const override;
+    /**
+     * @brief Renders the shadow of the node.
+     * @param worldMatrix The world matrix to apply to the node.
+     */
+	void renderShadow(const glm::mat4& worldMatrix) const;
 
-		  glm::mat4 getMatrix();
-		  void setMatrix(glm::mat4 matrix);
-
-		  Node* getNodeByName(std::string name);
-		  Node* getChildByIndex(unsigned int index);
-		  Node* getChildById(unsigned int  id);
-
-	 private: 
-		  glm::mat4 matrix; 
-		  std::vector<Node*> children;
-		  Node* parent; 
-	 };
-}
-
-
-#endif; 
+private:
+    /** @brief The transformation matrix of the node. */
+	glm::mat4 matrix;
+    /** @brief The children of the node. */
+	std::vector<Node*> children;
+    /** @brief The parent node of the node. */
+	Node* parent;
+};

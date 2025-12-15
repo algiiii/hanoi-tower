@@ -1,0 +1,31 @@
+\doxysection{Spot.\+h}
+\hypertarget{_spot_8h_source}{}\label{_spot_8h_source}\mbox{\hyperlink{_spot_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ SPOT\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ SPOT\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \ \ \ \ \textcolor{keyword}{class\ \ }\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \mbox{\hyperlink{class_spot_a463d20cc6e9059ae3c9f7218b72dc9ce}{Spot}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_eng_1_1_light}{Eng::Light}}\ \{}
+\DoxyCodeLine{00007\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00008\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_spot_a463d20cc6e9059ae3c9f7218b72dc9ce}{Spot}}(std::string\ name,\ \mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ parent,\ glm::mat4\ matrix,\ glm::vec4\ ambient,\ glm::vec4\ diffuse,\ glm::vec4\ specular,\ \textcolor{keywordtype}{float}\ cutoff,\ glm::vec3\ direction);}
+\DoxyCodeLine{00009\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_spot_abe2b81474fb2bceefb7860fef44939cb}{\string~Spot}}();}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_spot_ac7987ad229590d66798032785fc90c6d}{setCutoff}}(\textcolor{keywordtype}{float}\ newCutoff);}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_spot_abe674ad51880a8b300af869e1db2fa0b}{getCutoff}}();}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ glm::vec3\ \mbox{\hyperlink{class_spot_a342df74769ddb307dc33efd26bfa4274}{getDirection}}();}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_spot_ae9573abff801fe440fd4cc5fa65f4ebf}{setDirection}}(glm::vec3\ newDir);}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_spot_aef5ec486a0a662ecc2c4d635c3b6a2d8}{render}}(\textcolor{keyword}{const}\ glm::mat4\ \&worldMatrix)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ cutoff;}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ glm::vec3\ direction;}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ cutoffChecker(\textcolor{keywordtype}{float}\ cutoff);}
+\DoxyCodeLine{00023\ \ \ \ \ \};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

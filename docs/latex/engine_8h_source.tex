@@ -1,0 +1,193 @@
+\doxysection{engine.\+h}
+\hypertarget{engine_8h_source}{}\label{engine_8h_source}\mbox{\hyperlink{engine_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00012\ \ \textcolor{comment}{//\ \#INCLUDE\ //}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \textcolor{comment}{//\ C/C++:\ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <memory>}\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <glm/glm.hpp>}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <glm/gtc/matrix\_transform.hpp>}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <glm/gtc/type\_ptr.hpp>}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{comment}{//for\ ovoreader}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ <glm/gtc/packing.hpp>}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ VERSION\ //}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \textcolor{comment}{//\ Generic\ info:}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#ifdef\ \_DEBUG}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ LIB\_NAME\ \ \ \ \ \ "{}My\ Graphics\ Engine\ v0.1a\ (debug)"{}\ \ \ }}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ LIB\_NAME\ \ \ \ \ \ "{}My\ Graphics\ Engine\ v0.1a"{}\ \ \ }}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ LIB\_VERSION\ \ \ 10\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ Export\ API:}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#ifdef\ \_WINDOWS}}
+\DoxyCodeLine{00046\ \ \ \ \textcolor{comment}{//\ Specifies\ i/o\ linkage\ (VC++\ spec):}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#ifdef\ ENGINE\_EXPORTS}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#define\ ENG\_API\ \_\_declspec(dllexport)}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#define\ ENG\_API\ \_\_declspec(dllimport)}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#endif\ \ \ \ \ \ }}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{comment}{//\ Get\ rid\ of\ annoying\ warnings:}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#pragma\ warning(disable\ :\ 4251)\ }}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ Under\ linux}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ ENG\_API}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00064\ \textcolor{comment}{//\ NAMESPACE\ //}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespace_eng}{Eng}}\ \{}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{comment}{//\ \#INCLUDE\ //}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \textcolor{comment}{//\ You\ can\ subinclude\ here\ other\ headers\ of\ your\ engine...}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_object_8h}{Object.h}}"{}}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_node_8h}{Node.h}}"{}}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_texture_8h}{Texture.h}}"{}}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_material_8h}{Material.h}}"{}}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_mesh_8h}{Mesh.h}}"{}}}
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_light_8h}{Light.h}}"{}}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_omni_8h}{Omni.h}}"{}}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_spot_8h}{Spot.h}}"{}}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_directional_8h}{Directional.h}}"{}}}
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_camera_8h}{Camera.h}}"{}}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_perspective_8h}{Perspective.h}}"{}}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_orthographic_8h}{Orthographic.h}}"{}}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_list_8h}{List.h}}"{}}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\ \ \ \ \#include\ "{}\mbox{\hyperlink{_ovoreader_8h}{Ovoreader.h}}"{}}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{comment}{//\ 1.\ Tasti\ Speciali\ mappati\ dall'Engine}}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833}{SpecialKey}}\ \{}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833afbaedde498cdead4f2780217646e9ba1}{UP}},\ \mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833ac4e0e4e3118472beeb2ae75827450f1f}{DOWN}},\ \mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833a684d325a7303f52e64011467ff5c5758}{LEFT}},\ \mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833a21507b40c80068eda19865706fdc2403}{RIGHT}},\ \mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833a696b031073e74bf2cb98e5ef201d4aa3}{UNKNOWN}}}
+\DoxyCodeLine{00096\ \ \ \ \ \};}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{namespace_eng_ae174b7f9ac68c532b913361ccac53fb6}{Corners}}\ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespace_eng_ae174b7f9ac68c532b913361ccac53fb6a901d87dedda8db733f5e6d34c4eb5fe0}{TOP\_RIGHT}},\ \mbox{\hyperlink{namespace_eng_ae174b7f9ac68c532b913361ccac53fb6a747385047b85ae751f83adb36435a3c1}{TOP\_LEFT}},\ \mbox{\hyperlink{namespace_eng_ae174b7f9ac68c532b913361ccac53fb6a341b72aaab1308a3e6667af1e52f5def}{BOTTOM\_RIGHT}},\ \mbox{\hyperlink{namespace_eng_ae174b7f9ac68c532b913361ccac53fb6a8d81ac82421d1b03da58fccb9174892e}{BOTTOM\_LEFT}}}
+\DoxyCodeLine{00100\ \ \ \ \ \};}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{comment}{//\ 2.\ Definizione\ della\ callback\ "{}pulita"{}\ per\ il\ client}}
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{comment}{//\ Nota:\ Non\ passiamo\ x,\ y\ del\ mouse\ perch{\ucr}\ spesso\ nei\ giochi\ tastiera\ e\ mouse\ sono\ gestiti\ separatamente}}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keyword}{typedef}\ void\ (*\mbox{\hyperlink{namespace_eng_a0abf641832321fe2082ed4a935e8a14a}{InputCallback}})(\mbox{\hyperlink{namespace_eng_a5301e8c4a4a537b2da5f3e2f32beb833}{SpecialKey}}\ key);}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00108\ \textcolor{comment}{//\ MAIN\ ENGINE\ CLASS\ //}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69}{Base}}\ final}
+\DoxyCodeLine{00115\ \ \ \ \ \{}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keyword}{public}:\ \textcolor{comment}{//}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Const/dest:}}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/\ CODICE\ CORRETTO\ -\/-\/-\/}}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69}{Base}}(\mbox{\hyperlink{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69}{Base}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_ac4eb1f66179273abba59260a6b4c5cbd}{operator=}}(\mbox{\hyperlink{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69}{Base}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \mbox{\hyperlink{class_eng_1_1_base_aa19069c8f76da45a9fa2a0c8a7ec3fc9}{\string~Base}}();}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Singleton:}}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69}{Base}}\&\ \mbox{\hyperlink{class_eng_1_1_base_a3c21bcd7bace09d5913ced6de5b15518}{getInstance}}();}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Init/free:}}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_eng_1_1_base_a696c39647d652dc4d8f5644bf79de342}{init}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}*\ argv[],\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ windowName);}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_eng_1_1_base_a88850a81b9c70e76faae8212a35c722f}{free}}();}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_a6ad043fc6a9e54509b6c836d941e7d35}{setDisplayCallback}}(\textcolor{keywordtype}{void}\ (*callback)());}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_ae458c5e0d412a11eaaafaa1f5bdf5c89}{setKeyboardCallback}}(\textcolor{keywordtype}{void}\ (*callback)(\textcolor{keywordtype}{int}\ key));}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_a8507aecf15e0ca5100c90725b6df7a20}{run}}();}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ OPENGL\ WRAPPERS\ //}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_a307b6fefe190d9a673574bcf0c3b14de}{engSwitchLight}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ nr,\ \textcolor{keywordtype}{bool}\ lightOn);}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_a726348d50748df07ef9b0c149e07fae4}{engAddToSceneList}}(\mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ obj,\ glm::mat4\ m);}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_a8d77bf15d9c0c20bafde272b14ec8b33}{engAddCamera}}(\mbox{\hyperlink{class_eng_1_1_camera}{Eng::Camera}}*\ camera);}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \mbox{\hyperlink{class_eng_1_1_camera}{Eng::Camera}}*\ \mbox{\hyperlink{class_eng_1_1_base_a6e2f781691a080b0d65bf7a578e7ef4e}{engGetActiveCamera}}();}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_a2308596c88057626c96570c2c2dbfc11}{toggleActiveCamera}}();}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_af169692b22392375234aca8a7994ce74}{engRenderScene}}(\textcolor{keyword}{const}\ glm::mat4\&\ C)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \textcolor{comment}{//root\ management}}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_af400e3ef37f0d98b7f5014fc4db29e12}{setSceneRoot}}(\mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ root);}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ \mbox{\hyperlink{class_eng_1_1_base_a155f248614b454a80c1343ae1f06e150}{getSceneRoot}}();}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \mbox{\hyperlink{class_eng_1_1_list}{Eng::List}}*\ \mbox{\hyperlink{class_eng_1_1_base_a6a267e7d0f086f9312ca90f39d01ee04}{getSceneList}}();}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_ac941544d0e8252aaad1bfb3895611e05}{engLoadSceneFromOVO}}(std::string\ path);}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \textcolor{comment}{//useful\ methods\ to\ allow\ manipulate\ the\ scene}}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_a783b10284af34d987bb093173c9a8905}{moveNodeTo}}(\mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ node,\ glm::vec3\ newPosition);}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_a634a31efa03e755d0c4ac43319a5804a}{moveNodeDelta}}(\mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ node,\ glm::vec3\ delta);}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_af9d75930b65b456bb6be257f7d217fe5}{rotateNode}}(\mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ node,\ \textcolor{keywordtype}{float}\ degrees,\ glm::vec3\ direction);}
+\DoxyCodeLine{00239\ ;}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \textcolor{comment}{//DA\ FARE\ USARE\ AL\ CLIENT}}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_a5bba187f83dfc07f70f0d1cc13d92313}{setSpecialKeyCallback}}(\mbox{\hyperlink{namespace_eng_a0abf641832321fe2082ed4a935e8a14a}{InputCallback}}\ callback);}
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \textcolor{comment}{//methods\ to\ wrap\ functions\ that\ should\ be\ in\ the\ display\ callback\ (but\ cant)}}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_adf20ae0d4babb1a53b7f4a2474e7eb7c}{endFrame}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{engine_8cpp_a4f77f6cde6e60ee7c22594950e788b3b}{windowId}});}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_a9b75ff9a62867f65e7d2884450d5e063}{toggleShowFrames}}();}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_aa48f71b83a1e6fade0ea3e468d66216e}{renderLabel}}(\mbox{\hyperlink{namespace_eng_ae174b7f9ac68c532b913361ccac53fb6}{Eng::Corners}}\ corner,\ \textcolor{keyword}{const}\ std::string\&\ text,\ \textcolor{keywordtype}{float}\ padding);}
+\DoxyCodeLine{00267\ }
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_eng_1_1_base_a25d21aa4a97ed90f6b04c55dccdbadb2}{engRenderShadows}}(\textcolor{keyword}{const}\ glm::mat4\&\ viewMatrix,\ \mbox{\hyperlink{class_eng_1_1_mesh}{Eng::Mesh}}*\ groundNode,\ \textcolor{keywordtype}{float}\ offset);}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{keyword}{private}:\ \textcolor{comment}{//}}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Reserved:}}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved}{Reserved}};}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ std::unique\_ptr<Reserved>\ reserved;}
+\DoxyCodeLine{00283\ }
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ shadowsEnabled\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Const/dest:}}
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69}{Base}}();}
+\DoxyCodeLine{00288\ }
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ engReshapeCallback(\textcolor{keywordtype}{int}\ width,\ \textcolor{keywordtype}{int}\ heights);}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ basicFreeglutInitialization(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}*\ argv[],\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ windowName);}
+\DoxyCodeLine{00292\ }
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ engDisplayCallback();}
+\DoxyCodeLine{00294\ }
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ internalRenderLoop();}
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{engine_8cpp_ac3f862fadf99951ffd9e2f4f63d77211}{renderText}}(\textcolor{keywordtype}{float}\ x,\ \textcolor{keywordtype}{float}\ z,\ \textcolor{keyword}{const}\ std::string\&\ text);}
+\DoxyCodeLine{00298\ }
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00300\ \ \ \ \ \};}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00302\ \};\ \textcolor{comment}{//\ end\ of\ namespace\ Eng::}}
+\DoxyCodeLine{00303\ }
+
+\end{DoxyCode}

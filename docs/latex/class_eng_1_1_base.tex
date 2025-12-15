@@ -1,0 +1,468 @@
+\doxysection{Eng\+::Base Class Reference}
+\hypertarget{class_eng_1_1_base}{}\label{class_eng_1_1_base}\index{Eng::Base@{Eng::Base}}
+
+
+\doxylink{class_eng_1_1_base}{Base} engine main class. This class is a singleton.  
+
+
+
+
+{\ttfamily \#include $<$engine.\+h$>$}
+
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_eng_1_1_base_1_1_reserved}{Reserved}}
+\begin{DoxyCompactList}\small\item\em \doxylink{class_eng_1_1_base}{Base} class reserved structure (using PIMPL/\+Bridge design pattern \href{https://en.wikipedia.org/wiki/Opaque_pointer}{\texttt{https\+://en.\+wikipedia.\+org/wiki/\+Opaque\+\_\+pointer}}). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69}{Base}} (Base const \&)=delete
+\item 
+void \mbox{\hyperlink{class_eng_1_1_base_ac4eb1f66179273abba59260a6b4c5cbd}{operator=}} (\mbox{\hyperlink{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69}{Base}} const \&)=delete
+\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} \mbox{\hyperlink{class_eng_1_1_base_aa19069c8f76da45a9fa2a0c8a7ec3fc9}{\texorpdfstring{$\sim$}{\string~}\+Base}} ()
+\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} bool \mbox{\hyperlink{class_eng_1_1_base_a696c39647d652dc4d8f5644bf79de342}{init}} (int argc, char \texorpdfstring{$\ast$}{*}argv\mbox{[}$\,$\mbox{]}, const char \texorpdfstring{$\ast$}{*}window\+Name)
+\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} bool \mbox{\hyperlink{class_eng_1_1_base_a88850a81b9c70e76faae8212a35c722f}{free}} ()
+\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_a6ad043fc6a9e54509b6c836d941e7d35}{set\+Display\+Callback}} (void(\texorpdfstring{$\ast$}{*}callback)())
+\begin{DoxyCompactList}\small\item\em Sets the display callback function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_ae458c5e0d412a11eaaafaa1f5bdf5c89}{set\+Keyboard\+Callback}} (void(\texorpdfstring{$\ast$}{*}callback)(int key))
+\begin{DoxyCompactList}\small\item\em Sets the keyboard callback function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_a8507aecf15e0ca5100c90725b6df7a20}{run}} ()
+\begin{DoxyCompactList}\small\item\em Starts the engine\textquotesingle{}s main loop. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_a307b6fefe190d9a673574bcf0c3b14de}{eng\+Switch\+Light}} (unsigned int nr, bool light\+On)
+\begin{DoxyCompactList}\small\item\em Switches a light on or off. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_a726348d50748df07ef9b0c149e07fae4}{eng\+Add\+To\+Scene\+List}} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}obj, glm\+::mat4 m)
+\begin{DoxyCompactList}\small\item\em Adds a node to the scene graph. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_a8d77bf15d9c0c20bafde272b14ec8b33}{eng\+Add\+Camera}} (\mbox{\hyperlink{class_eng_1_1_camera}{Eng\+::\+Camera}} \texorpdfstring{$\ast$}{*}camera)
+\begin{DoxyCompactList}\small\item\em Adds a camera to the scene. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} \mbox{\hyperlink{class_eng_1_1_camera}{Eng\+::\+Camera}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_base_a6e2f781691a080b0d65bf7a578e7ef4e}{eng\+Get\+Active\+Camera}} ()
+\begin{DoxyCompactList}\small\item\em Gets the currently active camera. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_a2308596c88057626c96570c2c2dbfc11}{toggle\+Active\+Camera}} ()
+\begin{DoxyCompactList}\small\item\em Toggles between the available cameras. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_af169692b22392375234aca8a7994ce74}{eng\+Render\+Scene}} (const glm\+::mat4 \&C) const
+\begin{DoxyCompactList}\small\item\em Renders the scene. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_af400e3ef37f0d98b7f5014fc4db29e12}{set\+Scene\+Root}} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Sets the root node of the scene. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_base_a155f248614b454a80c1343ae1f06e150}{get\+Scene\+Root}} ()
+\begin{DoxyCompactList}\small\item\em Gets the root node of the scene. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} \mbox{\hyperlink{class_eng_1_1_list}{Eng\+::\+List}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_base_a6a267e7d0f086f9312ca90f39d01ee04}{get\+Scene\+List}} ()
+\begin{DoxyCompactList}\small\item\em Gets the list of nodes in the scene. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_ac941544d0e8252aaad1bfb3895611e05}{eng\+Load\+Scene\+From\+OVO}} (std\+::string path)
+\begin{DoxyCompactList}\small\item\em Loads a scene from an OVO file. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_a783b10284af34d987bb093173c9a8905}{move\+Node\+To}} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}node, glm\+::vec3 new\+Position)
+\begin{DoxyCompactList}\small\item\em Moves a node to a new position. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_a634a31efa03e755d0c4ac43319a5804a}{move\+Node\+Delta}} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}node, glm\+::vec3 delta)
+\begin{DoxyCompactList}\small\item\em Moves a node by a certain amount. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_af9d75930b65b456bb6be257f7d217fe5}{rotate\+Node}} (\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}node, float degrees, glm\+::vec3 direction)
+\begin{DoxyCompactList}\small\item\em Rotates a node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_a5bba187f83dfc07f70f0d1cc13d92313}{set\+Special\+Key\+Callback}} (\mbox{\hyperlink{namespace_eng_a0abf641832321fe2082ed4a935e8a14a}{Input\+Callback}} callback)
+\begin{DoxyCompactList}\small\item\em Sets the special key callback function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_adf20ae0d4babb1a53b7f4a2474e7eb7c}{end\+Frame}} (int \mbox{\hyperlink{engine_8cpp_a4f77f6cde6e60ee7c22594950e788b3b}{window\+Id}})
+\begin{DoxyCompactList}\small\item\em Ends the current frame and swaps the buffers. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_a9b75ff9a62867f65e7d2884450d5e063}{toggle\+Show\+Frames}} ()
+\begin{DoxyCompactList}\small\item\em Toggles the display of the frame rate. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_aa48f71b83a1e6fade0ea3e468d66216e}{render\+Label}} (\mbox{\hyperlink{namespace_eng_ae174b7f9ac68c532b913361ccac53fb6}{Eng\+::\+Corners}} corner, const std\+::string \&text, float padding)
+\begin{DoxyCompactList}\small\item\em Renders a label on the screen. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} void \mbox{\hyperlink{class_eng_1_1_base_a25d21aa4a97ed90f6b04c55dccdbadb2}{eng\+Render\+Shadows}} (const glm\+::mat4 \&view\+Matrix, \mbox{\hyperlink{class_eng_1_1_mesh}{Eng\+::\+Mesh}} \texorpdfstring{$\ast$}{*}ground\+Node, float offset)
+\begin{DoxyCompactList}\small\item\em Renders the shadows. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} \mbox{\hyperlink{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69}{Base}} \& \mbox{\hyperlink{class_eng_1_1_base_a3c21bcd7bace09d5913ced6de5b15518}{get\+Instance}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{class_eng_1_1_base}{Base} engine main class. This class is a singleton. 
+
+\label{doc-constructors}
+\Hypertarget{class_eng_1_1_base_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69}\index{Eng::Base@{Eng::Base}!Base@{Base}}
+\index{Base@{Base}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{Base()}{Base()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69} 
+Eng\+::\+Base\+::\+Base (\begin{DoxyParamCaption}\item[{Base const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{class_eng_1_1_base_aa19069c8f76da45a9fa2a0c8a7ec3fc9}\index{Eng::Base@{Eng::Base}!````~Base@{\texorpdfstring{$\sim$}{\string~}Base}}
+\index{````~Base@{\texorpdfstring{$\sim$}{\string~}Base}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Base()}{\string~Base()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_aa19069c8f76da45a9fa2a0c8a7ec3fc9} 
+Eng\+::\+Base\+::\texorpdfstring{$\sim$}{\string~}\+Base (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Destructor. 
+
+\label{doc-func-members}
+\Hypertarget{class_eng_1_1_base_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_eng_1_1_base_adf20ae0d4babb1a53b7f4a2474e7eb7c}\index{Eng::Base@{Eng::Base}!endFrame@{endFrame}}
+\index{endFrame@{endFrame}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{endFrame()}{endFrame()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_adf20ae0d4babb1a53b7f4a2474e7eb7c} 
+void Eng\+::\+Base\+::end\+Frame (\begin{DoxyParamCaption}\item[{int}]{window\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Ends the current frame and swaps the buffers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window\+Id} & The ID of the window to end the frame for. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a8d77bf15d9c0c20bafde272b14ec8b33}\index{Eng::Base@{Eng::Base}!engAddCamera@{engAddCamera}}
+\index{engAddCamera@{engAddCamera}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{engAddCamera()}{engAddCamera()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a8d77bf15d9c0c20bafde272b14ec8b33} 
+void Eng\+::\+Base\+::eng\+Add\+Camera (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_eng_1_1_camera}{Eng\+::\+Camera}} \texorpdfstring{$\ast$}{*}}]{camera}{}\end{DoxyParamCaption})}
+
+
+
+Adds a camera to the scene. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em camera} & The camera to add. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a726348d50748df07ef9b0c149e07fae4}\index{Eng::Base@{Eng::Base}!engAddToSceneList@{engAddToSceneList}}
+\index{engAddToSceneList@{engAddToSceneList}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{engAddToSceneList()}{engAddToSceneList()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a726348d50748df07ef9b0c149e07fae4} 
+void Eng\+::\+Base\+::eng\+Add\+To\+Scene\+List (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}}]{obj}{, }\item[{glm\+::mat4}]{m}{}\end{DoxyParamCaption})}
+
+
+
+Adds a node to the scene graph. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em obj} & The node to add. \\
+\hline
+{\em m} & The transformation matrix of the node. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a6e2f781691a080b0d65bf7a578e7ef4e}\index{Eng::Base@{Eng::Base}!engGetActiveCamera@{engGetActiveCamera}}
+\index{engGetActiveCamera@{engGetActiveCamera}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{engGetActiveCamera()}{engGetActiveCamera()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a6e2f781691a080b0d65bf7a578e7ef4e} 
+\mbox{\hyperlink{class_eng_1_1_camera}{Eng\+::\+Camera}} \texorpdfstring{$\ast$}{*} Eng\+::\+Base\+::eng\+Get\+Active\+Camera (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets the currently active camera. 
+
+\begin{DoxyReturn}{Returns}
+A pointer to the active camera. 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_ac941544d0e8252aaad1bfb3895611e05}\index{Eng::Base@{Eng::Base}!engLoadSceneFromOVO@{engLoadSceneFromOVO}}
+\index{engLoadSceneFromOVO@{engLoadSceneFromOVO}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{engLoadSceneFromOVO()}{engLoadSceneFromOVO()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_ac941544d0e8252aaad1bfb3895611e05} 
+void Eng\+::\+Base\+::eng\+Load\+Scene\+From\+OVO (\begin{DoxyParamCaption}\item[{std\+::string}]{path}{}\end{DoxyParamCaption})}
+
+
+
+Loads a scene from an OVO file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em path} & The path to the OVO file. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_af169692b22392375234aca8a7994ce74}\index{Eng::Base@{Eng::Base}!engRenderScene@{engRenderScene}}
+\index{engRenderScene@{engRenderScene}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{engRenderScene()}{engRenderScene()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_af169692b22392375234aca8a7994ce74} 
+void Eng\+::\+Base\+::eng\+Render\+Scene (\begin{DoxyParamCaption}\item[{const glm\+::mat4 \&}]{C}{}\end{DoxyParamCaption}) const}
+
+
+
+Renders the scene. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em C} & The transformation matrix to apply to the scene. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a25d21aa4a97ed90f6b04c55dccdbadb2}\index{Eng::Base@{Eng::Base}!engRenderShadows@{engRenderShadows}}
+\index{engRenderShadows@{engRenderShadows}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{engRenderShadows()}{engRenderShadows()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a25d21aa4a97ed90f6b04c55dccdbadb2} 
+void Eng\+::\+Base\+::eng\+Render\+Shadows (\begin{DoxyParamCaption}\item[{const glm\+::mat4 \&}]{view\+Matrix}{, }\item[{\mbox{\hyperlink{class_eng_1_1_mesh}{Eng\+::\+Mesh}} \texorpdfstring{$\ast$}{*}}]{ground\+Node}{, }\item[{float}]{offset}{}\end{DoxyParamCaption})}
+
+
+
+Renders the shadows. 
+
+Renders shadows on a ground plane.
+
+
+\begin{DoxyParams}{Parameters}
+{\em view\+Matrix} & The view matrix of the camera. \\
+\hline
+{\em ground\+Node} & The node to cast the shadows on. \\
+\hline
+{\em offset} & The offset to apply to the shadows.\\
+\hline
+{\em view\+Matrix} & The view matrix of the camera. \\
+\hline
+{\em ground\+Node} & The mesh of the ground. \\
+\hline
+{\em offset} & The offset to apply to the shadow plane to avoid Z-\/fighting. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a307b6fefe190d9a673574bcf0c3b14de}\index{Eng::Base@{Eng::Base}!engSwitchLight@{engSwitchLight}}
+\index{engSwitchLight@{engSwitchLight}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{engSwitchLight()}{engSwitchLight()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a307b6fefe190d9a673574bcf0c3b14de} 
+void Eng\+::\+Base\+::eng\+Switch\+Light (\begin{DoxyParamCaption}\item[{unsigned int}]{nr}{, }\item[{bool}]{light\+On}{}\end{DoxyParamCaption})}
+
+
+
+Switches a light on or off. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nr} & The index of the light to switch. \\
+\hline
+{\em light\+On} & True to turn the light on, false to turn it off. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a88850a81b9c70e76faae8212a35c722f}\index{Eng::Base@{Eng::Base}!free@{free}}
+\index{free@{free}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{free()}{free()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a88850a81b9c70e76faae8212a35c722f} 
+bool Eng\+::\+Base\+::free (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Free internal components. \begin{DoxyReturn}{Returns}
+TF 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_a3c21bcd7bace09d5913ced6de5b15518}\index{Eng::Base@{Eng::Base}!getInstance@{getInstance}}
+\index{getInstance@{getInstance}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{getInstance()}{getInstance()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a3c21bcd7bace09d5913ced6de5b15518} 
+\mbox{\hyperlink{class_eng_1_1_base}{Eng\+::\+Base}} \mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\+\_\+\+API}} \& Eng\+::\+Base\+::get\+Instance (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Gets a reference to the (unique) singleton instance. \begin{DoxyReturn}{Returns}
+reference to singleton instance 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_a6a267e7d0f086f9312ca90f39d01ee04}\index{Eng::Base@{Eng::Base}!getSceneList@{getSceneList}}
+\index{getSceneList@{getSceneList}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{getSceneList()}{getSceneList()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a6a267e7d0f086f9312ca90f39d01ee04} 
+\mbox{\hyperlink{class_eng_1_1_list}{Eng\+::\+List}} \texorpdfstring{$\ast$}{*} Eng\+::\+Base\+::get\+Scene\+List (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets the list of nodes in the scene. 
+
+\begin{DoxyReturn}{Returns}
+A pointer to the list of nodes. 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_a155f248614b454a80c1343ae1f06e150}\index{Eng::Base@{Eng::Base}!getSceneRoot@{getSceneRoot}}
+\index{getSceneRoot@{getSceneRoot}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{getSceneRoot()}{getSceneRoot()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a155f248614b454a80c1343ae1f06e150} 
+\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*} Eng\+::\+Base\+::get\+Scene\+Root (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets the root node of the scene. 
+
+\begin{DoxyReturn}{Returns}
+A pointer to the root node. 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_a696c39647d652dc4d8f5644bf79de342}\index{Eng::Base@{Eng::Base}!init@{init}}
+\index{init@{init}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a696c39647d652dc4d8f5644bf79de342} 
+bool Eng\+::\+Base\+::init (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{argv}{\mbox{[}$\,$\mbox{]}, }\item[{const char \texorpdfstring{$\ast$}{*}}]{window\+Name}{}\end{DoxyParamCaption})}
+
+Init internal components. \begin{DoxyReturn}{Returns}
+TF 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_a634a31efa03e755d0c4ac43319a5804a}\index{Eng::Base@{Eng::Base}!moveNodeDelta@{moveNodeDelta}}
+\index{moveNodeDelta@{moveNodeDelta}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{moveNodeDelta()}{moveNodeDelta()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a634a31efa03e755d0c4ac43319a5804a} 
+void Eng\+::\+Base\+::move\+Node\+Delta (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}}]{node}{, }\item[{glm\+::vec3}]{delta}{}\end{DoxyParamCaption})}
+
+
+
+Moves a node by a certain amount. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em node} & The node to move. \\
+\hline
+{\em delta} & The amount to move the node by. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a783b10284af34d987bb093173c9a8905}\index{Eng::Base@{Eng::Base}!moveNodeTo@{moveNodeTo}}
+\index{moveNodeTo@{moveNodeTo}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{moveNodeTo()}{moveNodeTo()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a783b10284af34d987bb093173c9a8905} 
+void Eng\+::\+Base\+::move\+Node\+To (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}}]{node}{, }\item[{glm\+::vec3}]{new\+Position}{}\end{DoxyParamCaption})}
+
+
+
+Moves a node to a new position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em node} & The node to move. \\
+\hline
+{\em new\+Position} & The new position of the node. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_ac4eb1f66179273abba59260a6b4c5cbd}\index{Eng::Base@{Eng::Base}!operator=@{operator=}}
+\index{operator=@{operator=}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_ac4eb1f66179273abba59260a6b4c5cbd} 
+void Eng\+::\+Base\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_eng_1_1_base_ac9bc36f2293d517cc6f1b2ab348d4f69}{Base}} const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{class_eng_1_1_base_aa48f71b83a1e6fade0ea3e468d66216e}\index{Eng::Base@{Eng::Base}!renderLabel@{renderLabel}}
+\index{renderLabel@{renderLabel}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{renderLabel()}{renderLabel()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_aa48f71b83a1e6fade0ea3e468d66216e} 
+void Eng\+::\+Base\+::render\+Label (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespace_eng_ae174b7f9ac68c532b913361ccac53fb6}{Eng\+::\+Corners}}}]{corner}{, }\item[{const std\+::string \&}]{text}{, }\item[{float}]{padding}{}\end{DoxyParamCaption})}
+
+
+
+Renders a label on the screen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em corner} & The corner of the screen to render the label in. \\
+\hline
+{\em text} & The text of the label. \\
+\hline
+{\em padding} & The padding to apply to the label. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_af9d75930b65b456bb6be257f7d217fe5}\index{Eng::Base@{Eng::Base}!rotateNode@{rotateNode}}
+\index{rotateNode@{rotateNode}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{rotateNode()}{rotateNode()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_af9d75930b65b456bb6be257f7d217fe5} 
+void Eng\+::\+Base\+::rotate\+Node (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}}]{node}{, }\item[{float}]{degrees}{, }\item[{glm\+::vec3}]{direction}{}\end{DoxyParamCaption})}
+
+
+
+Rotates a node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em node} & The node to rotate. \\
+\hline
+{\em degrees} & The number of degrees to rotate the node by. \\
+\hline
+{\em direction} & The axis to rotate the node around. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a8507aecf15e0ca5100c90725b6df7a20}\index{Eng::Base@{Eng::Base}!run@{run}}
+\index{run@{run}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{run()}{run()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a8507aecf15e0ca5100c90725b6df7a20} 
+void Eng\+::\+Base\+::run (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Starts the engine\textquotesingle{}s main loop. 
+
+Run method that start the freeglutmainloop method \begin{DoxyReturn}{Returns}
+TF 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_a6ad043fc6a9e54509b6c836d941e7d35}\index{Eng::Base@{Eng::Base}!setDisplayCallback@{setDisplayCallback}}
+\index{setDisplayCallback@{setDisplayCallback}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setDisplayCallback()}{setDisplayCallback()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a6ad043fc6a9e54509b6c836d941e7d35} 
+void Eng\+::\+Base\+::set\+Display\+Callback (\begin{DoxyParamCaption}\item[{void(\texorpdfstring{$\ast$}{*}}]{callback~}{)()}\end{DoxyParamCaption})}
+
+
+
+Sets the display callback function. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em callback} & The function to be called when the screen needs to be redrawn.\\
+\hline
+\end{DoxyParams}
+Set a display callback from the client environment \begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\Hypertarget{class_eng_1_1_base_ae458c5e0d412a11eaaafaa1f5bdf5c89}\index{Eng::Base@{Eng::Base}!setKeyboardCallback@{setKeyboardCallback}}
+\index{setKeyboardCallback@{setKeyboardCallback}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setKeyboardCallback()}{setKeyboardCallback()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_ae458c5e0d412a11eaaafaa1f5bdf5c89} 
+void Eng\+::\+Base\+::set\+Keyboard\+Callback (\begin{DoxyParamCaption}\item[{void(\texorpdfstring{$\ast$}{*}}]{callback~}{)(int key)}\end{DoxyParamCaption})}
+
+
+
+Sets the keyboard callback function. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em callback} & The function to be called when a key is pressed. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_af400e3ef37f0d98b7f5014fc4db29e12}\index{Eng::Base@{Eng::Base}!setSceneRoot@{setSceneRoot}}
+\index{setSceneRoot@{setSceneRoot}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setSceneRoot()}{setSceneRoot()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_af400e3ef37f0d98b7f5014fc4db29e12} 
+void Eng\+::\+Base\+::set\+Scene\+Root (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Sets the root node of the scene. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em root} & The node to be set as the root. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a5bba187f83dfc07f70f0d1cc13d92313}\index{Eng::Base@{Eng::Base}!setSpecialKeyCallback@{setSpecialKeyCallback}}
+\index{setSpecialKeyCallback@{setSpecialKeyCallback}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{setSpecialKeyCallback()}{setSpecialKeyCallback()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a5bba187f83dfc07f70f0d1cc13d92313} 
+void Eng\+::\+Base\+::set\+Special\+Key\+Callback (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespace_eng_a0abf641832321fe2082ed4a935e8a14a}{Eng\+::\+Input\+Callback}}}]{callback}{}\end{DoxyParamCaption})}
+
+
+
+Sets the special key callback function. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em callback} & The function to be called when a special key is pressed. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_eng_1_1_base_a2308596c88057626c96570c2c2dbfc11}\index{Eng::Base@{Eng::Base}!toggleActiveCamera@{toggleActiveCamera}}
+\index{toggleActiveCamera@{toggleActiveCamera}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{toggleActiveCamera()}{toggleActiveCamera()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a2308596c88057626c96570c2c2dbfc11} 
+void Eng\+::\+Base\+::toggle\+Active\+Camera (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Toggles between the available cameras. 
+
+\Hypertarget{class_eng_1_1_base_a9b75ff9a62867f65e7d2884450d5e063}\index{Eng::Base@{Eng::Base}!toggleShowFrames@{toggleShowFrames}}
+\index{toggleShowFrames@{toggleShowFrames}!Eng::Base@{Eng::Base}}
+\doxysubsubsection{\texorpdfstring{toggleShowFrames()}{toggleShowFrames()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_base_a9b75ff9a62867f65e7d2884450d5e063} 
+void Eng\+::\+Base\+::toggle\+Show\+Frames (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Toggles the display of the frame rate. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{engine_8h}{engine.\+h}}\item 
+\mbox{\hyperlink{engine_8cpp}{engine.\+cpp}}\end{DoxyCompactItemize}

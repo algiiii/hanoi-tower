@@ -1,0 +1,83 @@
+\doxysection{Eng\+::Object Class Reference}
+\hypertarget{class_eng_1_1_object}{}\label{class_eng_1_1_object}\index{Eng::Object@{Eng::Object}}
+
+
+{\ttfamily \#include $<$engine.\+h$>$}
+
+Inheritance diagram for Eng\+::Object\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=9.000000cm]{class_eng_1_1_object}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_object_ae07c6d39eff0d3b7678ea6633303e05e}{Object}} (std\+::string name)
+\item 
+unsigned int \mbox{\hyperlink{class_eng_1_1_object_ace6903473ab7ca31cd6817a0d7b2aa2e}{get\+Id}} () const
+\item 
+std\+::string \mbox{\hyperlink{class_eng_1_1_object_acb9b466607cb80beaaa30ece2f7f570a}{get\+Name}} () const
+\item 
+void \mbox{\hyperlink{class_eng_1_1_object_a741baf738c82a3f9186d7ff1374c3763}{set\+Name}} (std\+::string new\+Name)
+\item 
+virtual \mbox{\hyperlink{class_eng_1_1_object_a0e68a379f620491d70729d948ea01b0e}{\texorpdfstring{$\sim$}{\string~}\+Object}} ()=default
+\item 
+virtual void \mbox{\hyperlink{class_eng_1_1_object_ae94476473d2688268fb389b0e1f61404}{render}} (const glm\+::mat4 \&world\+Matrix) const =0
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_eng_1_1_object_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_eng_1_1_object_ae07c6d39eff0d3b7678ea6633303e05e}\index{Eng::Object@{Eng::Object}!Object@{Object}}
+\index{Object@{Object}!Eng::Object@{Eng::Object}}
+\doxysubsubsection{\texorpdfstring{Object()}{Object()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_object_ae07c6d39eff0d3b7678ea6633303e05e} 
+Object\+::\+Object (\begin{DoxyParamCaption}\item[{std\+::string}]{name}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_eng_1_1_object_a0e68a379f620491d70729d948ea01b0e}\index{Eng::Object@{Eng::Object}!````~Object@{\texorpdfstring{$\sim$}{\string~}Object}}
+\index{````~Object@{\texorpdfstring{$\sim$}{\string~}Object}!Eng::Object@{Eng::Object}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Object()}{\string~Object()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_object_a0e68a379f620491d70729d948ea01b0e} 
+virtual Eng\+::\+Object\+::\texorpdfstring{$\sim$}{\string~}\+Object (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_eng_1_1_object_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_eng_1_1_object_ace6903473ab7ca31cd6817a0d7b2aa2e}\index{Eng::Object@{Eng::Object}!getId@{getId}}
+\index{getId@{getId}!Eng::Object@{Eng::Object}}
+\doxysubsubsection{\texorpdfstring{getId()}{getId()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_object_ace6903473ab7ca31cd6817a0d7b2aa2e} 
+unsigned int Object\+::get\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_eng_1_1_object_acb9b466607cb80beaaa30ece2f7f570a}\index{Eng::Object@{Eng::Object}!getName@{getName}}
+\index{getName@{getName}!Eng::Object@{Eng::Object}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_object_acb9b466607cb80beaaa30ece2f7f570a} 
+std\+::string Object\+::get\+Name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_eng_1_1_object_ae94476473d2688268fb389b0e1f61404}\index{Eng::Object@{Eng::Object}!render@{render}}
+\index{render@{render}!Eng::Object@{Eng::Object}}
+\doxysubsubsection{\texorpdfstring{render()}{render()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_object_ae94476473d2688268fb389b0e1f61404} 
+virtual void Eng\+::\+Object\+::render (\begin{DoxyParamCaption}\item[{const glm\+::mat4 \&}]{world\+Matrix}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \mbox{\hyperlink{class_camera_aa00cf101fb7195fd18c747afe7260205}{Camera}}, \mbox{\hyperlink{class_directional_a72d241ab3713706864d3b095591fedb2}{Directional}}, \mbox{\hyperlink{class_eng_1_1_camera_a9577e81f913f9be64c77096518f08e14}{Eng\+::\+Camera}}, \mbox{\hyperlink{class_eng_1_1_directional_a72d241ab3713706864d3b095591fedb2}{Eng\+::\+Directional}}, \mbox{\hyperlink{class_eng_1_1_light_abf6fa358c15862416a5433d43676cb84}{Eng\+::\+Light}}, \mbox{\hyperlink{class_eng_1_1_list_a32ff9a2b642189d8e005d02a40bb50d1}{Eng\+::\+List}}, \mbox{\hyperlink{class_eng_1_1_material_a13480a910930d6842803b9827adf52d4}{Eng\+::\+Material}}, \mbox{\hyperlink{class_eng_1_1_mesh_a86910aa046073ba05acf52302091a45a}{Eng\+::\+Mesh}}, \mbox{\hyperlink{class_eng_1_1_node_adbc41d787de96fd315c33c6ab09ca417}{Eng\+::\+Node}}, \mbox{\hyperlink{class_eng_1_1_omni_a3fd90d97ba39525601c5deeb41ec4757}{Eng\+::\+Omni}}, \mbox{\hyperlink{class_eng_1_1_orthographic_a14918d7f71cd211a1eb67beb4c800c1e}{Eng\+::\+Orthographic}}, \mbox{\hyperlink{class_eng_1_1_perspective_a37fb49f3e79362b7d117ce2b15581492}{Eng\+::\+Perspective}}, \mbox{\hyperlink{class_eng_1_1_spot_aac9733c41142ad8dce99fd0903a808e3}{Eng\+::\+Spot}}, \mbox{\hyperlink{class_eng_1_1_texture_a7677e366ab6f7e71f203f36631ffd6c1}{Eng\+::\+Texture}}, \mbox{\hyperlink{class_light_a1d2d57feb57357195a76498b079f6e8b}{Light}}, \mbox{\hyperlink{class_list_a32ff9a2b642189d8e005d02a40bb50d1}{List}}, \mbox{\hyperlink{class_material_a13480a910930d6842803b9827adf52d4}{Material}}, \mbox{\hyperlink{class_mesh_a86910aa046073ba05acf52302091a45a}{Mesh}}, \mbox{\hyperlink{class_node_adbc41d787de96fd315c33c6ab09ca417}{Node}}, \mbox{\hyperlink{class_omni_a607333c7160bbc93edbae55e077fcfe5}{Omni}}, \mbox{\hyperlink{class_orthographic_a14918d7f71cd211a1eb67beb4c800c1e}{Orthographic}}, \mbox{\hyperlink{class_perspective_a37fb49f3e79362b7d117ce2b15581492}{Perspective}}, \mbox{\hyperlink{class_spot_aef5ec486a0a662ecc2c4d635c3b6a2d8}{Spot}}, and \mbox{\hyperlink{class_texture_a7677e366ab6f7e71f203f36631ffd6c1}{Texture}}.
+
+\Hypertarget{class_eng_1_1_object_a741baf738c82a3f9186d7ff1374c3763}\index{Eng::Object@{Eng::Object}!setName@{setName}}
+\index{setName@{setName}!Eng::Object@{Eng::Object}}
+\doxysubsubsection{\texorpdfstring{setName()}{setName()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_object_a741baf738c82a3f9186d7ff1374c3763} 
+void Object\+::set\+Name (\begin{DoxyParamCaption}\item[{std\+::string}]{new\+Name}{}\end{DoxyParamCaption})}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{engine_8h}{engine.\+h}}\item 
+\mbox{\hyperlink{_object_8cpp}{Object.\+cpp}}\end{DoxyCompactItemize}

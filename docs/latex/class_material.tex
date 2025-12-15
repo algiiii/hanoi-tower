@@ -1,0 +1,159 @@
+\doxysection{Material Class Reference}
+\hypertarget{class_material}{}\label{class_material}\index{Material@{Material}}
+
+
+{\ttfamily \#include $<$Material.\+h$>$}
+
+Inheritance diagram for Material\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_material}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_material_ab1cd0d2f3db987e21f9822992ade20e4}{Material}} (std\+::string name, glm\+::vec4 emission, glm\+::vec4 ambient, glm\+::vec4 diffuse, glm\+::vec4 specular, float shiness)
+\item 
+void \mbox{\hyperlink{class_material_a4fd323b93a7a95613a935309bfd5b46e}{set\+Emission}} (glm\+::vec4 new\+Emission)
+\item 
+void \mbox{\hyperlink{class_material_af110a2d677c55f377b1ff4d8b0cc8663}{set\+Ambient}} (glm\+::vec4 new\+Ambient)
+\item 
+void \mbox{\hyperlink{class_material_aee3bc7673dc8a883a3f304e230e2b91f}{set\+Diffuse}} (glm\+::vec4 new\+Diffuse)
+\item 
+void \mbox{\hyperlink{class_material_a4c12b101415301bce112980247c88992}{set\+Specular}} (glm\+::vec4 new\+Specular)
+\item 
+void \mbox{\hyperlink{class_material_ad8942e86d82cbbc5640138fe05556a5f}{set\+Shiness}} (float new\+Shiness)
+\item 
+void \mbox{\hyperlink{class_material_a13480a910930d6842803b9827adf52d4}{render}} (const glm\+::mat4 \&world\+Matrix) const override
+\item 
+glm\+::vec4 \mbox{\hyperlink{class_material_a98367e6c3ff4f5da195cf4489b5edae9}{get\+Emission}} ()
+\item 
+glm\+::vec4 \mbox{\hyperlink{class_material_a5dd60583476a8d3e3398022b7fe5cd36}{get\+Ambient}} ()
+\item 
+glm\+::vec4 \mbox{\hyperlink{class_material_aacea5d2542fc837b58bfc37aaa677857}{get\+Diffuse}} ()
+\item 
+glm\+::vec4 \mbox{\hyperlink{class_material_a59a0fb77d79ffa449bb4fe8304ee2a36}{get\+Specular}} ()
+\item 
+float \mbox{\hyperlink{class_material_aa069b0b30a6153b30ba9ba9ecd6be468}{get\+Shiness}} ()
+\item 
+\mbox{\hyperlink{class_material_a2c19452d71f54075df8f5405b03129f4}{\texorpdfstring{$\sim$}{\string~}\+Material}} ()
+\item 
+void \mbox{\hyperlink{class_material_a488caecdfd1e8fbcfed31bfc8c7c1c00}{set\+Texture}} (\mbox{\hyperlink{class_eng_1_1_texture}{Eng\+::\+Texture}} \texorpdfstring{$\ast$}{*}texture)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_object_ae07c6d39eff0d3b7678ea6633303e05e}{Object}} (std\+::string name)
+\item 
+unsigned int \mbox{\hyperlink{class_eng_1_1_object_ace6903473ab7ca31cd6817a0d7b2aa2e}{get\+Id}} () const
+\item 
+std\+::string \mbox{\hyperlink{class_eng_1_1_object_acb9b466607cb80beaaa30ece2f7f570a}{get\+Name}} () const
+\item 
+void \mbox{\hyperlink{class_eng_1_1_object_a741baf738c82a3f9186d7ff1374c3763}{set\+Name}} (std\+::string new\+Name)
+\item 
+virtual \mbox{\hyperlink{class_eng_1_1_object_a0e68a379f620491d70729d948ea01b0e}{\texorpdfstring{$\sim$}{\string~}\+Object}} ()=default
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_material_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_material_ab1cd0d2f3db987e21f9822992ade20e4}\index{Material@{Material}!Material@{Material}}
+\index{Material@{Material}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{Material()}{Material()}}
+{\footnotesize\ttfamily \label{class_material_ab1cd0d2f3db987e21f9822992ade20e4} 
+Material\+::\+Material (\begin{DoxyParamCaption}\item[{std\+::string}]{name}{, }\item[{glm\+::vec4}]{emission}{, }\item[{glm\+::vec4}]{ambient}{, }\item[{glm\+::vec4}]{diffuse}{, }\item[{glm\+::vec4}]{specular}{, }\item[{float}]{shiness}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_material_a2c19452d71f54075df8f5405b03129f4}\index{Material@{Material}!````~Material@{\texorpdfstring{$\sim$}{\string~}Material}}
+\index{````~Material@{\texorpdfstring{$\sim$}{\string~}Material}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Material()}{\string~Material()}}
+{\footnotesize\ttfamily \label{class_material_a2c19452d71f54075df8f5405b03129f4} 
+Material\+::\texorpdfstring{$\sim$}{\string~}\+Material (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_material_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_material_a5dd60583476a8d3e3398022b7fe5cd36}\index{Material@{Material}!getAmbient@{getAmbient}}
+\index{getAmbient@{getAmbient}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{getAmbient()}{getAmbient()}}
+{\footnotesize\ttfamily \label{class_material_a5dd60583476a8d3e3398022b7fe5cd36} 
+glm\+::vec4 Material\+::get\+Ambient (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_material_aacea5d2542fc837b58bfc37aaa677857}\index{Material@{Material}!getDiffuse@{getDiffuse}}
+\index{getDiffuse@{getDiffuse}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{getDiffuse()}{getDiffuse()}}
+{\footnotesize\ttfamily \label{class_material_aacea5d2542fc837b58bfc37aaa677857} 
+glm\+::vec4 Material\+::get\+Diffuse (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_material_a98367e6c3ff4f5da195cf4489b5edae9}\index{Material@{Material}!getEmission@{getEmission}}
+\index{getEmission@{getEmission}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{getEmission()}{getEmission()}}
+{\footnotesize\ttfamily \label{class_material_a98367e6c3ff4f5da195cf4489b5edae9} 
+glm\+::vec4 Material\+::get\+Emission (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_material_aa069b0b30a6153b30ba9ba9ecd6be468}\index{Material@{Material}!getShiness@{getShiness}}
+\index{getShiness@{getShiness}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{getShiness()}{getShiness()}}
+{\footnotesize\ttfamily \label{class_material_aa069b0b30a6153b30ba9ba9ecd6be468} 
+float Material\+::get\+Shiness (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_material_a59a0fb77d79ffa449bb4fe8304ee2a36}\index{Material@{Material}!getSpecular@{getSpecular}}
+\index{getSpecular@{getSpecular}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{getSpecular()}{getSpecular()}}
+{\footnotesize\ttfamily \label{class_material_a59a0fb77d79ffa449bb4fe8304ee2a36} 
+glm\+::vec4 Material\+::get\+Specular (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_material_a13480a910930d6842803b9827adf52d4}\index{Material@{Material}!render@{render}}
+\index{render@{render}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{render()}{render()}}
+{\footnotesize\ttfamily \label{class_material_a13480a910930d6842803b9827adf52d4} 
+void Material\+::render (\begin{DoxyParamCaption}\item[{const glm\+::mat4 \&}]{world\+Matrix}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_eng_1_1_object_ae94476473d2688268fb389b0e1f61404}{Eng\+::\+Object}}.
+
+\Hypertarget{class_material_af110a2d677c55f377b1ff4d8b0cc8663}\index{Material@{Material}!setAmbient@{setAmbient}}
+\index{setAmbient@{setAmbient}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{setAmbient()}{setAmbient()}}
+{\footnotesize\ttfamily \label{class_material_af110a2d677c55f377b1ff4d8b0cc8663} 
+void Material\+::set\+Ambient (\begin{DoxyParamCaption}\item[{glm\+::vec4}]{new\+Ambient}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_material_aee3bc7673dc8a883a3f304e230e2b91f}\index{Material@{Material}!setDiffuse@{setDiffuse}}
+\index{setDiffuse@{setDiffuse}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{setDiffuse()}{setDiffuse()}}
+{\footnotesize\ttfamily \label{class_material_aee3bc7673dc8a883a3f304e230e2b91f} 
+void Material\+::set\+Diffuse (\begin{DoxyParamCaption}\item[{glm\+::vec4}]{new\+Diffuse}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_material_a4fd323b93a7a95613a935309bfd5b46e}\index{Material@{Material}!setEmission@{setEmission}}
+\index{setEmission@{setEmission}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{setEmission()}{setEmission()}}
+{\footnotesize\ttfamily \label{class_material_a4fd323b93a7a95613a935309bfd5b46e} 
+void Material\+::set\+Emission (\begin{DoxyParamCaption}\item[{glm\+::vec4}]{new\+Emission}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_material_ad8942e86d82cbbc5640138fe05556a5f}\index{Material@{Material}!setShiness@{setShiness}}
+\index{setShiness@{setShiness}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{setShiness()}{setShiness()}}
+{\footnotesize\ttfamily \label{class_material_ad8942e86d82cbbc5640138fe05556a5f} 
+void Material\+::set\+Shiness (\begin{DoxyParamCaption}\item[{float}]{new\+Shiness}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_material_a4c12b101415301bce112980247c88992}\index{Material@{Material}!setSpecular@{setSpecular}}
+\index{setSpecular@{setSpecular}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{setSpecular()}{setSpecular()}}
+{\footnotesize\ttfamily \label{class_material_a4c12b101415301bce112980247c88992} 
+void Material\+::set\+Specular (\begin{DoxyParamCaption}\item[{glm\+::vec4}]{new\+Specular}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_material_a488caecdfd1e8fbcfed31bfc8c7c1c00}\index{Material@{Material}!setTexture@{setTexture}}
+\index{setTexture@{setTexture}!Material@{Material}}
+\doxysubsubsection{\texorpdfstring{setTexture()}{setTexture()}}
+{\footnotesize\ttfamily \label{class_material_a488caecdfd1e8fbcfed31bfc8c7c1c00} 
+void Material\+::set\+Texture (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_eng_1_1_texture}{Eng\+::\+Texture}} \texorpdfstring{$\ast$}{*}}]{texture}{}\end{DoxyParamCaption})}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_material_8h}{Material.\+h}}\end{DoxyCompactItemize}

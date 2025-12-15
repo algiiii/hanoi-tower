@@ -1,0 +1,35 @@
+\doxysection{List.\+h}
+\hypertarget{_list_8h_source}{}\label{_list_8h_source}\mbox{\hyperlink{_list_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{keyword}{class\ }\mbox{\hyperlink{engine_8h_a2ef14742296b6d1fdaf5e70dfdd60996}{ENG\_API}}\ \mbox{\hyperlink{class_list_af498eace9c7c4b888f4f3c354b3b8f5a}{List}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_eng_1_1_object}{Eng::Object}}\ \{}
+\DoxyCodeLine{00005\ \ \ \ \ }
+\DoxyCodeLine{00006\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }Instance\ \{}
+\DoxyCodeLine{00007\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ nodePtr;}
+\DoxyCodeLine{00008\ \ \ \ \ \ \ \ \ \ \ \ \ glm::mat4\ nodeWorldMatrix;}
+\DoxyCodeLine{00009\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_list_af498eace9c7c4b888f4f3c354b3b8f5a}{List}}(std::string\ name);}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_list_afe5a3867f3526eb0c318101ccbb3528c}{increaseLightNumber}}();\ }
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_list_a56b7fa208428ebf3c7a826ecac1318e7}{pass}}(\mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ node,\ glm::mat4\ M);}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_list_a32ff9a2b642189d8e005d02a40bb50d1}{render}}(\textcolor{keyword}{const}\ glm::mat4\ \&C)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_list_aaf31bdfe182588f57cd9665a778f81dd}{renderShadows}}(\textcolor{keyword}{const}\ glm::mat4\&\ C)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_list_a81ca37a5502b5a3905c59bf4b3f2dc3c}{emptyList}}();}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_eng_1_1_node}{Eng::Node}}*\ \mbox{\hyperlink{class_list_a8aae67f321555d46685eed2ce5647814}{peek}}();}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_list_aed3a01ae442b9903e8fa8310bd05b72e}{renderShadows}}(\textcolor{keyword}{const}\ glm::mat4\&\ C,\ \textcolor{keywordtype}{float}\ minHeight)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00025\ \ \ \ \ \ std::vector<Instance>\ instances;}
+\DoxyCodeLine{00026\ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ numberLights;\ }
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \};}
+\DoxyCodeLine{00030\ }
+
+\end{DoxyCode}

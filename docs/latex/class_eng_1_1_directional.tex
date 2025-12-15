@@ -1,0 +1,146 @@
+\doxysection{Eng\+::Directional Class Reference}
+\hypertarget{class_eng_1_1_directional}{}\label{class_eng_1_1_directional}\index{Eng::Directional@{Eng::Directional}}
+
+
+{\ttfamily \#include $<$engine.\+h$>$}
+
+Inheritance diagram for Eng\+::Directional\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=4.000000cm]{class_eng_1_1_directional}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_directional_a6e1530d2bebc4f9e38dfdb656c566629}{Directional}} (std\+::string name, \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}parent, glm\+::mat4 matrix, glm\+::vec4 ambient, glm\+::vec4 diffuse, glm\+::vec4 specular)
+\item 
+\mbox{\hyperlink{class_eng_1_1_directional_a6c87dac4e31ea94e8159edc0586f5fad}{\texorpdfstring{$\sim$}{\string~}\+Directional}} ()
+\item 
+void \mbox{\hyperlink{class_eng_1_1_directional_a72d241ab3713706864d3b095591fedb2}{render}} (const glm\+::mat4 \&world\+Matrix) const override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_light}{Eng\+::\+Light}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_light_a0384b02faa9dee0b4b0c25f7ae2a9eb4}{Light}} (std\+::string name, \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}parent, glm\+::mat4 matrix, glm\+::vec4 ambient, glm\+::vec4 diffuse, glm\+::vec4 specular)
+\item 
+\mbox{\hyperlink{class_eng_1_1_light_a4dd1ac942bebc5f5fa2d742a900a1a2f}{\texorpdfstring{$\sim$}{\string~}\+Light}} ()=default
+\item 
+void \mbox{\hyperlink{class_eng_1_1_light_a7a9f3b7fa887fc05f09bdbc686582d91}{set\+Ambient}} (glm\+::vec4 ambient)
+\item 
+void \mbox{\hyperlink{class_eng_1_1_light_a01a783d689d194c1d0823304721bbc74}{set\+Diffuse}} (glm\+::vec4 ambient)
+\item 
+void \mbox{\hyperlink{class_eng_1_1_light_a27de139691da34fc0d5b920dc5c698d7}{set\+Specular}} (glm\+::vec4 ambient)
+\item 
+glm\+::vec4 \mbox{\hyperlink{class_eng_1_1_light_af8301704fd80d5948ffb0f50a9919810}{get\+Ambient}} ()
+\item 
+glm\+::vec4 \mbox{\hyperlink{class_eng_1_1_light_a77698b0dab118c9d8a07be583f5fb890}{get\+Diffuse}} ()
+\item 
+glm\+::vec4 \mbox{\hyperlink{class_eng_1_1_light_a8300421f327aed73849e0cf944c875b9}{get\+Specular}} ()
+\item 
+glm\+::vec4 \mbox{\hyperlink{class_eng_1_1_light_aadf31d98e73142db66f9612cb9cb68a8}{get\+Position}} () const
+\item 
+unsigned int \mbox{\hyperlink{class_eng_1_1_light_af56ad5ab718f64e10d06646c00613f28}{get\+Light\+Number}} () const
+\item 
+void \mbox{\hyperlink{class_eng_1_1_light_a8c2005958def02cd485a58d585add05c}{set\+Light\+Number}} (unsigned int nr)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_node}{Eng\+::\+Node}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_node_ad3af0476ffac47691d6b116b5809157f}{Node}} (std\+::string name, \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}parent, glm\+::mat4 matrix)
+\begin{DoxyCompactList}\small\item\em Constructs a new \doxylink{class_eng_1_1_node}{Node} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_af16d18f3e47bc4be903d0c43c070d534}{set\+Matrix}} (glm\+::mat4 new\+Matrix)
+\begin{DoxyCompactList}\small\item\em Sets the transformation matrix of the node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_eng_1_1_node_aa0840c3cb5c7159be6d992adecd2097c}{\texorpdfstring{$\sim$}{\string~}\+Node}} ()
+\begin{DoxyCompactList}\small\item\em Destroys the \doxylink{class_eng_1_1_node}{Node} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_af6ac78f1da4dbeae095cc8067dc7a5e0}{get\+Parent}} ()
+\begin{DoxyCompactList}\small\item\em Gets the parent node of the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a7e23fcd1d980e25960c4cc049ad80258}{set\+Parent}} (\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}new\+Parent)
+\begin{DoxyCompactList}\small\item\em Sets the parent node of the node. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{class_eng_1_1_node_a1b91660f1428e7b785c9d55a9f0997de}{get\+Children}} ()
+\begin{DoxyCompactList}\small\item\em Gets the children of the node. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{class_eng_1_1_node_ab46a95c35061662de2123dded3d08776}{get\+Children\+Size}} ()
+\begin{DoxyCompactList}\small\item\em Gets the number of children of the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a4705dca2698859370c18aca65db2a2ce}{add\+Child}} (\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}new\+Child)
+\begin{DoxyCompactList}\small\item\em Adds a child to the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_adf7d059e63dddb29facda3851b3d9ede}{remove\+Child\+By\+Index}} (unsigned int index)
+\begin{DoxyCompactList}\small\item\em Removes a child from the node by its index. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a4661e133b6ff709bd54a283b3a553098}{remove\+Child\+By\+Id}} (unsigned int id)
+\begin{DoxyCompactList}\small\item\em Removes a child from the node by its id. \end{DoxyCompactList}\item 
+glm\+::mat4 \mbox{\hyperlink{class_eng_1_1_node_a0aca4b177a750388885f7822292b023e}{get\+World\+Coordinates}} () const
+\begin{DoxyCompactList}\small\item\em Gets the world coordinates of the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_a40c713fc0f8553b60535adbac2a21994}{set\+World\+Coordinates}} (glm\+::mat4 world\+Coords\+Matrix)
+\begin{DoxyCompactList}\small\item\em Sets the world coordinates of the node. \end{DoxyCompactList}\item 
+glm\+::mat4 \mbox{\hyperlink{class_eng_1_1_node_a114b338b42c09c85698b4642f1c81215}{get\+Matrix}} ()
+\begin{DoxyCompactList}\small\item\em Gets the transformation matrix of the node. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_a19c962f6195aca620f99438dfd0d5c67}{get\+Node\+By\+Name}} (std\+::string name)
+\begin{DoxyCompactList}\small\item\em Gets a node by its name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_a54c84a7b9bfcd2d9cd5a53a069b8c2fa}{get\+Child\+By\+Index}} (unsigned int index)
+\begin{DoxyCompactList}\small\item\em Gets a child of the node by its index. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_eng_1_1_node_a6dfce9f0985cd42d11771b5c336f3a5c}{get\+Child\+By\+Id}} (unsigned int id)
+\begin{DoxyCompactList}\small\item\em Gets a child of the node by its id. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_adbc41d787de96fd315c33c6ab09ca417}{render}} (const glm\+::mat4 \&world\+Matrix) const override
+\begin{DoxyCompactList}\small\item\em Renders the node. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_eng_1_1_node_ac0f06952f4a73f2c24c0e0f668a88098}{render\+Shadow}} (const glm\+::mat4 \&world\+Matrix) const
+\begin{DoxyCompactList}\small\item\em Renders the shadow of the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_object}{Eng\+::\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_eng_1_1_object_ae07c6d39eff0d3b7678ea6633303e05e}{Object}} (std\+::string name)
+\item 
+unsigned int \mbox{\hyperlink{class_eng_1_1_object_ace6903473ab7ca31cd6817a0d7b2aa2e}{get\+Id}} () const
+\item 
+std\+::string \mbox{\hyperlink{class_eng_1_1_object_acb9b466607cb80beaaa30ece2f7f570a}{get\+Name}} () const
+\item 
+void \mbox{\hyperlink{class_eng_1_1_object_a741baf738c82a3f9186d7ff1374c3763}{set\+Name}} (std\+::string new\+Name)
+\item 
+virtual \mbox{\hyperlink{class_eng_1_1_object_a0e68a379f620491d70729d948ea01b0e}{\texorpdfstring{$\sim$}{\string~}\+Object}} ()=default
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{class_eng_1_1_light}{Eng\+::\+Light}}}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_eng_1_1_light_a896cc8ad545d05d5600dcb0dd8365316}{setW}} (float w)
+\item 
+unsigned int \mbox{\hyperlink{class_eng_1_1_light_acd6f9ef94b217983ea7e5fcc7879a11c}{get\+Light\+Enum}} (unsigned int index) const
+\item 
+void \mbox{\hyperlink{class_eng_1_1_light_aba7347b8a23b16cc82d12aaf6b1babe7}{set\+Position}} (glm\+::vec3 direction)
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_eng_1_1_directional_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_eng_1_1_directional_a6e1530d2bebc4f9e38dfdb656c566629}\index{Eng::Directional@{Eng::Directional}!Directional@{Directional}}
+\index{Directional@{Directional}!Eng::Directional@{Eng::Directional}}
+\doxysubsubsection{\texorpdfstring{Directional()}{Directional()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_directional_a6e1530d2bebc4f9e38dfdb656c566629} 
+Directional\+::\+Directional (\begin{DoxyParamCaption}\item[{std\+::string}]{name}{, }\item[{\mbox{\hyperlink{class_node}{Node}} \texorpdfstring{$\ast$}{*}}]{parent}{, }\item[{glm\+::mat4}]{matrix}{, }\item[{glm\+::vec4}]{ambient}{, }\item[{glm\+::vec4}]{diffuse}{, }\item[{glm\+::vec4}]{specular}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_eng_1_1_directional_a6c87dac4e31ea94e8159edc0586f5fad}\index{Eng::Directional@{Eng::Directional}!````~Directional@{\texorpdfstring{$\sim$}{\string~}Directional}}
+\index{````~Directional@{\texorpdfstring{$\sim$}{\string~}Directional}!Eng::Directional@{Eng::Directional}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Directional()}{\string~Directional()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_directional_a6c87dac4e31ea94e8159edc0586f5fad} 
+Directional\+::\texorpdfstring{$\sim$}{\string~}\+Directional (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_eng_1_1_directional_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_eng_1_1_directional_a72d241ab3713706864d3b095591fedb2}\index{Eng::Directional@{Eng::Directional}!render@{render}}
+\index{render@{render}!Eng::Directional@{Eng::Directional}}
+\doxysubsubsection{\texorpdfstring{render()}{render()}}
+{\footnotesize\ttfamily \label{class_eng_1_1_directional_a72d241ab3713706864d3b095591fedb2} 
+void Directional\+::render (\begin{DoxyParamCaption}\item[{const glm\+::mat4 \&}]{world\+Matrix}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{class_eng_1_1_light_abf6fa358c15862416a5433d43676cb84}{Eng\+::\+Light}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{engine_8h}{engine.\+h}}\item 
+\mbox{\hyperlink{_directional_8cpp}{Directional.\+cpp}}\end{DoxyCompactItemize}

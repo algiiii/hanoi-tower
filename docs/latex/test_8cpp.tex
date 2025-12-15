@@ -1,0 +1,124 @@
+\doxysection{test.\+cpp File Reference}
+\hypertarget{test_8cpp}{}\label{test_8cpp}\index{test.cpp@{test.cpp}}
+
+
+Unit test completi per il motore grafico. Copre\+: \doxylink{class_object}{Object}, \doxylink{class_node}{Node}, \doxylink{class_mesh}{Mesh}, \doxylink{class_material}{Material}, \doxylink{class_texture}{Texture}, Lights, Cameras, \doxylink{class_list}{List}.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$cassert$>$}\newline
+{\ttfamily \#include $<$cmath$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$glm/gtc/matrix\+\_\+transform.\+hpp$>$}\newline
+{\ttfamily \#include $<$glm/gtc/type\+\_\+ptr.\+hpp$>$}\newline
+{\ttfamily \#include "{}engine.\+h"{}}\newline
+{\ttfamily \#include "{}Mesh.\+h"{}}\newline
+{\ttfamily \#include "{}Material.\+h"{}}\newline
+{\ttfamily \#include "{}Texture.\+h"{}}\newline
+{\ttfamily \#include "{}List.\+h"{}}\newline
+{\ttfamily \#include "{}Perspective.\+h"{}}\newline
+{\ttfamily \#include "{}Orthographic.\+h"{}}\newline
+{\ttfamily \#include "{}Omni.\+h"{}}\newline
+{\ttfamily \#include "{}Directional.\+h"{}}\newline
+{\ttfamily \#include "{}Spot.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{test_8cpp_abb00bb69b5ea2fa0df19d38090d6fee2}{are\+Same}} (float a, float b, float epsilon=0.\+001f)
+\item 
+bool \mbox{\hyperlink{test_8cpp_aa904cab0d3443c232895583b4c4de1b3}{are\+Vec4\+Equal}} (const glm\+::vec4 \&v1, const glm\+::vec4 \&v2)
+\item 
+void \mbox{\hyperlink{test_8cpp_a805e9be852c79db0785c5804f6f28c75}{test\+Object}} ()
+\item 
+void \mbox{\hyperlink{test_8cpp_ac916c5e1fa14452352e2f85888781e37}{test\+Node\+Hierarchy}} ()
+\item 
+void \mbox{\hyperlink{test_8cpp_a8e43c8e443cadde784479a9ab2e03e99}{test\+Matrices}} ()
+\item 
+void \mbox{\hyperlink{test_8cpp_a188948f64de29064bda784ab97ea210b}{test\+Mesh\+And\+Material}} ()
+\item 
+void \mbox{\hyperlink{test_8cpp_a3892bc66ccfe2582e6eba88fd4a6ba01}{test\+Lights}} ()
+\item 
+void \mbox{\hyperlink{test_8cpp_a81f3d77391b07dce04f8f244a46edd99}{test\+Cameras}} ()
+\item 
+void \mbox{\hyperlink{test_8cpp_a9cfcb3386fe43de0c43c80a24c1ea4ce}{test\+List}} ()
+\item 
+void \mbox{\hyperlink{test_8cpp_a8ab1e0bf56abee3ca3157e6cedfdd2c2}{test\+Texture}} ()
+\item 
+int \mbox{\hyperlink{test_8cpp_a0ddf1224851353fc92bfbff6f499fa97}{main}} (int argc, char \texorpdfstring{$\ast$}{*}argv\mbox{[}$\,$\mbox{]})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Unit test completi per il motore grafico. Copre\+: \doxylink{class_object}{Object}, \doxylink{class_node}{Node}, \doxylink{class_mesh}{Mesh}, \doxylink{class_material}{Material}, \doxylink{class_texture}{Texture}, Lights, Cameras, \doxylink{class_list}{List}. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{test_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{test_8cpp_abb00bb69b5ea2fa0df19d38090d6fee2}\index{test.cpp@{test.cpp}!areSame@{areSame}}
+\index{areSame@{areSame}!test.cpp@{test.cpp}}
+\doxysubsubsection{\texorpdfstring{areSame()}{areSame()}}
+{\footnotesize\ttfamily \label{test_8cpp_abb00bb69b5ea2fa0df19d38090d6fee2} 
+bool are\+Same (\begin{DoxyParamCaption}\item[{float}]{a}{, }\item[{float}]{b}{, }\item[{float}]{epsilon}{ = {\ttfamily 0.001f}}\end{DoxyParamCaption})}
+
+\Hypertarget{test_8cpp_aa904cab0d3443c232895583b4c4de1b3}\index{test.cpp@{test.cpp}!areVec4Equal@{areVec4Equal}}
+\index{areVec4Equal@{areVec4Equal}!test.cpp@{test.cpp}}
+\doxysubsubsection{\texorpdfstring{areVec4Equal()}{areVec4Equal()}}
+{\footnotesize\ttfamily \label{test_8cpp_aa904cab0d3443c232895583b4c4de1b3} 
+bool are\+Vec4\+Equal (\begin{DoxyParamCaption}\item[{const glm\+::vec4 \&}]{v1}{, }\item[{const glm\+::vec4 \&}]{v2}{}\end{DoxyParamCaption})}
+
+\Hypertarget{test_8cpp_a0ddf1224851353fc92bfbff6f499fa97}\index{test.cpp@{test.cpp}!main@{main}}
+\index{main@{main}!test.cpp@{test.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{test_8cpp_a0ddf1224851353fc92bfbff6f499fa97} 
+int main (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{argv}{\mbox{[}$\,$\mbox{]}}\end{DoxyParamCaption})}
+
+\Hypertarget{test_8cpp_a81f3d77391b07dce04f8f244a46edd99}\index{test.cpp@{test.cpp}!testCameras@{testCameras}}
+\index{testCameras@{testCameras}!test.cpp@{test.cpp}}
+\doxysubsubsection{\texorpdfstring{testCameras()}{testCameras()}}
+{\footnotesize\ttfamily \label{test_8cpp_a81f3d77391b07dce04f8f244a46edd99} 
+void test\+Cameras (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{test_8cpp_a3892bc66ccfe2582e6eba88fd4a6ba01}\index{test.cpp@{test.cpp}!testLights@{testLights}}
+\index{testLights@{testLights}!test.cpp@{test.cpp}}
+\doxysubsubsection{\texorpdfstring{testLights()}{testLights()}}
+{\footnotesize\ttfamily \label{test_8cpp_a3892bc66ccfe2582e6eba88fd4a6ba01} 
+void test\+Lights (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{test_8cpp_a9cfcb3386fe43de0c43c80a24c1ea4ce}\index{test.cpp@{test.cpp}!testList@{testList}}
+\index{testList@{testList}!test.cpp@{test.cpp}}
+\doxysubsubsection{\texorpdfstring{testList()}{testList()}}
+{\footnotesize\ttfamily \label{test_8cpp_a9cfcb3386fe43de0c43c80a24c1ea4ce} 
+void test\+List (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{test_8cpp_a8e43c8e443cadde784479a9ab2e03e99}\index{test.cpp@{test.cpp}!testMatrices@{testMatrices}}
+\index{testMatrices@{testMatrices}!test.cpp@{test.cpp}}
+\doxysubsubsection{\texorpdfstring{testMatrices()}{testMatrices()}}
+{\footnotesize\ttfamily \label{test_8cpp_a8e43c8e443cadde784479a9ab2e03e99} 
+void test\+Matrices (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{test_8cpp_a188948f64de29064bda784ab97ea210b}\index{test.cpp@{test.cpp}!testMeshAndMaterial@{testMeshAndMaterial}}
+\index{testMeshAndMaterial@{testMeshAndMaterial}!test.cpp@{test.cpp}}
+\doxysubsubsection{\texorpdfstring{testMeshAndMaterial()}{testMeshAndMaterial()}}
+{\footnotesize\ttfamily \label{test_8cpp_a188948f64de29064bda784ab97ea210b} 
+void test\+Mesh\+And\+Material (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{test_8cpp_ac916c5e1fa14452352e2f85888781e37}\index{test.cpp@{test.cpp}!testNodeHierarchy@{testNodeHierarchy}}
+\index{testNodeHierarchy@{testNodeHierarchy}!test.cpp@{test.cpp}}
+\doxysubsubsection{\texorpdfstring{testNodeHierarchy()}{testNodeHierarchy()}}
+{\footnotesize\ttfamily \label{test_8cpp_ac916c5e1fa14452352e2f85888781e37} 
+void test\+Node\+Hierarchy (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{test_8cpp_a805e9be852c79db0785c5804f6f28c75}\index{test.cpp@{test.cpp}!testObject@{testObject}}
+\index{testObject@{testObject}!test.cpp@{test.cpp}}
+\doxysubsubsection{\texorpdfstring{testObject()}{testObject()}}
+{\footnotesize\ttfamily \label{test_8cpp_a805e9be852c79db0785c5804f6f28c75} 
+void test\+Object (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{test_8cpp_a8ab1e0bf56abee3ca3157e6cedfdd2c2}\index{test.cpp@{test.cpp}!testTexture@{testTexture}}
+\index{testTexture@{testTexture}!test.cpp@{test.cpp}}
+\doxysubsubsection{\texorpdfstring{testTexture()}{testTexture()}}
+{\footnotesize\ttfamily \label{test_8cpp_a8ab1e0bf56abee3ca3157e6cedfdd2c2} 
+void test\+Texture (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+

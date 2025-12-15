@@ -1,26 +1,19 @@
+#pragma once
 
-#ifndef OBJECT_H
-#define OBJECT_H
-#include<string>
-
-
-namespace obj
+class  ENG_API Object
 {
-	 class Object
-	 {
-	 public: 
-		  unsigned int  getId();
-		  void setId(unsigned int newId);
-		  std::string getName();
-		  void setName(std::string newName);
-		  ~Object();
-		virtual  void render()  = 0;
-	 private: 
-		  std::string name; 
-		  unsigned int id;
-	 };
+public: 
+	Object(std::string name);
+	
+	unsigned int getId() const;
+		
+	std::string getName() const;
+	void setName(std::string newName);
+	virtual ~Object() = default;
+	virtual void render(const glm::mat4 &worldMatrix) const = 0;
+private:
+	static unsigned int nextId; 
+	std::string name;
+	unsigned int id;
+};
 
-}
-
-
-#endif
