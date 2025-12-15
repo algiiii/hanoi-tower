@@ -7,12 +7,7 @@ add_library(engine SHARED ${ENGINE_SOURCES} ${ENGINE_HEADERS})
 
 target_compile_definitions(engine PRIVATE ENGINE_EXPORTS)
 
-# ==========================================
-#  SELEZIONE LIBRERIE IN BASE AL SISTEMA
-# ==========================================
-
 if(WIN32)
-    # --- WINDOWS ---
     target_compile_definitions(engine PRIVATE FREEGLUT_STATIC FREEIMAGE_LIB _WINDOWS)
 
     target_include_directories(engine PUBLIC
@@ -39,8 +34,6 @@ if(WIN32)
     endif()
 
 else()
-    # --- LINUX ---
-
     target_include_directories(engine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
     find_package(OpenGL REQUIRED)

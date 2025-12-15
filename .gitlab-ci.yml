@@ -9,15 +9,17 @@ stages:
 build-linux-release:
   stage: build
   script:
-    - apt-get update
-    - apt-get install -y software-properties-common
-    - add-apt-repository universe
-    - add-apt-repository multiverse
-    - apt-get update
+    # FIX: nel runner i repo possono essere vuoti -> riscrivo sources.list
+    - |
+      cat > /etc/apt/sources.list << 'EOF'
+      deb http://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
+      deb http://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
+      deb http://archive.ubuntu.com/ubuntu noble-security main restricted universe multiverse
+      EOF
 
+    - apt-get update
     - apt-get install -y --no-install-recommends \
         make cmake pkg-config \
-        libassimp-dev \
         freeglut3-dev \
         libglu1-mesa-dev \
         libgl1-mesa-dev \
@@ -28,14 +30,10 @@ build-linux-release:
 
     - make
 
-    # Packaging Linux (coerente con artifacts)
+    # (se vuoi davvero l'artifact tar, qui devi crearlo, altrimenti non esiste)
     - mkdir -p dist_linux
     - cp client/bin/Release/client dist_linux/ || true
     - cp engine/bin/Release/libengine.so dist_linux/ || true
-    - echo '#!/bin/sh' > dist_linux/run.sh
-    - echo 'export LD_LIBRARY_PATH=.:$LD_LIBRARY_PATH' >> dist_linux/run.sh
-    - echo './client' >> dist_linux/run.sh
-    - chmod +x dist_linux/run.sh
     - tar -czvf hanoiTower_linux.tar.gz dist_linux
 
   artifacts:
@@ -44,6 +42,7 @@ build-linux-release:
     expire_in: 1 week
     when: on_success
 
+
 # -------------------------------------------------------------------------
 # JOB 2: WINDOWS (Cross-compilazione con MinGW)
 # -------------------------------------------------------------------------
@@ -51,25 +50,28 @@ build-windows-exe:
   stage: build
   script:
     - apt-get update
-    - apt-get install -y --no-install-recommends mingw-w64 make zip wget unzip libglm-dev libassimp-dev
+    - apt-get install -y --no-install-recommends mingw-w64 make zip wget unzip libglm-dev
 
     # Preparazione cartella dependencies
     - mkdir -p dependencies
-    - cp -r /usr/include/glm dependencies/
+    - cp -r /usr/include/glm dependencies/ || true
 
     # --- FREEGLUT ---
-    - wget -q https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW.zip
+    - wget -q -O freeglut-MinGW.zip https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW.zip
     - unzip -q -o freeglut-MinGW.zip -d dependencies
 
-    # --- FREEIMAGE (URL stabile, no SourceForge) ---
-    - wget -O FreeImage3180Win32.zip https://github.com/davisking/dlib/raw/master/dlib/external/FreeImage3180Win32.zip
-    - unzip -q -o FreeImage3180Win32.zip -d dependencies/freeimage
+    # --- FREEIMAGE (FIX: file corretto) ---
+    # Questo file esiste su SourceForge:
+    # FreeImage3180Win32Win64.zip
+    - wget -q -O FreeImage3180Win32Win64.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download"
+    - unzip -q -o FreeImage3180Win32Win64.zip -d dependencies/freeimage
 
-    # Riorganizzazione cartelle per il Makefile
-    - mkdir -p dependencies/freeimage/lib
-    - mv dependencies/freeimage/FreeImage/Dist/x64 dependencies/freeimage/lib/
+    # Riorganizzazione cartelle per il tuo progetto (adatta se la struttura cambia)
     - mkdir -p dependencies/freeimage/include
-    - cp dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h dependencies/freeimage/include/
+    - mkdir -p dependencies/freeimage/lib/x64
+    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h dependencies/freeimage/include/ || true
+    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/ || true
+    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/ || true
 
     # Compilazione
     - make cross_win
