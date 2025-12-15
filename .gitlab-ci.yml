@@ -2,64 +2,112 @@ image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:ubuntu2404-cg
 
 stages: [build]
 
+# -------------------------------------------------------------------------
+# JOB 1: LINUX (Compilazione nativa)
+# -------------------------------------------------------------------------
 build-linux-release:
   stage: build
   script:
     - set -eux
     - export DEBIAN_FRONTEND=noninteractive
+
+    # Debug
     - cat /etc/os-release
     - ls -la /etc/apt/sources.list* /etc/apt/sources.list.d || true
+
+    # Repo Ubuntu (necessario su questa immagine)
+    - |
+      cat > /etc/apt/sources.list << 'EOF'
+      deb http://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
+      deb http://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
+      deb http://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse
+      EOF
+    - rm -f /etc/apt/sources.list.d/*.sources || true
+
+    # APT reset + update
     - apt-get clean
     - rm -rf /var/lib/apt/lists/*
     - apt-get update
+
+    # (opzionale ma utile) tools base e universe (ridondante perché già in sources.list)
     - apt-get install -y --no-install-recommends ca-certificates gnupg software-properties-common
     - add-apt-repository -y universe
     - apt-get update
+
+    # Debug: se qui Candidate != (none), APT è ok
+    - apt-cache policy build-essential
     - apt-cache policy freeglut3-dev || true
+
+    # Dipendenze + build
     - apt-get install -y --no-install-recommends \
         build-essential make pkg-config \
         freeglut3-dev libglu1-mesa-dev libgl1-mesa-dev \
         libxi-dev libxmu-dev libglm-dev libfreeimage-dev
     - make
+
+    # Packaging
     - mkdir -p dist_linux
     - cp client/bin/Release/client dist_linux/
     - cp engine/bin/Release/libengine.so dist_linux/
     - tar -czvf hanoiTower_linux.tar.gz dist_linux
+
   artifacts:
     paths:
       - hanoiTower_linux.tar.gz
     expire_in: 1 week
     when: on_success
 
+# -------------------------------------------------------------------------
+# JOB 2: WINDOWS (Cross-compilazione con MinGW)
+# -------------------------------------------------------------------------
 build-windows-exe:
   stage: build
   script:
     - set -eux
     - export DEBIAN_FRONTEND=noninteractive
+
+    # Repo Ubuntu (stesso problema del job linux)
+    - |
+      cat > /etc/apt/sources.list << 'EOF'
+      deb http://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
+      deb http://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
+      deb http://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse
+      EOF
+    - rm -f /etc/apt/sources.list.d/*.sources || true
+
+    # APT reset + update
     - apt-get clean
     - rm -rf /var/lib/apt/lists/*
     - apt-get update
+
+    # Tools base + deps
     - apt-get install -y --no-install-recommends ca-certificates gnupg software-properties-common
     - add-apt-repository -y universe
     - apt-get update
     - apt-get install -y --no-install-recommends mingw-w64 make zip wget unzip libglm-dev
 
+    # Preparazione cartella dependencies
     - mkdir -p dependencies
     - cp -r /usr/include/glm dependencies/ || true
 
+    # --- FREEGLUT ---
     - wget -q -O freeglut-MinGW.zip https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW.zip
     - unzip -q -o freeglut-MinGW.zip -d dependencies
 
+    # --- FREEIMAGE ---
     - wget -q -O FreeImage3180Win32Win64.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download"
     - unzip -q -o FreeImage3180Win32Win64.zip -d dependencies/freeimage
 
+    # Riorganizzazione cartelle per il tuo progetto
     - mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h   dependencies/freeimage/include/ || true
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/ || true
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/ || true
 
+    # Compilazione 
     - make cross_win
 
+    # Packaging
     - mkdir -p dist
     - cp client/bin/Release/client.exe dist/
     - cp engine/bin/Release/engine.dll dist/
@@ -67,6 +115,7 @@ build-windows-exe:
     - cp dependencies/freeimage/lib/x64/FreeImage.dll dist/
     - cd dist
     - zip -r ../hanoiTower_win.zip .
+
   artifacts:
     paths:
       - hanoiTower_win.zip
