@@ -5,7 +5,7 @@ stages: [build]
 variables:
   DEBIAN_FRONTEND: noninteractive
 
-# --- BUILD LINUX (CORRETTO) ---
+# --- BUILD LINUX ---
 build-linux-release:
   stage: build
   script:
@@ -23,12 +23,17 @@ build-linux-release:
     - rm -rf /var/lib/apt/lists/*
     - apt-get update -o Acquire::Retries=3
 
-    # 2. Installazione dipendenze
-    # CORREZIONE: Tutto su una riga per evitare errori di parsing degli spazi
-    - apt-get install -y --no-install-recommends ca-certificates gnupg build-essential mingw-w64 make zip pkg-config freeglut3-dev libglm-dev
+    # 2. Installazione dipendenze (OTTIMIZZATO)
+    # RIMOSSO: mingw-w64 (Non serve per la build Linux e causava timeout)
+    - apt-get install -y --no-install-recommends \
+        ca-certificates gnupg build-essential \
+        make zip pkg-config \
+        freeglut3-dev libglm-dev
 
     # 3. Compilazione
     - echo "Compilazione in corso..."
+    # FIX MEMORIA: Rimuove -O2 dal Makefile se presente, per evitare crash
+    - sed -i 's/-O2/-O0/g' Makefile || true
     - make
 
     # 4. Preparazione Cartella Distibuzione
@@ -54,7 +59,7 @@ build-linux-release:
     expire_in: 1 week
     when: on_success
 
-# --- BUILD WINDOWS (CORRETTO) ---
+# --- BUILD WINDOWS ---
 build-windows-exe:
   stage: build
   script:
@@ -66,41 +71,34 @@ build-windows-exe:
     - echo "deb https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse" >> /etc/apt/sources.list
     
     # 2. Aggiornamento e Installazione Dipendenze
+    # Qui serve mingw-w64 perché stiamo compilando per Windows
     - apt-get update -o Acquire::Retries=3
-    - apt-get install -y --no-install-recommends mingw-w64 wget unzip zip ca-certificates gnupg build-essential
+    - apt-get install -y --no-install-recommends mingw-w64 wget unzip zip ca-certificates gnupg
 
     # 3. Setup FreeImage
     - echo "Scaricamento librerie Windows..."
     - mkdir -p dependencies
-    
-    # Scarica FreeImage
     - wget -q -O FreeImage.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download"
     - unzip -q -o FreeImage.zip -d dependencies/freeimage
-    
-    # Sistema i path di FreeImage
     - mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64
-    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h   dependencies/freeimage/include/
-    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/
-    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/
+    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h   dependencies/freeimage/include/ || true
+    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/ || true
+    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/ || true
 
-    # 4. Setup GLM
-    - cp -r /usr/include/glm /usr/x86_64-w64-mingw32/include/
+    # 4. Setup GLM (header-only)
+    - cp -r /usr/include/glm dependencies/ || echo "Attenzione: GLM non trovato in /usr/include"
 
-    # 5. Setup FreeGLUT per Windows (CORREZIONE FATTA PRIMA)
+    # 5. Setup FreeGLUT per Windows
     - wget -q -O freeglut.zip "https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW-3.0.0-1.mp.zip"
-    
-    # Estraiamo direttamente in 'dependencies'
-    - unzip -q -o freeglut.zip -d dependencies
-    
-    # Copia Headers
-    - cp -r dependencies/freeglut/include/GL /usr/x86_64-w64-mingw32/include/
-    
-    # Copia Libreria statica dove il linker la cerca
-    - cp dependencies/freeglut/lib/x64/libfreeglut.a /usr/x86_64-w64-mingw32/lib/
-    - cp dependencies/freeglut/lib/x64/libfreeglut.a /usr/x86_64-w64-mingw32/lib/libglut32.a
+    - unzip -q -o freeglut.zip -d dependencies/freeglut
+    - cp -r dependencies/freeglut/include/GL /usr/x86_64-w64-mingw32/include/ || true
+    - cp dependencies/freeglut/lib/x64/libfreeglut.a /usr/x86_64-w64-mingw32/lib/ || true
+    - cp dependencies/freeglut/lib/x64/libfreeglut.a /usr/x86_64-w64-mingw32/lib/libglut32.a || true
 
     # 6. Compilazione
     - echo "Avvio compilazione Cross-Platform..."
+    # CRITICAL FIX: Sostituisce -O2 con -O0 nel Makefile per evitare 'fatal error: cc1plus terminated' (Out of Memory)
+    - sed -i 's/-O2/-O0/g' Makefile
     - make cross_win
 
     # 7. Preparazione Pacchetto
