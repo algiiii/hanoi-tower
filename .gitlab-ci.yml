@@ -10,7 +10,14 @@ build-linux-release:
   stage: build
   script:
     - apt-get update && apt-get install -y libassimp-dev
-    - apt-get install -y --no-install-recommends freeglut3-dev libglu1-mesa libgl1 libxi6 libxmu6 libglm-dev
+    - apt-get install -y --no-install-recommends \
+        freeglut3-dev \
+        libglu1-mesa \
+        libgl1 \
+        libxi6 \
+        libxmu6 \
+        libglm-dev \
+        libfreeimage-dev
     - make
     - mkdir dist_linux
     - cp client/bin/Release/client dist_linux/
@@ -45,7 +52,7 @@ build-windows-exe:
     
     # --- FREEIMAGE (FIX DEFINITIVO) ---
     # Nota le virgolette intorno all'URL e l'opzione -O all'inizio
-    - wget -O FreeImage3180Win32.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32.zip/download"
+    - wget --content-disposition -O FreeImage3180Win32.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32.zip/download"
     - unzip -q -o FreeImage3180Win32.zip -d dependencies/freeimage
     
     # Riorganizzazione cartelle per il Makefile
