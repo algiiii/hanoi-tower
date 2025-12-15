@@ -1,17 +1,14 @@
 /**
- * @file		engine.cpp
- * @brief	Graphics engine main file
+ * @file        engine.cpp
+ * @brief       Graphics engine main file
  *
- * @author	Algisi Gabriele - Figatti Lorenzo - Mondini Manuela
+ * @author      Algisi Gabriele - Figatti Lorenzo - Mondini Manuela
  */
 
+ ////////////////
+ // #INCLUDE   //
+ ////////////////
 
-
- //////////////
- // #INCLUDE //
- //////////////
-
-    // Main include:
 #include "engine.h"
 
 // C/C++:
@@ -32,7 +29,6 @@ glm::mat4 ortho;
 
 //global variable for client callback
 static Eng::InputCallback clientCallback = nullptr;
-
 static void (*clientKeyboardCallback)(int key) = nullptr;
 
 //SIGNATURES
@@ -54,25 +50,25 @@ struct Eng::Base::Reserved
     int lastTime;
     float fps;
 
-    //flags
+    // flags
     bool initFlag;
 
-    //display cb from client
+    // display cb from client
     void (*displayCallback)();
 
-    //keyboard cb from client
+    // keyboard cb from client
     void (*keyboardCallback)(int key);
 
-    //vector containing all cameras (the implementation of the engine 'works' with 1 or 2 cameras)
+    // vector containing all cameras
     std::vector<Eng::Camera*> cameraPool;
 
-    //index to identify the current active camera in the cameraPool
+    // index to identify the current active camera in the cameraPool
     size_t activeCameraIndex;
 
-    //list of all Nodes present in the scene
+    // list of all Nodes present in the scene
     std::unique_ptr<Eng::List> sceneList;
 
-    //pointer to the root to start render from there
+    // pointer to the root to start render from there
     Eng::Node* root;
 
     /**
@@ -103,7 +99,7 @@ struct Eng::Base::Reserved
  */
 Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
 {
-#ifdef _DEBUG   
+#ifdef _DEBUG
     std::cout << "[+] " << std::source_location::current().function_name() << " invoked" << std::endl;
 #endif
 }
@@ -161,14 +157,11 @@ bool Eng::Base::init(int argc, char* argv[], const char* windowName)
       return false;
    }
 
+    basicFreeglutInitialization(argc, argv, windowName);
 
+    glutDisplayFunc(Eng::Base::engDisplayCallback);
+    glutReshapeFunc(Eng::Base::engReshapeCallback);
 
-   basicFreeglutInitialization(argc, argv, windowName);
-   
-   glutDisplayFunc(Eng::Base::engDisplayCallback);
-
-   glutReshapeFunc(Eng::Base::engReshapeCallback);
-    // Done:
     std::cout << "[>] " << LIB_NAME << " initialized" << std::endl;
     reserved->initFlag = true;
     return true;
@@ -190,7 +183,6 @@ void Eng::Base::run()
         std::cerr << "    You must call eng.setDisplayCallback(...) " << std::endl;
         std::cerr << "    before calling eng.run()." << std::endl;
         std::cerr << "--------------------------------------------------" << std::endl;
-
         return;
     }
 
@@ -265,7 +257,8 @@ void Eng::Base::engLoadSceneFromOVO(std::string path)
 // OPENGL WRAPPERS //
 /////////////////////
 
-void Eng::Base::engSwitchLight(unsigned int nr, bool lightOn) {
+void Eng::Base::engSwitchLight(unsigned int nr, bool lightOn)
+{
     if (reserved->initFlag)
     {
         lightOn ? glEnable(nr) : glDisable(nr);
@@ -276,21 +269,16 @@ void Eng::Base::engReshapeCallback(int width, int height)
 {
     glViewport(0, 0, width, height);
 
-    // 1. Gestione variabili globali (Legacy/Fallback)
-    // Utile se non hai settato nessuna camera tramite setCamera
-    if (height != 0) { // Prevenzione divisione per zero
+    if (height != 0) {
         perspective = glm::perspective(glm::radians(90.0f), (float)width / (float)height, 1.0f, 100.0f);
         ortho = glm::ortho(0.0f, (float)width, 0.0f, (float)height, -1.0f, 1.0f);
     }
 
-    // 2. Gestione CAMERA ATTIVA (Engine moderno)
-    // Accediamo all'istanza singleton per arrivare a reserved
     Eng::Base& instance = getInstance();
-    Eng::Camera* activeCam = instance.engGetActiveCamera(); // Usa il nuovo getter
+    Eng::Camera* activeCam = instance.engGetActiveCamera();
 
     if (activeCam != nullptr)
     {
-        // Aggiorniamo width e height della camera così ricalcola la matrice corretta
         activeCam->setWidth((float)width);
         activeCam->setHeight((float)height);
     }
@@ -303,36 +291,27 @@ void Eng::Base::engAddToSceneList(Eng::Node* obj, glm::mat4 m)
 
 Eng::Camera* Eng::Base::engGetActiveCamera()
 {
-    // 1. Controlla se il pool è vuoto
     if (reserved->cameraPool.empty()) {
         std::cout << "NOOOOO" << std::endl;
         return nullptr;
     }
 
-    // 2. Controlla se l'indice è valido
     if (reserved->activeCameraIndex >= reserved->cameraPool.size()) {
         std::cout << "NOOOOO" << std::endl;
-        // Questo non dovrebbe succedere se la logica è corretta, 
-        // ma è una buona salvaguardia.
         return nullptr;
     }
 
-    // 3. Ritorna la telecamera all'indice attivo
     return reserved->cameraPool[reserved->activeCameraIndex];
 }
 
 void Eng::Base::toggleActiveCamera()
 {
-    // 1. Deve esserci almeno una telecamera per fare lo switch
     if (reserved->cameraPool.size() < 2) {
-        return; // Non c'è niente da scambiare
+        return;
     }
 
-    // 2. Incrementa l'indice della telecamera attiva
     reserved->activeCameraIndex++;
 
-    // 3. Esegui il wrapping circolare
-    // Se l'indice supera la dimensione del pool, torna a 0.
     if (reserved->activeCameraIndex >= reserved->cameraPool.size()) {
         reserved->activeCameraIndex = 0;
     }
@@ -341,8 +320,6 @@ void Eng::Base::toggleActiveCamera()
     std::cout << "Camera: Switch alla telecamera indice [" << reserved->activeCameraIndex << "]" << std::endl;
 #endif
 
-    // Suggerimento: Dopo lo switch, ricalcola la matrice di proiezione per la nuova camera
-    // (potrebbe avere parametri diversi). Puoi chiamare il Reshape Callback.
     int w = glutGet(GLUT_WINDOW_WIDTH);
     int h = glutGet(GLUT_WINDOW_HEIGHT);
     if (w > 0 && h > 0) {
@@ -357,6 +334,10 @@ void Eng::Base::engAddCamera(Eng::Camera* camera)
 
 void Eng::Base::engRenderScene(const glm::mat4& C) const
 {
+#ifdef _WINDOWS
+    OutputDebugStringA("[Base] engRenderScene CALLED\n");
+#endif
+
     reserved->sceneList->render(C);
 }
 
@@ -368,18 +349,10 @@ void internalGlutSpecial(int key, int x, int y)
     Eng::SpecialKey engineKey = Eng::SpecialKey::UNKNOWN;
 
     switch (key) {
-    case GLUT_KEY_UP:
-        engineKey = Eng::SpecialKey::UP;
-        break;
-    case GLUT_KEY_DOWN:
-        engineKey = Eng::SpecialKey::DOWN;
-        break;
-    case GLUT_KEY_LEFT:
-        engineKey = Eng::SpecialKey::LEFT;
-        break;
-    case GLUT_KEY_RIGHT:
-        engineKey = Eng::SpecialKey::RIGHT;
-        break;
+    case GLUT_KEY_UP:    engineKey = Eng::SpecialKey::UP;    break;
+    case GLUT_KEY_DOWN:  engineKey = Eng::SpecialKey::DOWN;  break;
+    case GLUT_KEY_LEFT:  engineKey = Eng::SpecialKey::LEFT;  break;
+    case GLUT_KEY_RIGHT: engineKey = Eng::SpecialKey::RIGHT; break;
     }
 
     //Send back to client in case something matches
@@ -388,22 +361,24 @@ void internalGlutSpecial(int key, int x, int y)
     }
 }
 
-void internalGlutKeyboard(unsigned char key, int x, int y) {
+static void internalGlutKeyboard(unsigned char key, int x, int y)
+{
     if (clientKeyboardCallback != nullptr) {
         clientKeyboardCallback(key);
     }
 }
 
-void Eng::Base::setSpecialKeyCallback(Eng::InputCallback callback) {
+void Eng::Base::setSpecialKeyCallback(Eng::InputCallback callback)
+{
     clientCallback = callback;
 
     //setting to glut the client's side func for special keys
     glutSpecialFunc(internalGlutSpecial);
 }
 
-void Eng::Base::setKeyboardCallback(void(*keyboardCallback)(int key)) {
+void Eng::Base::setKeyboardCallback(void(*keyboardCallback)(int key))
+{
     clientKeyboardCallback = keyboardCallback;
-
     reserved->keyboardCallback = keyboardCallback;
 
     //setting to glut the client's side func for keyboard keys
@@ -425,10 +400,8 @@ void Eng::Base::internalRenderLoop() {
         }
     }
 
-    // 1. Update Logica Client
     if (!reserved->displayCallback) return;
 
-    // 2. Render Engine (Codice ex-bababui)
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     
     //clean the scene list every frame
@@ -436,7 +409,6 @@ void Eng::Base::internalRenderLoop() {
 
     if (reserved->showFrames) {
         std::string fpsString = "FPS: " + std::to_string((int)reserved->fps);
-
         renderLabel(Eng::Corners::BOTTOM_LEFT, fpsString, 3.0f);
     }
 
@@ -468,7 +440,6 @@ void Eng::Base::renderLabel(Eng::Corners corner, const std::string& text, float 
     float x = 0.0f;
     float y = 0.0f;
 
-    // Calcolo X (Orizzontale)
     switch (corner) {
     case Corners::TOP_LEFT:
     case Corners::BOTTOM_LEFT:
@@ -476,16 +447,14 @@ void Eng::Base::renderLabel(Eng::Corners corner, const std::string& text, float 
         break;
     case Corners::TOP_RIGHT:
     case Corners::BOTTOM_RIGHT:
-        //x = w - textWidth - padding; removed padding to allow "stacked" text
         x = w - textWidth;
         break;
     }
 
-    // Calcolo Y (Verticale) - Nota: In OpenGL (Ortho) 0 è in basso, h è in alto.
     switch (corner) {
     case Corners::BOTTOM_LEFT:
     case Corners::BOTTOM_RIGHT:
-        y = padding; // Staccato dal fondo
+        y = padding;
         break;
     case Corners::TOP_LEFT:
     case Corners::TOP_RIGHT:
@@ -496,73 +465,62 @@ void Eng::Base::renderLabel(Eng::Corners corner, const std::string& text, float 
     renderText(x, y, text);
 }
 
-void Eng::Base::renderText(float x, float y, const std::string& text) {
-    // 1. Set orthographic projection:
+void Eng::Base::renderText(float x, float y, const std::string& text)
+{
     glMatrixMode(GL_PROJECTION);
-    glLoadMatrixf(glm::value_ptr(ortho)); // Usa la matrice calcolata nel reshape
+    glLoadMatrixf(glm::value_ptr(ortho));
 
-    // 2. Set ModelView to Identity:
     glMatrixMode(GL_MODELVIEW);
     glLoadMatrixf(glm::value_ptr(glm::mat4(1.0f)));
 
-    // 3. Disable lighting before rendering 2D text:
     glDisable(GL_LIGHTING);
     glDisable(GL_TEXTURE_2D);
-
-    // Nello snippet non c'è glDisable(GL_DEPTH_TEST), ma per il testo 2D 
-    // sopra al 3D è spesso necessario. Se vuoi essere FEDELE al 100% allo snippet
-    // togli la riga sotto, ma il testo potrebbe compenetrare i modelli 3D.
     glDisable(GL_DEPTH_TEST);
 
-    // 4. Write some text:
-    glColor3f(1.0f, 1.0f, 1.0f); // Bianco
-    glRasterPos2f(x, y);         // Posizione
+    glColor3f(1.0f, 1.0f, 1.0f);
+    glRasterPos2f(x, y);
 
-    // Usiamo il loop caratteri (o glutBitmapString se preferisci il cast)
     for (char c : text) {
         glutBitmapCharacter(GLUT_BITMAP_HELVETICA_18, c);
     }
 
-    // 5. Reactivate lighting (Come da snippet):
     glEnable(GL_TEXTURE_2D);
     glEnable(GL_LIGHTING);
     glEnable(GL_DEPTH_TEST);
 }
 
-void Eng::Base::setSceneRoot(Eng::Node* root) {
+void Eng::Base::setSceneRoot(Eng::Node* root)
+{
     reserved->root = root;
 }
 
-Eng::Node* Eng::Base::getSceneRoot() {
+Eng::Node* Eng::Base::getSceneRoot()
+{
     return reserved->root;
 }
 
-Eng::List* Eng::Base::getSceneList() {
+Eng::List* Eng::Base::getSceneList()
+{
     if (reserved == nullptr || reserved->sceneList == nullptr) {
         return nullptr;
     }
-
-    // .get() estrae il puntatore "grezzo" (raw pointer) dallo unique_ptr
     return reserved->sceneList.get();
 }
 
 void Eng::Base::moveNodeTo(Eng::Node* node, glm::vec3 newPosition)
 {
-    if (node == nullptr)
-        return;
+    if (node == nullptr) return;
 
     glm::mat4 currentMatrix = node->getMatrix();
 
     //need vec4 to allow putting directly into the fourth column
     currentMatrix[3] = glm::vec4(newPosition, 1.0f);
-
     node->setMatrix(currentMatrix);
 }
 
 void Eng::Base::moveNodeDelta(Eng::Node* node, glm::vec3 delta)
 {
-    if (node == nullptr)
-        return;
+    if (node == nullptr) return;
 
     glm::mat4 currentMatrix = node->getMatrix();
 
@@ -579,16 +537,12 @@ void Eng::Base::moveNodeDelta(Eng::Node* node, glm::vec3 delta)
     node->setMatrix(currentMatrix);
 }
 
-void Eng::Base::rotateNode(Eng::Node* node, float degrees, glm::vec3 direction) {
-    if (node == nullptr)
-        return;
+void Eng::Base::rotateNode(Eng::Node* node, float degrees, glm::vec3 direction)
+{
+    if (node == nullptr) return;
 
-    // 1. Recupera la matrice attuale del nodo
     glm::mat4 currentMatrix = node->getMatrix();
-
     currentMatrix = glm::rotate(currentMatrix, glm::radians(degrees), direction);
-
-    // 3. Applica la nuova matrice al nodo
     node->setMatrix(currentMatrix);
 }
 

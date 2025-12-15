@@ -7,7 +7,7 @@ public:
 	
 	unsigned int getId() const;
 		
-	std::string getName();
+	std::string getName() const;
 	void setName(std::string newName);
 	virtual ~Object() = default;
 	virtual void render(const glm::mat4 &worldMatrix) const = 0;

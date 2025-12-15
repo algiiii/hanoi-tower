@@ -9,7 +9,7 @@ Eng::List::List(std::string name) :  Object(name)
 }
 void Eng::List::increaseLightNumber()
 {
-	 this->numberLights++; 
+    this->numberLights++;
 }
 
 void Eng::List::pass(Node* node, glm::mat4 M) {
@@ -35,9 +35,10 @@ void Eng::List::pass(Node* node, glm::mat4 M) {
 		 this->instances.push_back(inst);
 	}
 
-	for (auto& childNode : node->getChildren()){
-		this->pass(childNode, M);
-	}
+    for (auto& childNode : node->getChildren())
+    {
+        this->pass(childNode, M);
+    }
 }
 
 void Eng::List::render(const glm::mat4 &C) const {
@@ -72,8 +73,8 @@ Eng::Node* Eng::List::peek()
 	return this->instances.front().nodePtr;
 }
 
-void Eng::List::emptyList() {
-	this->instances.clear();
-
-	this->numberLights = 0;
+void Eng::List::emptyList()
+{
+    this->instances.clear();
+    this->numberLights = 0;
 }
