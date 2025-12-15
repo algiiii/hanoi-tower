@@ -64,32 +64,29 @@ build-windows-exe:
     # 1. Setup Repository e Update
     - echo "Configurazione repository..."
     - rm -f /etc/apt/sources.list.d/*.sources || true
-    - |
-      cat > /etc/apt/sources.list << EOF
-      deb https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
-      deb https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
-      deb https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse
-      EOF
+    # Use simple echo commands to avoid YAML multiline syntax errors
+    - echo "deb https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse" > /etc/apt/sources.list
+    - echo "deb https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse" >> /etc/apt/sources.list
+    - echo "deb https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse" >> /etc/apt/sources.list
     - apt-get clean
     - rm -rf /var/lib/apt/lists/*
     - apt-get update -o Acquire::Retries=3
 
     # 2. Installazione dipendenze
-    # FIX: Command flattened to one line to avoid whitespace errors.
-    # FIX: Removed 'freeglut3' (it does not exist in 24.04). 'freeglut3-dev' is enough.
+    # Installed on a single line to prevent indentation errors
     - apt-get install -y --no-install-recommends ca-certificates gnupg wget unzip mingw-w64 make zip freeglut3-dev libglm-dev
 
     # 3. Setup Librerie Esterne (GLM + FreeImage)
     - mkdir -p dependencies
     - cp -r /usr/include/glm dependencies/ || true
 
-    # Download FreeImage
+    # Download FreeImage (Quotes around URL are important)
     - wget -q -O FreeImage3180Win32Win64.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download"
     - unzip -q -o FreeImage3180Win32Win64.zip -d dependencies/freeimage
 
     # Fix FreeImage paths per compilazione
     - mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64
-    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h   dependencies/freeimage/include/ || true
+    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h dependencies/freeimage/include/ || true
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/ || true
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/ || true
 
@@ -112,8 +109,8 @@ build-windows-exe:
     - cp -r dependencies dist_win/
 
     # Copia DLL runtime necessarie
-    # Note: freeglut3-dev installs Linux libs. We try to grab the MinGW dll if available.
-    - cp /usr/x86_64-w64-mingw32/bin/freeglut.dll dist_win/ || echo "Warning: freeglut.dll not found (expected for linux dev package)"
+    # Try to grab freeglut.dll if available, otherwise warn
+    - cp /usr/x86_64-w64-mingw32/bin/freeglut.dll dist_win/ || echo "Warning: freeglut.dll not found automatically"
     - cp dependencies/freeimage/lib/x64/FreeImage.dll dist_win/
 
     # 6. Creazione Archivio
