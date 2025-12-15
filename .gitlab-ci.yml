@@ -23,17 +23,15 @@ build-linux-release:
     - rm -rf /var/lib/apt/lists/*
     - apt-get update -o Acquire::Retries=3
 
-    # 2. Installazione dipendenze (OTTIMIZZATO)
-    # RIMOSSO: mingw-w64 (Non serve per la build Linux e causava timeout)
+    # 2. Installazione dipendenze
+    # Removed 'freeglut3' (obsolete). 'freeglut3-dev' installs the correct runtime automatically.
     - apt-get install -y --no-install-recommends \
         ca-certificates gnupg build-essential \
-        make zip pkg-config \
+        mingw-w64 make zip pkg-config \
         freeglut3-dev libglm-dev
 
     # 3. Compilazione
     - echo "Compilazione in corso..."
-    # FIX MEMORIA: Rimuove -O2 dal Makefile se presente, per evitare crash
-    - sed -i 's/-O2/-O0/g' Makefile || true
     - make
 
     # 4. Preparazione Cartella Distibuzione
@@ -64,41 +62,48 @@ build-windows-exe:
   stage: build
   script:
     # 1. Setup Repository per Ubuntu 24.04 (Noble)
+    # Usiamo 'echo' riga per riga per evitare errori di sintassi YAML con i blocchi multilinea
     - echo "Configurazione repository..."
     - rm -f /etc/apt/sources.list.d/*.sources || true
     - echo "deb https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse" > /etc/apt/sources.list
     - echo "deb https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse" >> /etc/apt/sources.list
     - echo "deb https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse" >> /etc/apt/sources.list
     
-    # 2. Aggiornamento e Installazione Dipendenze
-    # Qui serve mingw-w64 perché stiamo compilando per Windows
+    # 2. Aggiornamento e Installazione Dipendenze MANCANTI nel Docker
+    # Il docker ha già i tool Linux, ma mancano quelli per Windows (MinGW) e utility per scaricare (wget, unzip)
     - apt-get update -o Acquire::Retries=3
     - apt-get install -y --no-install-recommends mingw-w64 wget unzip zip ca-certificates gnupg
 
-    # 3. Setup FreeImage
+    # 3. Setup FreeImage (Download manuale necessario per Windows)
     - echo "Scaricamento librerie Windows..."
     - mkdir -p dependencies
+    
+    # Scarica FreeImage se non presente
     - wget -q -O FreeImage.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download"
     - unzip -q -o FreeImage.zip -d dependencies/freeimage
+    
+    # Sistema i path di FreeImage per la compilazione
     - mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h   dependencies/freeimage/include/ || true
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/ || true
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/ || true
 
-    # 4. Setup GLM (header-only)
-    - cp -r /usr/include/glm dependencies/ || echo "Attenzione: GLM non trovato in /usr/include"
+    # 4. Setup GLM (Copia da sistema Linux)
+    # Poiché libglm-dev è header-only, possiamo usare quella installata nel sistema Linux
+    - cp -r /usr/include/glm dependencies/ || echo "Errore copia GLM. Assicurati che libglm-dev sia nel Docker."
 
-    # 5. Setup FreeGLUT per Windows
+    # 5. Setup FreeGLUT per Windows (Necessario Download!)
+    # Il pacchetto 'freeglut3-dev' del Docker è per Linux. MinGW non lo vede. Dobbiamo scaricarlo per Windows.
     - wget -q -O freeglut.zip "https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW-3.0.0-1.mp.zip"
     - unzip -q -o freeglut.zip -d dependencies/freeglut
+    # Copia header e lib dove il compilatore (o il Makefile) se li aspetta, oppure modifica il Makefile per puntare a dependencies/freeglut
+    # Qui assumiamo che il tuo Makefile cerchi in dependencies/ o che spostiamo noi i file nelle cartelle standard di MinGW:
     - cp -r dependencies/freeglut/include/GL /usr/x86_64-w64-mingw32/include/ || true
     - cp dependencies/freeglut/lib/x64/libfreeglut.a /usr/x86_64-w64-mingw32/lib/ || true
     - cp dependencies/freeglut/lib/x64/libfreeglut.a /usr/x86_64-w64-mingw32/lib/libglut32.a || true
 
     # 6. Compilazione
     - echo "Avvio compilazione Cross-Platform..."
-    # CRITICAL FIX: Sostituisce -O2 con -O0 nel Makefile per evitare 'fatal error: cc1plus terminated' (Out of Memory)
-    - sed -i 's/-O2/-O0/g' Makefile
     - make cross_win
 
     # 7. Preparazione Pacchetto
