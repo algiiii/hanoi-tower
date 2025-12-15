@@ -180,6 +180,8 @@ namespace Eng {
 
         ENG_API void renderLabel(Eng::Corners corner, const std::string& text, float padding);
 
+        ENG_API void engRenderShadows(const glm::mat4& viewMatrix, Eng::Mesh* groundNode, float offset);
+
     ///////////
     private: //
         ///////////	

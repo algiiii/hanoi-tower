@@ -17,6 +17,8 @@ class ENG_API List : public Eng::Object {
 
 		Eng::Node* peek();
 
+		void renderShadows(const glm::mat4& C, float minHeight) const;
+
 private:
 	 std::vector<Instance> instances;
 	 unsigned int numberLights; 

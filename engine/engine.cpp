@@ -591,3 +591,31 @@ void Eng::Base::rotateNode(Eng::Node* node, float degrees, glm::vec3 direction) 
     // 3. Applica la nuova matrice al nodo
     node->setMatrix(currentMatrix);
 }
+
+void Eng::Base::engRenderShadows(const glm::mat4& viewMatrix, Eng::Mesh* groundNode, float offset)
+{
+    if (!reserved->sceneList || groundNode == nullptr) return;
+
+    // 1. Calcoliamo l'altezza del piano su cui proiettare (es. il tavolo o il pavimento)
+    float groundY = groundNode->getWorldCoordinates()[3].y;
+
+    // 2. Alziamo leggermente il piano di rendering dell'ombra per evitare Z-fighting col pavimento
+    float shadowPlaneY = groundY + offset;
+
+    // 3. Matrice di appiattimento (Schiaccia tutto a Y=0 e sposta all'altezza shadowPlaneY)
+    glm::mat4 shadowMatrix = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, shadowPlaneY, 0.0f))
+        * glm::scale(glm::mat4(1.0f), glm::vec3(1.0f, 0.0f, 1.0f));
+
+    // 4. Attiviamo la modalità ombra (Mesh nera)
+    Eng::Mesh::shadowRenderMode = true;
+
+    // 5. CHIAMATA FILTRATA:
+    //    Passiamo la matrice combinata (Vista * Ombra)
+    //    E passiamo 'groundY' come livello di taglio: disegnerà solo oggetti con Y > groundY
+    reserved->sceneList->renderShadows(viewMatrix * shadowMatrix, groundY);
+
+    // 6. Ripristino
+    Eng::Mesh::shadowRenderMode = false;
+    glEnable(GL_LIGHTING);
+    glEnable(GL_TEXTURE_2D);
+}

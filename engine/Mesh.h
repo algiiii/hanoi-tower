@@ -19,6 +19,10 @@ class ENG_API Mesh : public Eng::Node
 		void setMaterial(Eng::Material* material);
 
 		Eng::Material* getMaterial();
+
+		static bool shadowRenderMode;
+
+		float getMaximumHeight() const;
 				
 private:
 		std::vector<Vertex> vertices;

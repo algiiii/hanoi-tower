@@ -50,6 +50,23 @@ void Eng::List::render(const glm::mat4 &C) const {
 	}
 }
 
+void Eng::List::renderShadows(const glm::mat4& C, float minHeight) const {
+	for (auto& inst : this->instances)
+	{
+		// 1. Recuperiamo l'altezza globale dell'oggetto (colonna 3, riga 1 della matrice)
+		float objY = inst.nodeWorldMatrix[3].y;
+
+		// 2. Filtro: Disegniamo SOLO se l'oggetto è SOPRA il livello dell'ombra.
+		//    Usiamo un piccolo offset (+0.1f) per escludere il pavimento stesso ed evitare
+		//    che si auto-proietti l'ombra addosso creando l'artefatto nero.
+		if (objY > minHeight + 0.1f)
+		{
+			glm::mat4 modelview = C * inst.nodeWorldMatrix;
+			inst.nodePtr->render(modelview);
+		}
+	}
+}
+
 Eng::Node* Eng::List::peek()
 {
 	return this->instances.front().nodePtr;
