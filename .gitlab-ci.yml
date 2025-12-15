@@ -60,63 +60,48 @@ build-linux-release:
 # --- BUILD WINDOWS ---
 build-windows-exe:
   stage: build
-  script:
-    # 1. Setup Repository e Update
-    - echo "Configurazione repository..."
-    - rm -f /etc/apt/sources.list.d/*.sources || true
-    # Use simple echo commands to avoid YAML multiline syntax errors
-    - echo "deb https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse" > /etc/apt/sources.list
-    - echo "deb https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse" >> /etc/apt/sources.list
-    - echo "deb https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse" >> /etc/apt/sources.list
-    - apt-get clean
-    - rm -rf /var/lib/apt/lists/*
-    - apt-get update -o Acquire::Retries=3
+  script: |
+    echo "Configurazione repository..."
+    rm -f /etc/apt/sources.list.d/*.sources || true
 
-    # 2. Installazione dipendenze
-    # Installed on a single line to prevent indentation errors
-    - apt-get install -y --no-install-recommends ca-certificates gnupg wget unzip mingw-w64 make zip freeglut3-dev libglm-dev
+    echo "deb https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse" > /etc/apt/sources.list
+    echo "deb https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse" >> /etc/apt/sources.list
+    echo "deb https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse" >> /etc/apt/sources.list
 
-    # 3. Setup Librerie Esterne (GLM + FreeImage)
-    - mkdir -p dependencies
-    - cp -r /usr/include/glm dependencies/ || true
+    apt-get clean
+    rm -rf /var/lib/apt/lists/*
+    apt-get update -o Acquire::Retries=3
 
-    # Download FreeImage (Quotes around URL are important)
-    - wget -q -O FreeImage3180Win32Win64.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download"
-    - unzip -q -o FreeImage3180Win32Win64.zip -d dependencies/freeimage
+    apt-get install -y --no-install-recommends \
+      ca-certificates gnupg wget unzip \
+      mingw-w64 make zip \
+      freeglut3-dev libglm-dev
 
-    # Fix FreeImage paths per compilazione
-    - mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64
-    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h dependencies/freeimage/include/ || true
-    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/ || true
-    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/ || true
+    mkdir -p dependencies
+    cp -r /usr/include/glm dependencies/ || true
 
-    # 4. Compilazione
-    - echo "Compilazione Windows in corso..."
-    - make cross_win
+    wget -q -O FreeImage3180Win32Win64.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download"
+    unzip -q -o FreeImage3180Win32Win64.zip -d dependencies/freeimage
 
-    # 5. Preparazione Cartella Distribuzione
-    - echo "Creazione pacchetto..."
-    - mkdir -p dist_win
+    mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64
+    cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h dependencies/freeimage/include/ || true
+    cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/ || true
+    cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/ || true
 
-    # Copia eseguibili
-    - cp client/bin/Release/client.exe dist_win/
-    - cp engine/bin/Release/engine.dll dist_win/
+    echo "Compilazione Windows in corso..."
+    make cross_win
 
-    # Copia cartella MODELS
-    - cp -r model dist_win/
+    mkdir -p dist_win
+    cp client/bin/Release/client.exe dist_win/
+    cp engine/bin/Release/engine.dll dist_win/
+    cp -r model dist_win/
+    cp -r dependencies dist_win/
 
-    # Copia DEPENDENCIES (FreeImage + GLM headers)
-    - cp -r dependencies dist_win/
+    cp /usr/x86_64-w64-mingw32/bin/freeglut.dll dist_win/ || echo "Warning: freeglut.dll not found"
+    cp dependencies/freeimage/lib/x64/FreeImage.dll dist_win/
 
-    # Copia DLL runtime necessarie
-    # Try to grab freeglut.dll if available, otherwise warn
-    - cp /usr/x86_64-w64-mingw32/bin/freeglut.dll dist_win/ || echo "Warning: freeglut.dll not found automatically"
-    - cp dependencies/freeimage/lib/x64/FreeImage.dll dist_win/
-
-    # 6. Creazione Archivio
-    - cd dist_win
-    - zip -r ../hanoiTower_win.zip .
-
+    cd dist_win
+    zip -r ../hanoiTower_win.zip .
   artifacts:
     paths:
       - hanoiTower_win.zip
