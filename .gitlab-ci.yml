@@ -1,59 +1,3 @@
-image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:ubuntu2404-cg
-
-stages: [build]
-
-variables:
-  DEBIAN_FRONTEND: noninteractive
-
-# --- BUILD LINUX ---
-build-linux-release:
-  stage: build
-  script:
-    # 1. Setup Repository e Update
-    - echo "Configurazione repository..."
-    - cat /etc/os-release
-    - rm -f /etc/apt/sources.list.d/*.sources || true
-    - |
-      cat > /etc/apt/sources.list << EOF
-      deb https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
-      deb https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
-      deb https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse
-      EOF
-    - apt-get clean
-    - rm -rf /var/lib/apt/lists/*
-    - apt-get update -o Acquire::Retries=3
-
-    # 2. Installazione dipendenze
-    - apt-get install -y --no-install-recommends ca-certificates gnupg build-essential make pkg-config
-    - apt-get install -y --no-install-recommends freeglut3-dev libglu1-mesa-dev libgl1-mesa-dev libxi-dev libxmu-dev libglm-dev libfreeimage-dev
-
-    # 3. Compilazione
-    - echo "Compilazione in corso..."
-    - make
-
-    # 4. Preparazione Cartella Distibuzione
-    - echo "Creazione pacchetto..."
-    - mkdir -p dist_linux
-    
-    # Copia eseguibili e librerie engine
-    - cp client/bin/Release/client dist_linux/
-    - cp engine/bin/Release/libengine.so dist_linux/
-    
-    # Copia cartella MODELS
-    - cp -r model dist_linux/
-    
-    # Copia cartella DEPENDENCIES (Se esiste nel repo git, visto che qui usiamo apt)
-    - cp -r dependencies dist_linux/ || true
-    
-    # 5. Creazione Archivio
-    - tar -czvf hanoiTower_linux.tar.gz -C dist_linux .
-
-  artifacts:
-    paths:
-      - hanoiTower_linux.tar.gz
-    expire_in: 1 week
-    when: on_success
-
 # --- BUILD WINDOWS ---
 build-windows-exe:
   stage: build
@@ -76,18 +20,26 @@ build-windows-exe:
 
     # 3. Setup Librerie Esterne (FreeImage / FreeGlut)
     - mkdir -p dependencies
-    # Se GLM è installato in system (apt), lo copiamo dentro dependencies per coerenza
+    # Copia GLM di sistema
     - cp -r /usr/include/glm dependencies/ || true
     
     # Download FreeGlut
     - wget -q -O freeglut-MinGW.zip https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW.zip
     - unzip -q -o freeglut-MinGW.zip -d dependencies
     
+    # --- FIX PATHS: SPOSTIAMO FREEGLUT NELLE CARTELLE DI SISTEMA MINGW ---
+    # Questo è il passaggio che mancava. MinGW cerca qui le librerie.
+    - echo "Installazione FreeGLUT nel sistema MinGW..."
+    - cp dependencies/freeglut/include/GL/*.h /usr/x86_64-w64-mingw32/include/GL/ || mkdir -p /usr/x86_64-w64-mingw32/include/GL && cp dependencies/freeglut/include/GL/*.h /usr/x86_64-w64-mingw32/include/GL/
+    - cp dependencies/freeglut/lib/x64/*.a /usr/x86_64-w64-mingw32/lib/
+    - cp dependencies/freeglut/bin/x64/*.dll /usr/x86_64-w64-mingw32/bin/
+    # ---------------------------------------------------------------------
+
     # Download FreeImage
     - wget -q -O FreeImage3180Win32Win64.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download"
     - unzip -q -o FreeImage3180Win32Win64.zip -d dependencies/freeimage
     
-    # Fix FreeImage paths per compilazione
+    # Fix FreeImage paths per compilazione (Opzionale: puoi spostare anche questo in system se da errore anche FreeImage)
     - mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h   dependencies/freeimage/include/ || true
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/ || true
@@ -95,24 +47,19 @@ build-windows-exe:
 
     # 4. Compilazione
     - echo "Compilazione Windows in corso..."
+    # A questo punto il comando make troverà -lfreeglut perché ora è in /usr/x86_64-w64-mingw32/lib
     - make cross_win
 
     # 5. Preparazione Cartella Distibuzione
     - echo "Creazione pacchetto..."
     - mkdir -p dist_win
     
-    # Copia eseguibili
     - cp client/bin/Release/client.exe dist_win/
     - cp engine/bin/Release/engine.dll dist_win/
-    
-    # Copia cartella MODELS
     - cp -r model dist_win/
-
-    # Copia INTERA cartella DEPENDENCIES
     - cp -r dependencies dist_win/
 
-    # Copia DLL necessarie all'esecuzione nella root (accanto all'exe)
-    # Nota: Anche se copiamo la cartella dependencies, l'exe cerca le dll nella sua stessa cartella.
+    # Copia DLL necessarie all'esecuzione
     - cp dependencies/freeglut/bin/x64/freeglut.dll dist_win/
     - cp dependencies/freeimage/lib/x64/FreeImage.dll dist_win/
 

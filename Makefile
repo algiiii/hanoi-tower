@@ -39,12 +39,12 @@ LDFLAGS_CLI_LINUX = -L$(DIR_OUT_LINUX_ENG) -lengine -Wl,-rpath,'$$ORIGIN'
 INC_WIN = -Iengine -Iclient -Imodels -Idependencies -Idependencies/glm -Idependencies/freeglut/include -Idependencies/freeimage/include
 CXXFLAGS_WIN = $(CXXFLAGS_COMMON) -D_WIN32 -D_WINDOWS $(INC_WIN)
 
-LIBS_WIN_PATHS = -Ldependencies/freeglut/bin/x64 -Ldependencies/freeimage/lib/x64
+# ### CORREZIONE QUI SOTTO: cambiata cartella da 'bin' a 'lib' per freeglut ###
+LIBS_WIN_PATHS = -Ldependencies/freeglut/lib/x64 -Ldependencies/freeimage/lib/x64
 LIBS_WIN = -lfreeglut -lFreeImage -lopengl32 -lglu32 -lws2_32
 
+# Linker con -static per includere libstdc++ e le altre di sistema
 LDFLAGS_ENG_WIN = -static -shared $(LIBS_WIN_PATHS) $(LIBS_WIN) -Wl,--out-implib,$(DIR_OUT_WIN_ENG)/libengine.a
-
-# Linker Client Windows: Aggiunto -static
 LDFLAGS_CLI_WIN = -static $(LIBS_WIN_PATHS) -L$(DIR_OUT_WIN_ENG) -lengine $(LIBS_WIN)
 
 # ==========================================
@@ -69,7 +69,6 @@ linux_client: $(SRC_CLIENT)
 	$(CXX_LINUX) $(CXXFLAGS_LINUX) -o $(OUT_LINUX_CLIENT) $(SRC_CLIENT) $(LDFLAGS_CLI_LINUX)
 
 # --- TARGET WINDOWS ---
-# QUI LA MODIFICA: Aggiunto -DENGINE_EXPORTS
 win_engine: $(SRC_ENGINE)
 	@echo "--- Building Engine (Windows) ---"
 	$(CXX_WIN) $(CXXFLAGS_WIN) -DENGINE_EXPORTS -shared -o $(OUT_WIN_ENGINE) $(SRC_ENGINE) $(LDFLAGS_ENG_WIN)
