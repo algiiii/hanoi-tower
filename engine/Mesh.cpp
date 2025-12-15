@@ -32,8 +32,10 @@ void Eng::Mesh::setVertices(std::vector<Vertex> vertices) {
 
 void Eng::Mesh::render(const glm::mat4& C) const {
 	Node::render(C);
-	if (this->material) {
-		this->material->render(C);
+	if (glIsEnabled(GL_LIGHTING)) {
+		if (this->material) {
+			this->material->render(C);
+		}
 	}
 
 	glBegin(GL_TRIANGLES);

@@ -15,7 +15,7 @@ unsigned int Eng::Object::getId() const {
 	 return this->id; 
 }
 
-std::string Eng::Object::getName() {
+std::string Eng::Object::getName() const {
 	 return this->name;
 }
 void Eng::Object::setName(std:: string newName)

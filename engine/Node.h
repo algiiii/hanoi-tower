@@ -27,6 +27,7 @@ public:
 	Node* getChildById(unsigned int  id);
 
 	void render(const glm::mat4 &worldMatrix) const override;
+	void renderShadow(const glm::mat4& worldMatrix) const;
 
 private: 
 	glm::mat4 matrix; 
