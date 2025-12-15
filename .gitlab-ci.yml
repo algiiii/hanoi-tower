@@ -5,7 +5,7 @@ stages: [build]
 variables:
   DEBIAN_FRONTEND: noninteractive
 
-# --- BUILD LINUX (CORRETTO) ---
+# --- BUILD LINUX (RELEASE + TEST) ---
 build-linux-release:
   stage: build
   script:
@@ -21,30 +21,34 @@ build-linux-release:
     - apt-get update -o Acquire::Retries=3
 
     # 2. Installazione dipendenze
-    # CORREZIONE: Tutto su una riga per evitare errori di parsing YAML.
-    # RIMOSSO: mingw-w64 (non serve per la build Linux nativa)
     - apt-get install -y --no-install-recommends ca-certificates gnupg build-essential make zip pkg-config freeglut3-dev libglm-dev
 
-    # 3. Compilazione
+    # 3. Compilazione e Test
     - echo "Compilazione in corso..."
     # Puliamo per sicurezza prima di compilare
     - make clean || true 
+    
+    # Compila Engine (Release) e Client
     - make
+    
+    # NUOVO STEP: Compila ed esegue i test
+    # Se il main.cpp fallisce, la pipeline si ferma qui.
+    - echo "--- ESECUZIONE TEST AUTOMATICI ---"
+    - make test
 
     # 4. Preparazione Cartella Distibuzione
     - echo "Creazione pacchetto..."
     - mkdir -p dist_linux
     
     # Copia eseguibili e librerie engine
-    # Assicurati che il tuo Makefile produca questi file in questi percorsi
-    - cp client/bin/Release/client dist_linux/
-    # In Linux le librerie dinamiche sono .so, non .dll
-    - cp engine/bin/Release/libengine.so dist_linux/
+    # NOTA: Assicurati che il path corrisponda a quello nel Makefile (es. bin/Release)
+    - cp bin/Release/client dist_linux/
+    - cp bin/Release/libengine.so dist_linux/
     
     # Copia cartella MODELS
     - cp -r model dist_linux/
     
-    # Copia cartella DEPENDENCIES (Opzionale su Linux, dato che si usano le lib di sistema, ma male non fa)
+    # Copia cartella DEPENDENCIES
     - cp -r dependencies dist_linux/ || true
     
     # 5. Creazione Archivio
@@ -56,7 +60,7 @@ build-linux-release:
     expire_in: 1 week
     when: on_success
 
-# --- BUILD WINDOWS (MODIFICATO E CORRETTO) ---
+# --- BUILD WINDOWS (CROSS-COMPILE) ---
 build-windows-exe:
   stage: build
   script:
@@ -88,29 +92,38 @@ build-windows-exe:
     # 4. Setup GLM
     - cp -r /usr/include/glm /usr/x86_64-w64-mingw32/include/
 
-    # 5. Setup FreeGLUT per Windows (CORREZIONE QUI)
+    # 5. Setup FreeGLUT per Windows
     - wget -q -O freeglut.zip "https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW-3.0.0-1.mp.zip"
-    
-    # MODIFICA 1: Estrarre direttamente in 'dependencies'. 
-    # Lo zip ha già dentro una cartella "freeglut". Prima estraevi in dependencies/freeglut creando un doppio livello.
     - unzip -q -o freeglut.zip -d dependencies
     
-    # MODIFICA 2: Copia Headers (rimosso || true per vedere errori)
+    # Copia Headers
     - cp -r dependencies/freeglut/include/GL /usr/x86_64-w64-mingw32/include/
     
-    # MODIFICA 3: Copia Libreria statica dove il linker la cerca (rimosso || true)
-    # Questo è il comando che falliva: ora il percorso dependencies/freeglut/lib/x64 esiste correttamenente.
+    # Copia Libreria statica
     - cp dependencies/freeglut/lib/x64/libfreeglut.a /usr/x86_64-w64-mingw32/lib/
     - cp dependencies/freeglut/lib/x64/libfreeglut.a /usr/x86_64-w64-mingw32/lib/libglut32.a
 
     # 6. Compilazione
     - echo "Avvio compilazione Cross-Platform..."
-    - make cross_win
+    # Puliamo i vecchi oggetti Linux prima di compilare per Windows per evitare conflitti
+    - make clean || true
+    # Usiamo make release forzando i compilatori Windows tramite variabili o target specifici
+    # Nota: Assumi che il tuo Makefile abbia un target o logica per Windows. 
+    # Se il tuo Makefile usa variabili tipo CXX, qui dovresti sovrascriverle o chiamare il target specifico se esiste.
+    # Esempio basato sulla tua config precedente:
+    - make release CXX=x86_64-w64-mingw32-g++ OUT_RELEASE=bin/Release/engine.dll EXTRA_FLAGS="-D_WIN32 -D_WINDOWS -Idependencies/freeglut/include -Idependencies/freeimage/include" LIBS_LINUX="-Ldependencies/freeglut/lib/x64 -Ldependencies/freeimage/lib/x64 -lfreeglut -lFreeImage -lopengl32 -lglu32 -lws2_32 -static"
+
+    # Nota: Poiché il Makefile che mi hai mostrato prima non ha un target esplicito "windows" separato ma usa variabili, 
+    # la riga sopra è un esempio di come invocare 'make release' per Windows. 
+    # Se hai aggiunto un target specifico nel Makefile (es. 'cross_win'), usa quello:
+    # - make cross_win
 
     # 7. Preparazione Pacchetto
     - mkdir -p dist_win
-    - cp client/bin/Release/client.exe dist_win/
-    - cp engine/bin/Release/engine.dll dist_win/
+    # Copia artefatti (Adatta i nomi se il makefile produce engine.dll direttamente)
+    - cp bin/Release/engine.dll dist_win/
+    # Se compili anche il client per windows, copialo qui.
+    
     - cp -r model dist_win/
     - cp -r dependencies dist_win/
     
