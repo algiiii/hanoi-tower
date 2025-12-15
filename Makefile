@@ -42,8 +42,10 @@ CXXFLAGS_WIN = $(CXXFLAGS_COMMON) -D_WIN32 -D_WINDOWS $(INC_WIN)
 LIBS_WIN_PATHS = -Ldependencies/freeglut/bin/x64 -Ldependencies/freeimage/lib/x64
 LIBS_WIN = -lfreeglut -lFreeImage -lopengl32 -lglu32 -lws2_32
 
-LDFLAGS_ENG_WIN = -shared $(LIBS_WIN_PATHS) $(LIBS_WIN) -Wl,--out-implib,$(DIR_OUT_WIN_ENG)/libengine.a
-LDFLAGS_CLI_WIN = $(LIBS_WIN_PATHS) -L$(DIR_OUT_WIN_ENG) -lengine $(LIBS_WIN)
+LDFLAGS_ENG_WIN = -static -shared $(LIBS_WIN_PATHS) $(LIBS_WIN) -Wl,--out-implib,$(DIR_OUT_WIN_ENG)/libengine.a
+
+# Linker Client Windows: Aggiunto -static
+LDFLAGS_CLI_WIN = -static $(LIBS_WIN_PATHS) -L$(DIR_OUT_WIN_ENG) -lengine $(LIBS_WIN)
 
 # ==========================================
 # REGOLE DI BUILD
