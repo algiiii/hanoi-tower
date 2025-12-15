@@ -2,54 +2,45 @@ image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:ubuntu2404-cg
 
 stages: [build]
 
-# -------------------------------------------------------------------------
-# JOB 1: LINUX (Compilazione nativa)
-# -------------------------------------------------------------------------
 build-linux-release:
   stage: build
   script:
-    - set -eux
-    - export DEBIAN_FRONTEND=noninteractive
+    - >
+      bash -lc '
+      set -eux;
+      export DEBIAN_FRONTEND=noninteractive;
 
-    # Debug
-    - cat /etc/os-release
-    - ls -la /etc/apt/sources.list* /etc/apt/sources.list.d || true
+      cat /etc/os-release;
+      ls -la /etc/apt/sources.list* /etc/apt/sources.list.d || true;
 
-    # Repo Ubuntu (HTTPS: spesso HTTP è bloccato)
-    - |
-      cat > /etc/apt/sources.list << 'EOF'
+      cat > /etc/apt/sources.list << "EOF"
       deb https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
       deb https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
       deb https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse
       EOF
-    - rm -f /etc/apt/sources.list.d/*.sources || true
+      rm -f /etc/apt/sources.list.d/*.sources || true;
 
-    # APT reset + update (con retry)
-    - apt-get clean
-    - rm -rf /var/lib/apt/lists/*
-    - apt-get update -o Acquire::Retries=3
+      apt-get clean;
+      rm -rf /var/lib/apt/lists/*;
+      apt-get update -o Acquire::Retries=3;
 
-    # Check: se le liste sono vuote, fermati subito
-    - test -n "$(ls -A /var/lib/apt/lists 2>/dev/null | head -n 1)" || (echo "APT lists vuote: update fallito"; cat /etc/apt/sources.list; exit 1)
+      test -n "$(ls -A /var/lib/apt/lists 2>/dev/null | head -n 1)" || (echo "APT lists vuote: update fallito"; cat /etc/apt/sources.list; exit 1);
 
-    # Tool base (CA cert per HTTPS)
-    - apt-get install -y --no-install-recommends ca-certificates gnupg
+      apt-get install -y --no-install-recommends ca-certificates gnupg;
+      apt-cache policy build-essential || true;
 
-    # Debug rapido
-    - apt-cache policy build-essential || true
+      apt-get install -y --no-install-recommends
+        build-essential make pkg-config
+        freeglut3-dev libglu1-mesa-dev libgl1-mesa-dev
+        libxi-dev libxmu-dev libglm-dev libfreeimage-dev;
 
-    # Dipendenze + build
-    - apt-get install -y --no-install-recommends \
-        build-essential make pkg-config \
-        freeglut3-dev libglu1-mesa-dev libgl1-mesa-dev \
-        libxi-dev libxmu-dev libglm-dev libfreeimage-dev
-    - make
+      make;
 
-    # Packaging
-    - mkdir -p dist_linux
-    - cp client/bin/Release/client dist_linux/
-    - cp engine/bin/Release/libengine.so dist_linux/
-    - tar -czvf hanoiTower_linux.tar.gz dist_linux
+      mkdir -p dist_linux;
+      cp client/bin/Release/client dist_linux/;
+      cp engine/bin/Release/libengine.so dist_linux/;
+      tar -czvf hanoiTower_linux.tar.gz dist_linux;
+      '
 
   artifacts:
     paths:
@@ -57,65 +48,56 @@ build-linux-release:
     expire_in: 1 week
     when: on_success
 
-# -------------------------------------------------------------------------
-# JOB 2: WINDOWS (Cross-compilazione con MinGW)
-# -------------------------------------------------------------------------
+
 build-windows-exe:
   stage: build
   script:
-    - set -eux
-    - export DEBIAN_FRONTEND=noninteractive
+    - >
+      bash -lc '
+      set -eux;
+      export DEBIAN_FRONTEND=noninteractive;
 
-    # Repo Ubuntu (HTTPS)
-    - |
-      cat > /etc/apt/sources.list << 'EOF'
+      cat > /etc/apt/sources.list << "EOF"
       deb https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
       deb https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
       deb https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse
       EOF
-    - rm -f /etc/apt/sources.list.d/*.sources || true
+      rm -f /etc/apt/sources.list.d/*.sources || true;
 
-    # APT reset + update (con retry)
-    - apt-get clean
-    - rm -rf /var/lib/apt/lists/*
-    - apt-get update -o Acquire::Retries=3
+      apt-get clean;
+      rm -rf /var/lib/apt/lists/*;
+      apt-get update -o Acquire::Retries=3;
 
-    # Check: se le liste sono vuote, fermati subito
-    - test -n "$(ls -A /var/lib/apt/lists 2>/dev/null | head -n 1)" || (echo "APT lists vuote: update fallito"; cat /etc/apt/sources.list; exit 1)
+      test -n "$(ls -A /var/lib/apt/lists 2>/dev/null | head -n 1)" || (echo "APT lists vuote: update fallito"; cat /etc/apt/sources.list; exit 1);
 
-    # Tool base + deps
-    - apt-get install -y --no-install-recommends ca-certificates gnupg
-    - apt-get install -y --no-install-recommends mingw-w64 make zip wget unzip libglm-dev
+      apt-get install -y --no-install-recommends ca-certificates gnupg;
+      apt-get install -y --no-install-recommends mingw-w64 make zip wget unzip libglm-dev;
 
-    # Preparazione cartella dependencies
-    - mkdir -p dependencies
-    - cp -r /usr/include/glm dependencies/ || true
+      mkdir -p dependencies;
+      cp -r /usr/include/glm dependencies/ || true;
 
-    # --- FREEGLUT ---
-    - wget -q -O freeglut-MinGW.zip https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW.zip
-    - unzip -q -o freeglut-MinGW.zip -d dependencies
+      wget -q -O freeglut-MinGW.zip https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW.zip;
+      unzip -q -o freeglut-MinGW.zip -d dependencies;
 
-    # --- FREEIMAGE ---
-    - wget -q -O FreeImage3180Win32Win64.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download"
-    - unzip -q -o FreeImage3180Win32Win64.zip -d dependencies/freeimage
+      wget -q -O FreeImage3180Win32Win64.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download";
+      unzip -q -o FreeImage3180Win32Win64.zip -d dependencies/freeimage;
 
-    # Riorganizzazione cartelle per il tuo progetto
-    - mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64
-    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h   dependencies/freeimage/include/ || true
-    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/ || true
-    - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/ || true
+      mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64;
+      cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h   dependencies/freeimage/include/ || true;
+      cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/ || true;
+      cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/ || true;
 
-    # Compilazione
-    - make cross_win
+      make cross_win;
 
-    # Packaging
-    - mkdir -p dist
-    - cp client/bin/Release/client.exe dist/
-    - cp engine/bin/Release/engine.dll dist/
-    - cp dependencies/freeglut/bin/x64/freeglut.dll dist/
-    - cp dependencies/freeimage/lib/x64/FreeImage.dll dist/
-    - cd dist
-    - zip -r ../hanoiTower_win.zip .
+      mkdir -p dist;
+      cp client/bin/Release/client.exe dist/;
+      cp engine/bin/Release/engine.dll dist/;
+      cp dependencies/freeglut/bin/x64/freeglut.dll dist/;
+      cp dependencies/freeimage/lib/x64/FreeImage.dll dist/;
+
+      cd dist;
+      zip -r ../hanoiTower_win.zip .;
+      '
 
   artifacts:
     paths:
