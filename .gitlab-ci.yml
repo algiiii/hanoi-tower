@@ -40,7 +40,7 @@ build-linux-release:
     - cp engine/bin/Release/libengine.so dist_linux/
     
     # Copia cartella MODELS
-    - cp -r models dist_linux/
+    - cp -r model dist_linux/
     
     # Copia cartella DEPENDENCIES (Se esiste nel repo git, visto che qui usiamo apt)
     - cp -r dependencies dist_linux/ || true
@@ -106,7 +106,7 @@ build-windows-exe:
     - cp engine/bin/Release/engine.dll dist_win/
     
     # Copia cartella MODELS
-    - cp -r models dist_win/
+    - cp -r model dist_win/
 
     # Copia INTERA cartella DEPENDENCIES
     - cp -r dependencies dist_win/

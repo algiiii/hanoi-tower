@@ -118,11 +118,11 @@ namespace Eng {
         //////////	      
 
            // Const/dest:
-        ENG_API Base(Base const&) = delete;
+        // --- CODICE CORRETTO ---
+        Base(Base const&) = delete;
+        void operator=(Base const&) = delete;
         ENG_API ~Base();
 
-        // Operators:
-        ENG_API void operator=(Base const&) = delete;
 
         // Singleton:
         ENG_API static Base& getInstance();
