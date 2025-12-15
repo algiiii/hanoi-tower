@@ -9,17 +9,19 @@ stages:
 build-linux-release:
   stage: build
   script:
-    # FIX: nel runner i repo possono essere vuoti -> riscrivo sources.list
-    - |
-      cat > /etc/apt/sources.list << 'EOF'
-      deb http://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
-      deb http://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
-      deb http://archive.ubuntu.com/ubuntu noble-security main restricted universe multiverse
-      EOF
+    - export DEBIAN_FRONTEND=noninteractive
 
+    # Reset aggressivo: se le liste sono rotte/vuote, così le ricrei
+    - rm -rf /var/lib/apt/lists/*
+    - apt-get clean
     - apt-get update
+
+    # install base toolchain (make deve esistere sempre qui, se update ha funzionato)
     - apt-get install -y --no-install-recommends \
-        make cmake pkg-config \
+        make cmake pkg-config
+
+    # install librerie grafiche
+    - apt-get install -y --no-install-recommends \
         freeglut3-dev \
         libglu1-mesa-dev \
         libgl1-mesa-dev \
@@ -30,7 +32,7 @@ build-linux-release:
 
     - make
 
-    # (se vuoi davvero l'artifact tar, qui devi crearlo, altrimenti non esiste)
+    # se vuoi davvero l'artifact
     - mkdir -p dist_linux
     - cp client/bin/Release/client dist_linux/ || true
     - cp engine/bin/Release/libengine.so dist_linux/ || true
@@ -41,7 +43,6 @@ build-linux-release:
       - hanoiTower_linux.tar.gz
     expire_in: 1 week
     when: on_success
-
 
 # -------------------------------------------------------------------------
 # JOB 2: WINDOWS (Cross-compilazione con MinGW)
