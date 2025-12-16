@@ -10,9 +10,18 @@ linux-test:
   stage: test
   script:
     - apt-get update -qq
-    # Aggiunto 'xvfb' per simulare il display
     - apt-get install -y --no-install-recommends build-essential make pkg-config freeglut3-dev libglm-dev xvfb
-    # Esecuzione del test tramite display virtuale
+    
+    # Crea una directory temporanea per XDG (risolve il warning XDG_RUNTIME_DIR)
+    - mkdir -p /tmp/runtime-dir
+    - export XDG_RUNTIME_DIR=/tmp/runtime-dir
+    - chmod 700 /tmp/runtime-dir
+    
+    # Forza MESA a usare il driver software (llvmpipe) per evitare crash su GLX
+    - export LIBGL_ALWAYS_SOFTWARE=1
+    - export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+    
+    # Esegue il test con xvfb e le variabili caricate
     - xvfb-run -a -s "-screen 0 1024x768x24" make test
 
 # --- BUILD LINUX ---
