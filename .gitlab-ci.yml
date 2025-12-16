@@ -1,9 +1,17 @@
 image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:ubuntu2404-cg
 
-stages: [build]
+stages: [build, test]
 
 variables:
   DEBIAN_FRONTEND: noninteractive
+
+# --- TEST LINUX ---
+linux-test:
+  stage: test
+  script:
+    - apt-get update -qq
+    - apt-get install -y --no-install-recommends build-essential make pkg-config freeglut3-dev libglm-dev
+    - make test
 
 # --- BUILD LINUX ---
 build-linux-release:
