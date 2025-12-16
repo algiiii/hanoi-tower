@@ -81,8 +81,7 @@ void testNodeHierarchy() {
     assert(root->getChildrenSize() == 1);
     assert(root->getChildByIndex(0) == child2);
 
-    delete child1; // Orfano
-    delete root;   // Cancella anche child2
+    delete root; 
     std::cout << " -> PASSATO" << std::endl;
 }
 
