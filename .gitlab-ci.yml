@@ -5,49 +5,32 @@ stages: [build]
 variables:
   DEBIAN_FRONTEND: noninteractive
 
-# --- BUILD LINUX (CORRETTO) ---
+# --- BUILD LINUX ---
 build-linux-release:
   stage: build
   script:
-    # 1. Setup Repository e Update
-    - echo "Configurazione repository..."
-    - cat /etc/os-release
-    - rm -f /etc/apt/sources.list.d/*.sources || true
-    - echo "deb https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse" > /etc/apt/sources.list
-    - echo "deb https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse" >> /etc/apt/sources.list
-    - echo "deb https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse" >> /etc/apt/sources.list
-    - apt-get clean
-    - rm -rf /var/lib/apt/lists/*
-    - apt-get update -o Acquire::Retries=3
+    # 1. Installazione dipendenze (Solo se mancanti)
+    # Rimosso tutto il blocco 'rm sources.list' e 'echo deb...'
+    # Usiamo 'update -qq' (quiet) per velocizzare
+    - apt-get update -qq
+    # Se questi pacchetti sono nell'immagine, apt ci metterà 1 secondo a verificarlo.
+    - apt-get install -y --no-install-recommends build-essential make pkg-config freeglut3-dev libglm-dev
 
-    # 2. Installazione dipendenze
-    # CORREZIONE: Tutto su una riga per evitare errori di parsing YAML.
-    # RIMOSSO: mingw-w64 (non serve per la build Linux nativa)
-    - apt-get install -y --no-install-recommends ca-certificates gnupg build-essential make zip pkg-config freeglut3-dev libglm-dev
-
-    # 3. Compilazione
+    # 2. Compilazione
     - echo "Compilazione in corso..."
-    # Puliamo per sicurezza prima di compilare
     - make clean || true 
     - make
 
-    # 4. Preparazione Cartella Distibuzione
-    - echo "Creazione pacchetto..."
+    # 3. Preparazione Cartella Distribuzione
     - mkdir -p dist_linux
-    
-    # Copia eseguibili e librerie engine
-    # Assicurati che il tuo Makefile produca questi file in questi percorsi
     - cp client/bin/Release/client dist_linux/
-    # In Linux le librerie dinamiche sono .so, non .dll
+    # Assicurati che il percorso del .so sia corretto (a volte è nella root o in lib/)
     - cp engine/bin/Release/libengine.so dist_linux/
-    
-    # Copia cartella MODELS
     - cp -r model dist_linux/
-    
-    # Copia cartella DEPENDENCIES (Opzionale su Linux, dato che si usano le lib di sistema, ma male non fa)
+    # Nota: dependencies su Linux spesso non serve copiarla se usi lib di sistema, ma ok.
     - cp -r dependencies dist_linux/ || true
     
-    # 5. Creazione Archivio
+    # 4. Creazione Archivio
     - tar -czvf hanoiTower_linux.tar.gz -C dist_linux .
 
   artifacts:
@@ -56,69 +39,57 @@ build-linux-release:
     expire_in: 1 week
     when: on_success
 
-# --- BUILD WINDOWS (MODIFICATO E CORRETTO) ---
+# --- BUILD WINDOWS ---
 build-windows-exe:
   stage: build
   script:
-    # 1. Setup Repository per Ubuntu 24.04 (Noble)
-    - echo "Configurazione repository..."
-    - rm -f /etc/apt/sources.list.d/*.sources || true
-    - echo "deb https://archive.ubuntu.com/ubuntu noble main restricted universe multiverse" > /etc/apt/sources.list
-    - echo "deb https://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse" >> /etc/apt/sources.list
-    - echo "deb https://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse" >> /etc/apt/sources.list
-    
-    # 2. Aggiornamento e Installazione Dipendenze
-    - apt-get update -o Acquire::Retries=3
-    - apt-get install -y --no-install-recommends mingw-w64 wget unzip zip ca-certificates gnupg build-essential
+    # 1. Dipendenze
+    # Anche qui, via la riconfigurazione dei repo. Fidiamoci dell'immagine.
+    - apt-get update -qq
+    # Mingw-w64 è pesante. Se l'immagine è "CG", potrebbe già averlo. 
+    # Lasciando il comando, se c'è già, risparmi 500MB di download e 2 min di installazione.
+    - apt-get install -y --no-install-recommends mingw-w64 wget unzip zip build-essential
 
-    # 3. Setup FreeImage
-    - echo "Scaricamento librerie Windows..."
-    - mkdir -p dependencies
-    
-    # Scarica FreeImage
+    # 2. Setup FreeImage (Windows)
+    # L'immagine Docker Linux NON avrà le DLL di Windows, quindi questo blocco serve sempre.
+    - mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64
     - wget -q -O FreeImage.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download"
     - unzip -q -o FreeImage.zip -d dependencies/freeimage
     
-    # Sistema i path di FreeImage
-    - mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64
+    # Setup path FreeImage
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.h   dependencies/freeimage/include/
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.dll dependencies/freeimage/lib/x64/
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/
 
-    # 4. Setup GLM
-    - cp -r /usr/include/glm /usr/x86_64-w64-mingw32/include/
+    # 3. Setup GLM
+    # Se libglm-dev è installato (da apt), i file sono in /usr/include/glm
+    - mkdir -p /usr/x86_64-w64-mingw32/include
+    - cp -r /usr/include/glm /usr/x86_64-w64-mingw32/include/ || echo "GLM non trovato in /usr/include, verifica apt install"
 
-    # 5. Setup FreeGLUT per Windows (CORREZIONE QUI)
+    # 4. Setup FreeGLUT (Windows)
+    # Anche qui, scarichiamo la versione Windows perché l'immagine ha quella Linux.
     - wget -q -O freeglut.zip "https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW-3.0.0-1.mp.zip"
-    
-    # MODIFICA 1: Estrarre direttamente in 'dependencies'. 
-    # Lo zip ha già dentro una cartella "freeglut". Prima estraevi in dependencies/freeglut creando un doppio livello.
     - unzip -q -o freeglut.zip -d dependencies
     
-    # MODIFICA 2: Copia Headers (rimosso || true per vedere errori)
+    # Copia Headers e Lib
     - cp -r dependencies/freeglut/include/GL /usr/x86_64-w64-mingw32/include/
-    
-    # MODIFICA 3: Copia Libreria statica dove il linker la cerca (rimosso || true)
-    # Questo è il comando che falliva: ora il percorso dependencies/freeglut/lib/x64 esiste correttamenente.
+    - mkdir -p /usr/x86_64-w64-mingw32/lib
     - cp dependencies/freeglut/lib/x64/libfreeglut.a /usr/x86_64-w64-mingw32/lib/
     - cp dependencies/freeglut/lib/x64/libfreeglut.a /usr/x86_64-w64-mingw32/lib/libglut32.a
 
-    # 6. Compilazione
-    - echo "Avvio compilazione Cross-Platform..."
+    # 5. Compilazione
     - make cross_win
 
-    # 7. Preparazione Pacchetto
+    # 6. Packaging
     - mkdir -p dist_win
     - cp client/bin/Release/client.exe dist_win/
     - cp engine/bin/Release/engine.dll dist_win/
     - cp -r model dist_win/
     - cp -r dependencies dist_win/
-    
-    # Copia DLL Runtime
+    # Copia DLL Runtime necessarie per eseguire su Windows
     - cp dependencies/freeimage/lib/x64/FreeImage.dll dist_win/
     - cp dependencies/freeglut/bin/x64/freeglut.dll dist_win/
 
-    # 8. Creazione ZIP
     - cd dist_win
     - zip -r ../hanoiTower_win.zip .
 
