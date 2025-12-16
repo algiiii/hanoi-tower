@@ -10,18 +10,17 @@ linux-test:
   stage: test
   script:
     - apt-get update -qq
-    - apt-get install -y --no-install-recommends build-essential make pkg-config freeglut3-dev libglm-dev
-    - make test
+    # Aggiunto 'xvfb' per simulare il display
+    - apt-get install -y --no-install-recommends build-essential make pkg-config freeglut3-dev libglm-dev xvfb
+    # Esecuzione del test tramite display virtuale
+    - xvfb-run -a -s "-screen 0 1024x768x24" make test
 
 # --- BUILD LINUX ---
 build-linux-release:
   stage: build
   script:
-    # 1. Installazione dipendenze (Solo se mancanti)
-    # Rimosso tutto il blocco 'rm sources.list' e 'echo deb...'
-    # Usiamo 'update -qq' (quiet) per velocizzare
+    # 1. Installazione dipendenze
     - apt-get update -qq
-    # Se questi pacchetti sono nell'immagine, apt ci metterà 1 secondo a verificarlo.
     - apt-get install -y --no-install-recommends build-essential make pkg-config freeglut3-dev libglm-dev
 
     # 2. Compilazione
@@ -32,10 +31,8 @@ build-linux-release:
     # 3. Preparazione Cartella Distribuzione
     - mkdir -p dist_linux
     - cp client/bin/Release/client dist_linux/
-    # Assicurati che il percorso del .so sia corretto (a volte è nella root o in lib/)
     - cp engine/bin/Release/libengine.so dist_linux/
     - cp -r model dist_linux/
-    # Nota: dependencies su Linux spesso non serve copiarla se usi lib di sistema, ma ok.
     - cp -r dependencies dist_linux/ || true
     
     # 4. Creazione Archivio
@@ -52,14 +49,10 @@ build-windows-exe:
   stage: build
   script:
     # 1. Dipendenze
-    # Anche qui, via la riconfigurazione dei repo. Fidiamoci dell'immagine.
     - apt-get update -qq
-    # Mingw-w64 è pesante. Se l'immagine è "CG", potrebbe già averlo. 
-    # Lasciando il comando, se c'è già, risparmi 500MB di download e 2 min di installazione.
     - apt-get install -y --no-install-recommends mingw-w64 wget unzip zip build-essential
 
     # 2. Setup FreeImage (Windows)
-    # L'immagine Docker Linux NON avrà le DLL di Windows, quindi questo blocco serve sempre.
     - mkdir -p dependencies/freeimage/include dependencies/freeimage/lib/x64
     - wget -q -O FreeImage.zip "https://sourceforge.net/projects/freeimage/files/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip/download"
     - unzip -q -o FreeImage.zip -d dependencies/freeimage
@@ -70,12 +63,10 @@ build-windows-exe:
     - cp -f dependencies/freeimage/FreeImage/Dist/x64/FreeImage.lib dependencies/freeimage/lib/x64/
 
     # 3. Setup GLM
-    # Se libglm-dev è installato (da apt), i file sono in /usr/include/glm
     - mkdir -p /usr/x86_64-w64-mingw32/include
     - cp -r /usr/include/glm /usr/x86_64-w64-mingw32/include/ || echo "GLM non trovato in /usr/include, verifica apt install"
 
     # 4. Setup FreeGLUT (Windows)
-    # Anche qui, scarichiamo la versione Windows perché l'immagine ha quella Linux.
     - wget -q -O freeglut.zip "https://www.transmissionzero.co.uk/files/software/development/GLUT/freeglut-MinGW-3.0.0-1.mp.zip"
     - unzip -q -o freeglut.zip -d dependencies
     
@@ -94,7 +85,6 @@ build-windows-exe:
     - cp engine/bin/Release/engine.dll dist_win/
     - cp -r model dist_win/
     - cp -r dependencies dist_win/
-    # Copia DLL Runtime necessarie per eseguire su Windows
     - cp dependencies/freeimage/lib/x64/FreeImage.dll dist_win/
     - cp dependencies/freeglut/bin/x64/freeglut.dll dist_win/
 
